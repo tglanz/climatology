@@ -112,8 +112,7 @@ def test_presets_match_scanner_cli(tmp_path, monkeypatch, fake_conda, preset):
     executions = [call.args[0] for call in simulation.execute.call_args_list]
     assert len({e.sim_name for e in executions}) == total
     assert all(
-        e.simulations_dir
-        == Path(f"output/simulations/barotropic_stirring-T{harmonics}")
+        e.simulations_dir == Path(f"output/simulations/bve-t{harmonics}")
         for e in executions
     )
     assert all(e.num_cores == 2 and e.n_segments == 150 for e in executions)

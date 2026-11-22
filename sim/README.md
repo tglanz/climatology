@@ -35,9 +35,8 @@ or:
 ```
 
 Scripts locate the repository root themselves. On macOS, optionally prefix a
-command with `caffeinate -i`. Outputs use the scanner's standard
-`output/simulations/barotropic_stirring-T42/` or `barotropic_stirring-T85/` directory.
-Point the ML config's `[simulations].dir` at the pool being used.
+command with `caffeinate -i`. The scripts use the scanner's default output
+directory for the selected resolution.
 
 ## Mac: prevent sleep during long runs
 
@@ -54,12 +53,13 @@ caffeinate -i parallel -j 4 conda run -n isca_env python -m sim.scanner \
 `sim/scanner.py` is the main entry point. It accepts one or more values per stirring
 parameter and runs all combinations. Each param combo is identified by a 6-character
 hash code; simulations are named `<code>-<index>` directly under the output directory.
-The default is `./output/simulations/barotropic_stirring-T<harmonics>`.
-Set `--output-dir PATH` to use a relative or absolute directory instead.
+Set `--output-dir PATH` to choose a relative or absolute directory. If omitted,
+the scanner chooses a directory based on the spectral truncation. Use
+`python -m sim.scanner --help` in the Isca environment to inspect the default.
 Each simulation stores its own `namelist.json` and segment files.
 
 ```bash
-conda run -n isca_env python -m sim.scanner --output-dir /data/simulations --index 0
+conda run -n isca_env python -m sim.scanner --output-dir /path/to/simulation-pool --index 0
 ```
 
 Output layout:
@@ -99,8 +99,8 @@ caffeinate -i parallel -j 4 conda run -n isca_env python -m sim.scanner \
     --index {} ::: $(seq 0 99)
 ```
 
-This produces 500 simulations (5 configs x 100 replicates) under
-`output/simulations/barotropic_stirring-T85/`.
+This produces 500 simulations (5 configs x 100 replicates) in the selected
+output directory.
 
 ### Sweeping multiple parameters
 

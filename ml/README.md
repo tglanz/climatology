@@ -23,12 +23,12 @@ Configure these independently:
 
 ```toml
 [simulations]
-dir = "./output/simulations/barotropic_stirring-T85"
+dir = "/path/to/simulation-pool"
 pattern = "*"
 segment_pattern = "run*/atmos_daily.nc"
 
 [paths]
-experiment_dir = "./output/experiments/my-experiment"
+experiment_dir = "/path/to/ml-experiment"
 ```
 
 `pattern` selects simulation directories relative to `dir`. `segment_pattern`
@@ -40,9 +40,8 @@ inside `experiment_dir`. Source paths are never inferred from that directory.
 
 `[simulations]` is required. For older configs, move `data.simulation_pattern` to
 `simulations.pattern` and `data.segment_pattern` to `simulations.segment_pattern`.
-Set `simulations.dir` explicitly and make the pattern relative to it. For the
-existing legacy layout, use `dir = "./output/barotropic_stirring-T85/simulations"`
-and `pattern = "*"`. No simulation data is moved by loading a config.
+Set `simulations.dir` to the directory containing the simulation folders and make
+the pattern relative to it. No simulation data is moved by loading a config.
 
 ## BVE presets
 
@@ -72,8 +71,9 @@ deterministic ordering of configuration IDs.
 [bvet42](configs/bvet42/) reads the [T42 narrow pool](../scripts/sim-bve-t42-2-narrow.sh).
 [bvet85](configs/bvet85/) reads the [T85 standard pool](../scripts/sim-bve-t85-4-standard.sh).
 Model and training defaults are shared by all variants. Each config writes its own
-ML assets under `output/experiments/<pool>/<variant>/` and shares its pool's raw
-simulations. Pass the selected config with `-c` for indexing, validation, splitting,
+ML assets to its configured `paths.experiment_dir` and shares its pool's raw
+simulations. Set `[simulations].dir` to the actual pool location before use.
+Pass the selected config with `-c` for indexing, validation, splitting,
 preprocessing, and training. Evaluation reads the resulting training directory.
 
 The existing local helpers now select one config explicitly:
@@ -105,11 +105,13 @@ Use `ml preprocess`, `ml train`, and `ml evaluate` for the normal workflow.
 Prepare once; reuse the completed artifact for each model iteration in a fresh
 run directory. Evaluation reads saved windows and simulation identities.
 
+Set `EXAMPLE_DIR` to a fresh ML experiment directory.
+
 ```bash
-uv run --project ml --all-groups python -m ml.usecases.experiment_example --directory output/experiment-smoke
-uv run --project ml --all-groups ml preprocess training-data -c output/experiment-smoke/prepare.toml --split output/experiment-smoke/splits/fixed.json
-uv run --project ml --all-groups ml train -c output/experiment-smoke/run.toml --device cpu --track-metrics
-uv run --project ml --all-groups ml evaluate model --training-dir output/experiment-smoke/run --device cpu --n-workers 0
+uv run --project ml --all-groups python -m ml.usecases.experiment_example --directory "$EXAMPLE_DIR"
+uv run --project ml --all-groups ml preprocess training-data -c "$EXAMPLE_DIR/prepare.toml" --split "$EXAMPLE_DIR/splits/fixed.json"
+uv run --project ml --all-groups ml train -c "$EXAMPLE_DIR/run.toml" --device cpu --track-metrics
+uv run --project ml --all-groups ml evaluate model --training-dir "$EXAMPLE_DIR/run" --device cpu --n-workers 0
 ```
 
 Preparation accepts a TOML recipe with `[simulations]`, `[data]`, and `[paths]`.
@@ -227,11 +229,12 @@ historical verification record for phase 01.
 
 ## Remove simulation outputs
 
-Preview matching simulations before deleting:
+Set `SIMULATIONS_DIR` to the simulation pool directory. Preview matching
+simulations before deleting:
 
 ```bash
 uv run --project ml --all-groups ml util purge-simulations \
-  --output-dir output/simulations/barotropic_stirring-T85 --lat0 30 --dry-run
+  --output-dir "$SIMULATIONS_DIR" --lat0 30 --dry-run
 ```
 
 Repeat `--lat0` to select multiple latitudes. Omit it to select all simulations.

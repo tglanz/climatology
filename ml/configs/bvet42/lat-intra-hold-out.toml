@@ -1,5 +1,5 @@
 [simulations]
-dir = "./output/simulations/barotropic_stirring-T42"
+dir = "./output/simulations/bve-t42"
 pattern = "*"
 segment_pattern = "run*/atmos_daily.nc"
 

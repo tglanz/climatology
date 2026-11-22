@@ -104,17 +104,17 @@ are not necessarily enabled in this table.
 ## Inspecting output
 
 The scanner writes
-`output/simulations/barotropic_stirring-T85/<code>-<replica>/runNNNN/atmos_daily.nc`
-and stores each simulation's namelist beside its segments. See the
-[ncdump reference](ncdump-cheatsheet.md) for file inspection commands.
+`<output-dir>/<code>-<replica>/runNNNN/atmos_daily.nc`
+and stores each simulation's namelist beside its segments. The output directory
+is selected through the scanner CLI. See the [ncdump reference](ncdump-cheatsheet.md) for file inspection commands.
 
 Use the ML reader to handle Isca's nonstandard time metadata:
 
 ```python
 from ml.data.isca_segment import read_segments
 
-ds = read_segments("output/simulations/barotropic_stirring-T85/<code>-<replica>/run*/atmos_daily.nc",
-                   decode_time=True)
+segment_pattern = "/path/to/simulation/run*/atmos_daily.nc"
+ds = read_segments(segment_pattern, decode_time=True)
 print(ds)
 ds.close()
 ```

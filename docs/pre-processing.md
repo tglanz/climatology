@@ -15,12 +15,12 @@ The [pipeline overview](pipeline.md) specifies artifact schemas, stages, and com
 
 ```toml
 [simulations]
-dir = "./output/simulations/barotropic_stirring-T85"
+dir = "/path/to/simulation-pool"
 pattern = "*"
 segment_pattern = "run*/atmos_daily.nc"
 
 [paths]
-experiment_dir = "./output/experiments/my-experiment"
+experiment_dir = "/path/to/ml-experiment"
 ```
 
 Discovery applies `simulations.pattern` under `simulations.dir`, then

@@ -201,16 +201,19 @@ Prepared evaluation is serial over simulations and batches predictions;
 
 Create a bounded recipe with the example module, then use the same stage commands:
 
+Set `EXAMPLE_DIR` to a fresh ML experiment directory.
+
 ```bash
-uv run --project ml --all-groups python -m ml.usecases.experiment_example --directory output/experiment-smoke
-uv run --project ml --all-groups ml preprocess training-data -c output/experiment-smoke/prepare.toml --split output/experiment-smoke/splits/fixed.json
-uv run --project ml --all-groups ml train -c output/experiment-smoke/run.toml --device cpu --track-metrics
-uv run --project ml --all-groups ml evaluate model --training-dir output/experiment-smoke/run --device cpu --n-workers 0
+uv run --project ml --all-groups python -m ml.usecases.experiment_example --directory "$EXAMPLE_DIR"
+uv run --project ml --all-groups ml preprocess training-data -c "$EXAMPLE_DIR/prepare.toml" --split "$EXAMPLE_DIR/splits/fixed.json"
+uv run --project ml --all-groups ml train -c "$EXAMPLE_DIR/run.toml" --device cpu --track-metrics
+uv run --project ml --all-groups ml evaluate model --training-dir "$EXAMPLE_DIR/run" --device cpu --n-workers 0
 ```
 
 The synthetic example writes raw fixtures to a sibling `<directory>-simulations/`
 directory. Its ML directory contains only configuration and derived assets.
-Add `--real-root output/simulations/barotropic_stirring-T85` to the example module invocation
+Add `--real-root "$SIMULATIONS_DIR"`, where `SIMULATIONS_DIR` is an existing
+simulation pool directory, to the example module invocation
 for a fixed real subset. Use a fresh destination. Its trajectories are
 `10bb40-0` (train), `0f0ad6-0` (validation), and `021787-0` (test).
 The real recipe retains the default detectors, target rules, and window length,
@@ -223,7 +226,8 @@ The shipped presets live under `ml/configs/bvet42/` and `ml/configs/bvet85/`.
 Each has `default.toml`, `lat-extra-hi-hold-out.toml`, and `lat-intra-hold-out.toml`.
 The default uses 20% test and 5% validation configuration groups. Latitude holdouts
 use 70 for extrapolation and 60 (T42) or 40 (T85) for interpolation. Each variant
-has a distinct experiment directory under `output/experiments/<pool>/<variant>/`.
+selects its simulation source and a distinct ML experiment directory in its TOML
+configuration. Adjust these paths to the local storage layout.
 
 ### Slurm
 

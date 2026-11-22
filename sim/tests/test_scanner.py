@@ -26,9 +26,7 @@ def invoke(monkeypatch, *args):
 def test_default_output_uses_harmonics(monkeypatch, simulation, harmonics):
     invoke(monkeypatch, "--fourier-harmonics", str(harmonics))
     execution = simulation.execute.call_args.args[0]
-    assert execution.simulations_dir == Path(
-        f"output/simulations/barotropic_stirring-T{harmonics}"
-    )
+    assert execution.simulations_dir == Path(f"output/simulations/bve-t{harmonics}")
 
 
 @pytest.mark.parametrize("absolute", [False, True])

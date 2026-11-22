@@ -19,9 +19,7 @@ from ml.training.model import build_model
 @pytest.mark.parametrize("harmonics,nlat,nlon", [(42, 64, 128), (85, 128, 256)])
 def test_bve_preset_model_accepts_its_grid(harmonics, nlat, nlon):
     cfg = load(Path(f"ml/configs/bvet{harmonics}/default.toml"))
-    assert cfg.simulations.dir == Path(
-        f"output/simulations/barotropic_stirring-T{harmonics}"
-    )
+    assert cfg.simulations.dir == Path(f"output/simulations/bve-t{harmonics}")
     assert cfg.paths.experiment_dir == Path(
         f"output/experiments/bvet{harmonics}/default"
     )

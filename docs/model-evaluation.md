@@ -168,7 +168,6 @@ despite locating the main jet correctly. Test configurations have one realizatio
 each; three seeds and nine configurations per regime leave substantial uncertainty.
 Numerical failures were removed and refilled, conditioning the sample on survival.
 
-The detailed report, figures, comparison scripts, configurations, validation
-records, hashes, and per-window predictions are retained locally under
-`output/heads-20261121/` (ignored experiment artifacts). Start with `report.md`.
-The shared workflow remains `preprocess`, `train`, then `evaluate`.
+For reproducible comparisons, retain configurations, validation records, prepared
+artifact hashes, per-window predictions, reports, and figures with the ML
+experiment assets. The shared workflow is `preprocess`, `train`, then `evaluate`.

@@ -2,7 +2,7 @@
 
 Part of `netcdf-bin`. Inspects netCDF files from the command line.
 
-Examples use: `output/barotropic_stirring-T85/run0001/atmos_daily.nc`
+Replace `file.nc` with the NetCDF file to inspect.
 
 ## Header (dimensions, variables, attributes)
 

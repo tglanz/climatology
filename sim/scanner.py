@@ -42,7 +42,7 @@ def main():
         default=None,
         help=(
             "Simulation output directory. Defaults to "
-            "./output/simulations/barotropic_stirring-T<harmonics>."
+            "./output/simulations/bve-t<harmonics>."
         ),
     )
 
@@ -124,10 +124,7 @@ def main():
     simulations_dir = (
         args.output_dir
         if args.output_dir is not None
-        else (
-            Path("output/simulations")
-            / f"barotropic_stirring-T{args.fourier_harmonics}"
-        )
+        else (Path("output/simulations") / f"bve-t{args.fourier_harmonics}")
     )
 
     sweep_keys = [
