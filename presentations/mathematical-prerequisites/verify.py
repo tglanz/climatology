@@ -43,6 +43,17 @@ def math_checks():
     x = 2*np.pi*np.arange(8)/8
     close('DFT alias 6 equals minus 2', np.exp(6j*x), np.exp(-2j*x))
     close('Fourier cosine mean square', np.mean((3*np.cos(2*x))**2), 9/2)
+    # AR(1) normalization and exact finite-time variance, independent of sampling.
+    for alpha in (.2, .8, .99):
+        variance = 0.
+        for _ in range(30):
+            variance = alpha**2*variance + (1-alpha**2)
+        close(f'AR variance after 30 steps alpha={alpha}', variance, 1-alpha**60)
+    close('uniform unit-variance innovation', 3*(2/3)/2, 1)
+    ell = np.arange(1, 7)
+    gamma = .1 + .01*(ell*(ell+1))**2
+    assert np.all(np.diff(gamma)>0), 'Hyperdiffusive rate increases with degree'
+    checks.append('positive increasing hyperdiffusive rates')
     # Exact covariance count versus the lag-count formula.
     N, r = 20, .8
     C = r**np.abs(np.arange(N)[:, None]-np.arange(N)[None, :])
@@ -71,14 +82,14 @@ def pdf_checks():
     assert all(page.strip() for page in pages), 'Empty page'
     assert '\ufffd' not in text, 'Replacement glyph'
     assert '[@' not in text, 'Unresolved citation'
-    assert 'Solution to Exercise' not in text, 'Instructor solutions leaked into student PDF'
+    assert not re.search(r'(?:Proof|Derivation) of Result|Solution to Exercise|instructor|answer key', text, re.I), 'Instructor material or pointers in student PDF'
     flat = re.sub(r'\s+', ' ', text)
     objects = re.findall(r'^\*\*((?:Definition|Assumption|Model|Law|Postulate|Result|Example|Counterexample|Remark|Exercise) \d+\.\d+) - ', source, re.M)
     for label in objects:
         assert label in flat, f'Missing teaching object in PDF: {label}'
 
     destinations = reader.named_destinations
-    for number in range(1, 13):
+    for number in range(1, len(list((ROOT/'chapters').glob('*.md')))+1):
         assert f'chapter.{number}' in destinations, f'Missing chapter destination {number}'
     internal = 0
     for page in reader.pages:

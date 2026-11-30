@@ -1,6 +1,3 @@
-# Probability and averages
+# Random forcing and averages
 
-An area mean, a time mean, and an ensemble expectation are different mathematical
-operators. Probability and serial dependence determine what a finite sample can
-say about a climatological quantity. The next chapter defines these averages,
-derives sample-mean uncertainty, and connects quadratic loss to conditional means.
+Probability specifies random forcing amplitudes and correlations. Spatial, temporal, and ensemble means are distinct. The next chapter connects forcing memory, spectral localization, and the uncertainty of a finite-time mean.

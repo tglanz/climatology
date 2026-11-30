@@ -21,7 +21,7 @@ A differentiable map $\mathbf F:\mathbb R^n\to\mathbb R^m$ has a Jacobian matrix
 :::
 
 ::: {.tb-result #obj-2-3}
-**Result M2.3 - Second-order Taylor expansion (quoted)**
+**Result M2.3 - Second-order Taylor expansion**
 
 For a $C^3$ scalar field near $\mathbf x$, with its derivatives evaluated at $\mathbf x$,
 
@@ -32,12 +32,6 @@ f(\mathbf x+\mathbf h)=f(\mathbf x)+\nabla f\cdot\mathbf h
 $$
 
 The remainder bound is local [@ArfkenWeber2005, Section 5.6].
-:::
-
-::: {.tb-result #obj-2-4}
-**Result M2.4 - Hessian test at a critical point (quoted)**
-
-The Hessian is symmetric for $C^2$ functions because mixed partial derivatives commute. A critical point has $\nabla f=0$; a positive-definite Hessian at a critical point, meaning $\mathbf h^{\mathsf T}H_f\mathbf h>0$ for every nonzero $\mathbf h$, implies a strict local minimum. This is the second-derivative test, quoted under the stated smoothness conditions [@ArfkenWeber2005, Section 5.6].
 :::
 
 ::: {.tb-definition #obj-2-5}
@@ -61,18 +55,6 @@ $$
 The fundamental theorem is quoted as a basic calculus result; the second identity follows from it.
 :::
 
-::: {.tb-proof}
-**Proof of Result M2.6**
-
-For the integration-by-parts identity, integrate the product rule $(fg)\prime=f\prime g+fg\prime$ over $[a,b]$ and use the fundamental theorem on the left. Rearrange the resulting equality. This proves the second assertion; the first is the quoted fundamental theorem. $\square$
-:::
-
-::: {.tb-example #obj-2-7}
-**Example M2.7 - An integral with a polynomial factor**
-
-Take $f=x$, $g'=e^x$, $g=e^x$ to obtain $\int_0^1xe^x dx=[xe^x]_0^1-\int_0^1e^x dx=e-(e-1)=1$. The multivariable chain rule is the same local-linearization rule applied to a trajectory.
-:::
-
 ::: {.tb-definition #obj-2-8}
 **Definition M2.8 - Parcel path and material derivative**
 
@@ -91,22 +73,10 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result M2.9**
-
-Differentiate $q(\mathbf X(t),t)$ by the multivariable chain rule: the spatial contribution is $\sum_j(\partial_jq)X_j\prime$. Substitute $X_j\prime=u_j$ and collect the dot product. $\square$
-:::
-
 ::: {.tb-example #obj-2-10}
 **Example M2.10 - A translating profile**
 
 Local change $\partial_tq$ is measured at a fixed location; advection $\mathbf u\cdot\nabla q$ measures motion across spatial gradients. For constant speed $c$, $q(x,t)=q_0(x-ct)$ satisfies $\partial_tq+c\partial_xq=0$ even while a fixed sensor sees a changing signal.
-:::
-
-::: {.tb-exercise #ex-2-1}
-**Exercise M2.1 - Evaluate an advective rate**
-
-*Application.* For $q(x,y,t)=x^2+yt$ and velocity $\mathbf u=(U,0)$, compute $Dq/Dt$ at a fixed $(x,y,t)$. Assume $x,y,t$ are dimensionless in this algebraic example.
 :::
 
 ## Gradient, divergence, curl, and Laplacian
@@ -147,22 +117,10 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result M2.13**
-
-Expand the product derivative componentwise. In the curl of a gradient, the terms $\partial_j\partial_kq$ cancel in antisymmetric pairs. The divergence of a curl cancels the same way. For the double curl, contraction of the two permutation symbols leaves $\partial_i\sum_j\partial_jF_j-\sum_j\partial_j^2F_i$. $\square$
-:::
-
 ::: {.tb-remark #obj-2-14}
 **Remark M2.14 - Components in a moving basis**
 
 The vector Laplacian in the last line acts on Cartesian components. These identities assume enough continuous derivatives. Curvilinear components require basis-variation terms; differentiating each spherical component as a Cartesian scalar is generally incorrect.
-:::
-
-::: {.tb-exercise #ex-2-2}
-**Exercise M2.2 - Divergence does not determine curl**
-
-*Application.* Compute divergence and curl of $\mathbf F=(-y,x,0)$ and of the zero field. What do equal divergences fail to tell us?
 :::
 
 ## Integration, Jacobians, and integral theorems
@@ -176,7 +134,7 @@ An integral sums a density over lengths, areas, or volumes. Write $dV$ for volum
 :::
 
 ::: {.tb-result #obj-2-16}
-**Result M2.16 - Divergence theorem (quoted)**
+**Result M2.16 - Divergence theorem**
 
 For a $C^1$ field on a region $V$ and its piecewise smooth closed boundary with outward normal $\mathbf n$,
 
@@ -190,7 +148,7 @@ This is the divergence theorem [@ArfkenWeber2005, Section 1.11].
 :::
 
 ::: {.tb-result #obj-2-17}
-**Result M2.17 - Stokes' theorem (quoted)**
+**Result M2.17 - Stokes' theorem**
 
 For an oriented smooth surface $S$ with boundary curve $\partial S$, oriented by the right-hand rule, Stokes' theorem is
 
@@ -214,12 +172,6 @@ dV=\left|\det D\mathbf X(\mathbf q)\right|\,dq_1dq_2dq_3.
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result M2.18**
-
-The determinant is the Jacobian factor: a small coordinate box maps to a parallelepiped spanned by $\partial_{q_i}\mathbf X\,dq_i$. $\square$
-:::
-
 ::: {.tb-definition #obj-2-19}
 **Definition M2.19 - Area of a parametrized surface**
 
@@ -239,22 +191,10 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result M2.20**
-
-Apply the divergence theorem to $\mathbf F=f\nabla g$. The product rule gives $\nabla\cdot(f\nabla g)=\nabla f\cdot\nabla g+f\Delta g$; rearrange the integrated identity. $\square$
-:::
-
 ::: {.tb-remark #obj-2-21}
 **Remark M2.21 - Boundary terms and complex fields**
 
 This is multidimensional integration by parts. For complex $f$, replace $f$ by $\overline f$ when constructing energy or adjoint identities. A boundary condition determines whether the boundary term vanishes.
-:::
-
-::: {.tb-exercise #ex-2-3}
-**Exercise M2.3 - Check an area factor**
-
-*Application.* For $\mathbf X(a,b)=(a,b,0)$, compute its surface area factor. What area corresponds to $0\le a\le2$, $0\le b\le3$?
 :::
 
 ## From a balance law to a PDE
@@ -286,12 +226,6 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result M2.24**
-
-The implication uses (M2.6) and the fact that the integral of a continuous function over every small volume vanishes only if that function is zero. $\square$
-:::
-
 ::: {.tb-model #obj-2-25}
 **Model M2.25 - Advective transport with Fickian diffusion**
 
@@ -310,30 +244,12 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result M2.26**
-
-Use $\nabla\cdot(q\mathbf u)=\mathbf u\cdot\nabla q+q\nabla\cdot\mathbf u$ and constant $\kappa$, so $\nabla\cdot(\kappa\nabla q)=\kappa\Delta q$. $\square$
-:::
-
 ::: {.tb-remark #obj-2-27}
 **Remark M2.27 - Concentration and mixing ratio**
 
 When $\nabla\cdot\mathbf u=0$, conservative and advective forms agree. Otherwise the compression term matters. A concentration per volume differs from a mixing ratio per unit mass; the latter uses mass continuity in its transport equation.
 :::
 
-::: {.tb-exercise #ex-2-4}
-**Exercise M2.4 - Identify the compression term**
-
-*Application.* Set diffusion and production to zero. If a uniform concentration is carried by a flow with constant divergence $d_0>0$, what ODE does a parcel concentration satisfy?
-:::
-
 ## Chapter summary
 
 The Jacobian is the local derivative map and its determinant changes volume. The gradient, divergence, curl, and Laplacian have the meanings in (M2.4). The material derivative (M2.3) follows parcels. Divergence and Stokes' theorems convert volume or surface integrals to boundary flux or circulation. Green's identity (M2.9) controls energy and adjoints. Equation (M2.10) connects integral conservation with a local PDE.
-
-::: {.tb-exercise #ex-2-5}
-**Exercise M2.5 - Connect the chapter results**
-
-*Synthesis.* Derive $\partial_t\rho+\nabla\cdot(\rho\mathbf u)=0$ for mass density $\rho$. Under what condition does it imply $D\rho/Dt=0$? Why is no source needed for the translating-profile example above?
-:::

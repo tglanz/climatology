@@ -1,7 +1,10 @@
 # Fourier transform
 
-The Fourier transform, inverse normalization, derivative and shift rules,
-convolution theorem, Gaussian heat kernel, and DFT sampling limits are developed
-in [Fourier analysis](fourier-series.qmd#the-fourier-transform-and-its-normalization).
-That chapter also explains conversion between angular wavenumber $k$ and cyclic
-frequency $\xi=k/(2\pi)$, so factors of $2\pi$ remain paired with the chosen measure.
+The BVE prerequisite sequence uses [periodic Fourier analysis](fourier-series.qmd). For whole-line operator kernels, the angular-wavenumber transform convention is [@ArfkenWeber2005, Sections 15.1-15.5]
+
+$$
+\widehat f(k)=\int_{\mathbb R}f(x)e^{-ikx}dx,
+\qquad f(x)=\frac1{2\pi}\int_{\mathbb R}\widehat f(k)e^{ikx}dk.
+$$
+
+Here $x$ is position, $k$ is angular wavenumber, and $\widehat f$ is the Fourier transform. These formulas hold for smooth rapidly decaying functions; inversion extends in norm to $L^2$. Such a function and all its derivatives decay faster than any inverse power of $|x|$. Differentiation multiplies by $ik$, while convolution $(f*g)(x)=\int f(y)g(x-y)dy$ becomes multiplication of transforms. With $[x]=\mathrm m$, the transform has units $[f]\,\mathrm m$. Cyclic frequency $\xi=k/(2\pi)$ uses $e^{-2\pi i\xi x}$ and removes the inverse $1/(2\pi)$ factor.

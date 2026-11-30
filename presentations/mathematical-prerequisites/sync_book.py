@@ -15,7 +15,6 @@ PAGES = {
     8: '02-harmonic-analysis/spherical-harmonics.qmd',
     9: '03-pdes/spectral-methods.qmd',
     11: '06-statistics/averages.qmd',
-    12: '05-neural-operators/spectral-operators.qmd',
 }
 # The physical companion owns the book's fluid-dynamics sequence.
 TARGETS = {**PAGES, 10: '04-geophysical-fluid-dynamics/barotropic.qmd'}
@@ -23,7 +22,7 @@ LABELS = {1: 'mathematical language', 2: 'calculus and conservation',
           3: 'spherical geometry', 4: 'function spaces', 5: 'eigenfunction theory',
           6: 'PDE foundations', 7: 'Fourier analysis', 8: 'spherical harmonics',
           9: 'spectral numerics', 10: 'barotropic dynamics',
-          11: 'probability and averages', 12: 'integral and learned operators'}
+          11: 'random forcing and averages'}
 
 
 def expected_pages():

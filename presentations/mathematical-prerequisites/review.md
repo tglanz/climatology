@@ -147,3 +147,51 @@ The build record identifies the exact source and output hashes. The recorded
 repository revision is the pre-commit build context, not a claim about a later
 commit identifier or remote deployment. Rendered temporary proofs and build logs
 are kept under ignored `.build/`.
+
+## Concise BVE edition - 30 November 2026
+
+The user's revised scope is prerequisites through the BVE, stochastic stirring,
+and relevant spherical spectral analysis. The student edition now has 11 chapters,
+47 PDF pages, 73 numbered equations, and 202 labelled teaching objects. Chapter
+text decreased from 21,115 to 12,693 whitespace-delimited words (about 40%).
+Existing identifiers remain stable. The instructor file retains the 70 original
+proof/derivation blocks, all 63 exercise prompts and checked solutions, removed
+background statements, and checks for the newly stated formulas.
+
+Removed student topics include general weak/distributional solution theory,
+whole-line transforms and Green functions, optimization and prediction losses,
+and learned operators. Retained examples have a direct role in transport,
+normalization, harmonic projection, aliasing, modal diffusion, or random forcing.
+Added concise AR(1), mask/localization, drag, and hyperdiffusion statements close
+the prerequisite chain to the stirred BVE. Vallis et al. Appendix A was checked
+against the supplied PDF; it distinguishes uniform innovations from Gaussian OU
+samples.
+
+The requested Computer science graduate and Earth science professor agents
+reviewed the revised source and all rendered pages. Findings resolved:
+
+- Restricted the separated harmonic analysis formula to nonnegative orders and
+  specified recovery of negative orders.
+- Required sign-symmetric spectral masks and the explicit coefficient reality
+  convention for real localized stirring.
+- Distinguished dissipation of relative enstrophy from absolute enstrophy.
+- Restored the complex longitude basis convention and the expanded DFT name.
+- Removed the unused Hessian minimum test.
+- Kept each chapter summary together, eliminating an isolated continuation page.
+
+Both reviews closed without remaining blockers. The final one-line basis-choice
+wording was rebuilt and its page inspected after the all-page review.
+
+Verification: 47 mathematical probes, all 73 equation labels and 202 teaching
+labels, 172 internal PDF links, chapter destinations, matching page numbers,
+running chapter/subchapter headers, and source/build hashes passed. The student
+PDF contains no proofs, exercise solutions, or pointers to the instructor file.
+Three-pass XeLaTeX produced no overfull boxes, missing glyphs, or unresolved
+references. Every page was rendered and visually inspected.
+
+The book rendered successfully: 31 HTML pages and 1,416 local HTML links/fragments
+checked with no broken target. Ten mathematical book chapters match the concise
+sources. The physical companion retains ownership of the fluid sequence; the
+book's broader operator-learning chapter and whole-line transform appendix are
+maintained separately. Concurrent physical-companion work, Isca modifications,
+and unrelated notes were preserved.

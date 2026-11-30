@@ -22,8 +22,8 @@ def assemble(check=False):
     toc += ['<li><a href="#references">References</a></li>', '</ul>', '</nav>']
     metadata = '''---
 title: "Mathematical prerequisites"
-subtitle: "From fields and conservation to spherical analysis and operator maps"
-date: "22 November 2026"
+subtitle: "Mathematics for the barotropic vorticity equation and stochastic stirring"
+date: "30 November 2026"
 lang: en-US
 documentclass: report
 classoption: [oneside, openany]
@@ -74,31 +74,33 @@ def main():
             assert '## Chapter summary' in text, path
             object_numbers = re.findall(r'^\*\*(?:Definition|Assumption|Model|Law|Postulate|Result|Example|Counterexample|Remark) (\d+\.\d+) - ', text, re.M)
             chapter_number = int(path.name[:2])
-            assert object_numbers == [f'{chapter_number}.{i}' for i in range(1,len(object_numbers)+1)], path
-            previous_result = None
-            for match in re.finditer(r'^\*\*(Result (\d+\.\d+) - [^\n]+|(?:Proof|Derivation) of Result (\d+\.\d+))\*\*', text, re.M):
-                if match[2]: previous_result = match[2]
-                else: assert match[3] == previous_result, (path,'Proof target',match[3],previous_result)
-            exercises = re.findall(r'^\*\*Exercise (\d+\.\d+) - ', text, re.M)
-            assert exercises == [f'{chapter_number}.{i}' for i in range(1,len(exercises)+1)], path
+            numbers = [tuple(map(int, x.split('.'))) for x in object_numbers]
+            assert numbers == sorted(set(numbers)), (path, 'Object identifiers')
+            assert all(c == chapter_number for c, _ in numbers), path
+            assert not re.search(r'\.tb-(?:proof|exercise)|\*\*(?:Proof|Derivation|Solution)', text), path
+            assert not re.search(r'instructor|answer key|omitted proof|proof is not', text, re.I), path
             for heading, body in re.findall(r'^## ([^\n]+)\n(.*?)(?=^## |\Z)', text, re.M | re.S):
-                assert '**Exercise ' in body, (path,heading)
                 if heading != 'Chapter summary':
                     first = body.strip().split('\n\n',1)[0]
                     assert not first.startswith((':::', '**Definition', '**Result')), (path,heading)
-            for target in re.findall(r'\*\*(?:Proof|Derivation) of Result (\d+\.\d+)\*\*', text):
-                assert re.search(r'^\*\*Result '+re.escape(target)+r' - ', text,re.M), (path,target)
         tags = re.findall(r'\\tag\{([^}]+)\}', '\n'.join(p.read_text() for p in CHAPTERS))
         assert len(tags) == len(set(tags)), 'Duplicate equation tags'
-        for number, path in enumerate(CHAPTERS, 1):
-            actual = re.findall(r'\\tag\{([^}]+)\}', path.read_text())
-            assert actual == [f'{number}.{i}' for i in range(1, len(actual)+1)], path
-        prompts = set(re.findall(r'^\*\*Exercise (\d+\.\d+) - ', '\n'.join(p.read_text() for p in CHAPTERS), re.M))
-        answers = re.findall(r'^\*\*Solution to Exercise (\d+\.\d+) - ', (ROOT/'instructor-solutions.md').read_text(), re.M)
-        assert len(answers) == len(set(answers)) and prompts == set(answers), 'Exercise/key mismatch'
+        for path in CHAPTERS:
+            chapter_number = int(path.name[:2])
+            actual = [tuple(map(int, x.split('.'))) for x in re.findall(r'\\tag\{([^}]+)\}', path.read_text())]
+            assert actual == sorted(set(actual)), (path, 'Equation identifiers')
+            assert all(c == chapter_number for c, _ in actual), path
+        student = '\n'.join(p.read_text() for p in CHAPTERS)
+        prose = re.sub(r'\[@[^\]]+\]', '', student)
+        references = re.findall(r'\((\d+\.\d+)\)', prose)
+        assert set(references) <= set(tags), ('Dangling equation references', set(references)-set(tags))
+        key = (ROOT/'instructor-solutions.md').read_text()
+        prompts = re.findall(r'^\*\*Exercise (\d+\.\d+) - ', key, re.M)
+        answers = re.findall(r'^\*\*Solution to Exercise (\d+\.\d+) - ', key, re.M)
+        assert len(prompts) == len(set(prompts)) and set(prompts) == set(answers), 'Exercise/key mismatch'
         sync(check=True)
         assemble(check=True)
-        print(f'Checked {len(CHAPTERS)} chapters, {len(tags)} unique sequential equations, and book source parity.')
+        print(f'Checked {len(CHAPTERS)} chapters, {len(tags)} unique ordered equations, and book source parity.')
         return
     source = assemble()
     if args.sync_book:
@@ -126,16 +128,16 @@ def main():
         inputs = [SOURCE, ROOT/'header.tex', ROOT/'headers.lua', ROOT/'objects.lua', Path(__file__), repo/'book/references.bib']
         evidence = [repo/'papers'/name for name in (
             'methods-of-mathemacial-for-physicists.pdf',
-            'atmospheric-and-oceanic-fluid-dymamics.pdf', 'fno.pdf', 'sfno.pdf')]
+            'atmospheric-and-oceanic-fluid-dymamics.pdf', 'vallis-etal-2024.pdf')]
         digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
-        record = {'date': '2026-11-22',
+        record = {'date': '2026-11-30',
                   'input_sha256': {str(p.relative_to(repo)): digest(p) for p in inputs},
                   'evidence_sha256': {str(p.relative_to(repo)): digest(p) for p in evidence},
                   'pdf_sha256': digest(ROOT/'mathematical-prerequisites.pdf'),
                   'repository_revision_at_build': subprocess.check_output(['git','rev-parse','HEAD'], cwd=repo, text=True).strip(),
                   'pandoc': subprocess.check_output(['pandoc','--version'], text=True).splitlines()[0],
                   'engine': 'XeLaTeX; three passes; report; A4; 11pt',
-                  'book_equations': 'M prefix on equations, objects, and exercises; physical companion owns fluid sequence',
+                  'book_equations': 'M prefix on equations and objects; physical companion owns fluid sequence; operators are a standalone book extension',
                   'editorial_skill': '/Users/tal.glanzman/own/dotfiles/agent/skills/tg-make-textbook/SKILL.md',
                   'student_edition': True,
                   'teaching_objects': len(re.findall(r'^\*\*(?:Definition|Assumption|Model|Law|Postulate|Result|Example|Counterexample|Remark) \d+\.\d+ - ', source.read_text(), re.M)),

@@ -1,6 +1,6 @@
-# Probability, averages, and climatological estimates {#ch-statistics}
+# Random forcing, averages, and correlation {#ch-statistics}
 
-What does an average estimated from a simulation mean? Spatial integration, time averaging, and ensemble expectation are distinct operations. We introduce their probability assumptions, derive the effect of serial dependence on an estimated mean, and identify what a quadratic prediction objective can recover.
+What does an average estimated from a simulation mean? Spatial integration, time averaging, and ensemble expectation are distinct operations. We specify forcing variance and memory, then state how serial dependence limits the precision of an estimated mean.
 
 ## Random variables, expectation, and covariance
 
@@ -43,15 +43,9 @@ A Gaussian (normal) variable has density $p_X(x)=(2\pi\sigma_X^2)^{-1/2}\exp[-(x
 :::
 
 ::: {.tb-result #obj-11-6}
-**Result 11.6 - Independent means and the central limit theorem (quoted)**
+**Result 11.6 - Independent means and the central limit theorem**
 
 For independent identically distributed samples with variance $0<\sigma_X^2<\infty$, the sample mean has variance $\sigma_X^2/N$. The central limit theorem gives an asymptotically Gaussian standardized mean under these assumptions; correlated time samples need additional hypotheses. [@ArfkenWeber2005, Sections 19.5-19.6].
-:::
-
-::: {.tb-exercise #ex-11-1}
-**Exercise 11.1 - Scale a random variable**
-
-*Application.* If $Y=3X+2$ with finite second moments, express its mean and variance in terms of those of $X$.
 :::
 
 ## Spatial, temporal, and ensemble means
@@ -82,12 +76,6 @@ For example, $X(t)=B$ with one random constant $B$ for an entire trajectory is s
 A finite-time climatological estimate can retain initial-state transients, sampling variability, and slow fluctuations. Excluding an initial adjustment interval (spin-up) is a modeling decision whose adequacy requires diagnostics; it is not a theorem that any fixed exclusion time yields equilibrium. Independent simulations and adjacent windows of one simulation are not interchangeable sampling units.
 :::
 
-::: {.tb-exercise #ex-11-2}
-**Exercise 11.2 - Name the missing averaging assumption**
-
-*Reasoning.* A time series has constant ensemble mean and covariance depending only on lag. Does that prove its long-time mean equals the ensemble mean? Explain with the random-constant example.
-:::
-
 ## Autocorrelation and uncertainty of a mean
 
 Positive serial correlation reduces the information in a fixed number of time samples. The variance of a mean follows from all pairwise covariances. Sources: [@ArfkenWeber2005, Section 19.6]; time-correlation interpretation: [@Vallis2006, Section 10.2].
@@ -113,16 +101,10 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result 11.12**
-
-Expand the centered sum before taking expectation to obtain the double covariance sum. There are $N$ diagonal terms and $N-k$ pairs at each positive lag $k$, with the same number at negative lag. Substituting $\operatorname{Cov}(X_j,X_{j+k})=\sigma^2\rho_k$ gives (11.2). $\square$
-:::
-
 ::: {.tb-definition #obj-11-13}
 **Definition 11.13 - Variance-equivalent effective sample count**
 
-There are $N-k$ pairs at each positive lag and the same number at negative lag, explaining the factor two. Define $N_{\rm eff}=N/[1+2\sum_{k=1}^{N-1}(1-k/N)\rho_k]$ when the denominator is positive; then $\operatorname{Var}(\overline X)=\sigma^2/N_{\rm eff}$. This is a variance-equivalent sample count, not literally a count of independent observations. Negative correlation can make it exceed $N$.
+Define $N_{\rm eff}=N/[1+2\sum_{k=1}^{N-1}(1-k/N)\rho_k]$ when the denominator is positive; then $\operatorname{Var}(\overline X)=\sigma^2/N_{\rm eff}$. This is a variance-equivalent sample count, not literally a count of independent observations. Negative correlation can make it exceed $N$.
 :::
 
 ::: {.tb-example #obj-11-14}
@@ -131,60 +113,59 @@ There are $N-k$ pairs at each positive lag and the same number at negative lag, 
 For $\rho_k=r^k$, $|r|<1$, and $N$ long relative to the correlation decay, the bracket approaches $(1+r)/(1-r)$. With $r=0.8$, $N_{\rm eff}\approx N/9$. If correlations are estimated from a short series, the estimated effective count is itself uncertain. A decorrelation formula does not establish stationarity or supply independent replicas.
 :::
 
-::: {.tb-exercise #ex-11-3}
-**Exercise 11.3 - Use negative correlation**
+## Finite-memory stirring
 
-*Interpretation.* For a long series with $\rho_k=r^k$ and $r=-1/2$, what is the approximate ratio $N_{\rm eff}/N$? Does this denote a literal count of independent observations?
-:::
+An autoregressive recurrence specifies forcing memory independently of the fluid response. A spectral mask sets the initial forcing scales; spatial localization mixes them. Source: [@VallisEtAl2004, Section 3 and Appendix A].
 
-## Squared-error prediction and normalization
+::: {.tb-model #obj-11-18}
+**Model 11.18 - Autoregressive forcing with prescribed variance**
 
-The conditional mean minimizes expected squared error. This identifies the target of a quadratic loss but does not establish optimality for a relative-error loss. Sources: [@ArfkenWeber2005, Sections 19.2, 19.6]; projection argument follows Chapter 4.
-
-::: {.tb-definition #obj-11-15}
-**Definition 11.15 - Conditional mean and conditional variance**
-
-For predictor information $X$ and square-integrable scalar target $Y$, the conditional expectation $m(X)=\mathbb E[Y\mid X]$ is the mean given that information; it is characterized by $\mathbb E[(Y-m(X))h(X)]=0$ for suitable functions $h$. For a square-integrable predictor $a(X)$, the conditional variance is $\operatorname{Var}(Y\mid X)=\mathbb E[(Y-m(X))^2\mid X]$.
-:::
-
-::: {.tb-result #obj-11-16}
-**Result 11.16 - The conditional mean minimizes quadratic risk**
-
-Let $Y$ and the predictor $a(X)$ have finite second moments. For $m(X)=\mathbb E[Y\mid X]$,
+Let $s^n$ be one real forcing component at $t_n=n\Delta t$, where $\Delta t>0$. Choose memory time $\tau>0$ and stationary standard deviation $\sigma_s>0$. Innovations $\xi^n$ are independent of each other and of the past, with mean zero and variance one. The autoregressive process of order one, AR(1), is
 
 $$
-\mathbb E[(Y-a(X))^2\mid X]
-=\operatorname{Var}(Y\mid X)+[m(X)-a(X)]^2.
-\tag{11.3}
+s^{n+1}=\alpha s^n+\sigma_s\sqrt{1-\alpha^2}\,\xi^n,
+\qquad \alpha=e^{-\Delta t/\tau}.
+\tag{11.4}
 $$
 
-Consequently $a(X)=m(X)$ minimizes expected squared error.
+Here $[s^n]=[\sigma_s]=\mathrm s^{-2}$; $\alpha$ and $\xi^n$ are dimensionless. The initial state must also be specified. Gaussian innovations give a Gaussian stationary process; centered uniform innovations give different higher moments even at the same variance.
 :::
 
-::: {.tb-proof}
-**Proof of Result 11.16**
+::: {.tb-result #obj-11-19}
+**Result 11.19 - Stationary forcing covariance**
 
-Expand $Y-a=(Y-m)+(m-a)$; the cross term vanishes conditionally. This proves the optimum. It extends to a fixed weighted quadratic norm on finite-dimensional profiles by summing the component identities. It does not automatically extend to $\mathbb E[\|Y-a\|/\|Y\|]$, whose weighting and unsquared norm differ. Also, variability between targets with the same external configuration need not be irreducible when the predictor sees extra state information. $\square$
+For (11.4), finite initial second moment gives mean tending to zero and variance tending to $\sigma_s^2$. In the second-order stationary state,
+
+$$
+\operatorname{Cov}(s^{n+k},s^n)=\sigma_s^2\alpha^{|k|}
+=\sigma_s^2e^{-|k|\Delta t/\tau}.
+\tag{11.5}
+$$
+
+Thus $\tau$ is an e-folding time: the correlation at that elapsed lag is $e^{-1}$. It is the imposed forcing memory, not necessarily the fluid's correlation time.
 :::
 
-::: {.tb-definition #obj-11-17}
-**Definition 11.17 - Affine normalization for learning**
+::: {.tb-example #obj-11-20}
+**Example 11.20 - Uniform innovations and the variance scale**
 
-For a scalar training variable $x$, a mean $m$, standard deviation $s$, and small positive $\epsilon$ in the same units as $x$, affine normalization is $z=(x-m)/(s+\epsilon)$, with inverse $x=(s+\epsilon)z+m$. Fit these scales on training data only to avoid using held-out information. Equal sample weights for a numerical scaling convention need not coincide with physical area weights for a climatological mean. One changes coordinates for learning; the other defines an observable.
+If $U$ is uniform on $[-1,1]$, its variance is $1/3$, so $\xi=\sqrt3U$ has unit variance. Using $U$ directly with prefactor $A\sqrt{1-\alpha^2}$ gives stationary component variance $A^2/3$, rather than $A^2$. A stated amplitude requires a stated innovation normalization.
 :::
 
-::: {.tb-exercise #ex-11-4}
-**Exercise 11.4 - Invert a normalization**
+::: {.tb-model #obj-11-21}
+**Model 11.21 - Spectral selection, localization, and mean removal**
 
-*Application.* If $z=(x-m)/(s+\epsilon)$, derive the inverse and state what dimensions $\epsilon$ must have.
+For a degree cutoff $L$, let $\mathcal P_L$ be harmonic projection through degree $L$, let $\mathcal P_0$ retain only the constant harmonic, and let $\mathcal M$ multiply each harmonic coefficient by a specified zero-or-one mask $M_\ell^m$. Require $M_\ell^{-m}=M_\ell^m$. Choose random coefficients with $\eta_\ell^{-m}=(-1)^m\overline{\eta_\ell^m}$ and real $\eta_\ell^0$, so masking preserves a real field. Let $A(\lambda,\varphi)$ be a real dimensionless envelope. A spatial forcing innovation can be defined by
+
+$$
+F_{\rm new}=(I-\mathcal P_0)\mathcal P_L
+\left[A(\lambda,\varphi)\sum_{\ell=0}^{L}\sum_{m=-\ell}^{\ell}
+M_\ell^m\eta_\ell^mY_\ell^m\right].
+\tag{11.6}
+$$
+
+Here $I$ is the identity map and $[\eta_\ell^m]=\mathrm s^{-2}$. The mask selects scales before localization. Multiplication by a nonconstant envelope couples harmonic degrees and orders, so the final field need not remain in the original forcing band. Removing its constant harmonic preserves the zero-mean compatibility of vorticity inversion. The covariance after localization is generally spatially nonuniform.
 :::
 
 ## Chapter summary
 
-Probability assigns weights to outcomes; expectation, variance, and covariance depend on that distribution. Zero covariance does not imply independence. Ensemble, time, zonal, and area averages are different operators. Stationarity is time-shift invariance of specified statistics; ergodicity is an additional long-time averaging property. Equation (11.2) gives exact sample-mean variance from autocorrelations. The conditional mean minimizes quadratic risk by (11.3). Normalization and physical averaging need separate definitions.
-
-::: {.tb-exercise #ex-11-5}
-**Exercise 11.5 - Connect the chapter results**
-
-*Synthesis.* Can ten overlapping windows from one run be assumed independent? For $r=0.8$, how many variance-equivalent samples do $900$ long-series samples supply approximately? Why does predicting the conditional mean not remove conditional variance?
-:::
+Expectation averages over outcomes; variance and covariance require a probability law. Ensemble, time, zonal, and area means are different operations. Stationarity alone does not imply ergodicity. Autocorrelation sets the sample-mean variance (11.2). AR(1) forcing specifies a memory time and innovation variance separately (11.4)-(11.5). Spectral masking precedes localization in (11.6); localization mixes modes, and zero-mode removal preserves Poisson compatibility.

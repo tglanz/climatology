@@ -1,10 +1,10 @@
 # Spectral discretization, quadrature, and stability {#ch-numerics}
 
-When does a finite spectral calculation approximate the continuum problem it is intended to solve? Choosing a finite basis, integrating its coefficients, and advancing them in time are separate decisions. We derive sufficient sampling bounds for scalar products and use modal amplification to check time integration.
+When does a finite spectral calculation approximate the continuum problem it is intended to solve? Choosing a finite basis, integrating its coefficients, and advancing them in time are separate decisions. Sampling bounds control scalar-product projection; modal amplification controls time integration.
 
 ## Projection and the method of weighted residuals
 
-A spectral method approximates a field in a finite basis and imposes equations on its coefficients. Spatial truncation and time integration introduce different errors. Sources: [@ArfkenWeber2005, Sections 10.4, 12.3, 14.6, 17.8]; numerical bounds below are derived for the stated finite spaces.
+A spectral method approximates a field in a finite basis and imposes equations on its coefficients. Spatial truncation and time integration introduce different errors. Sources: [@ArfkenWeber2005, Sections 10.4, 12.3, 14.6, 17.8]; numerical bounds apply to the stated finite spaces.
 
 ::: {.tb-definition #obj-9-1}
 **Definition 9.1 - Finite expansion and Galerkin residual**
@@ -25,12 +25,6 @@ a_i'=\sum_jL_{ij}a_j+\langle\mathcal N(u_K),e_i\rangle+f_i,
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result 9.2**
-
-Insert $u_K=\sum_ja_je_j$ into the residual. Orthonormality makes $\langle\partial_tu_K,e_i\rangle=a_i\prime$. Linearity of $\mathcal L$ gives the matrix term, and moving the other terms to the right yields (9.1). $\square$
-:::
-
 ::: {.tb-definition #obj-9-3}
 **Definition 9.3 - Mass matrix, collocation, and pseudospectral evaluation**
 
@@ -41,12 +35,6 @@ If $\mathcal Le_j=\lambda_je_j$, $L_{ij}=\lambda_j\delta_{ij}$. A nonorthonormal
 **Remark 9.4 - Three independent approximation choices**
 
 Three separate approximations are present: truncating the function space, approximating its integrals, and integrating its coefficient ODEs in time. Increasing the grid alone does not increase the retained degree; decreasing the time step does not remove spatial aliasing.
-:::
-
-::: {.tb-exercise #ex-9-1}
-**Exercise 9.1 - Diagonalize one linear term**
-
-*Application.* If $\mathcal Le_j=-j^2e_j$ and forcing and nonlinearity vanish, derive the Galerkin ODE and its exact solution for $a_j(0)=A_j$.
 :::
 
 ## Gauss-Legendre quadrature and a spherical grid
@@ -74,12 +62,6 @@ $$
 The explicit weight formula is the NIST Gauss-Legendre formula [@NISTDLMFQuadrature].
 :::
 
-::: {.tb-proof}
-**Proof of Result 9.6**
-
-Here $\deg p$ is polynomial degree. To prove the exactness, divide any polynomial of degree at most $2n-1$ as $p=P_ns+r$, with $s,r$ of degree at most $n-1$. Orthogonality gives $\int P_ns=0$, and $p(\mu_i)=r(\mu_i)$. Integrating the degree-$(n-1)$ Lagrange interpolant of $r$ exactly therefore integrates $p$. The Lagrange function that is one at $\mu_i$ and zero at the other nodes is $\ell_i(\mu)=P_n(\mu)/[(\mu-\mu_i)P_n'(\mu_i)]$; hence $w_i=\int\ell_i$. Evaluating this integral with the Legendre recurrence yields the explicit weight formula in (9.2), specified by the NIST Gauss-Legendre rule. This argument explains the extra exact degrees without assuming uniform latitude spacing. $\square$
-:::
-
 ::: {.tb-definition #obj-9-7}
 **Definition 9.7 - Full Gaussian grid**
 
@@ -100,27 +82,15 @@ $$
 The equality is exact for functions in the respective quadrature exactness classes; for general fields it is an approximation.
 :::
 
-::: {.tb-proof}
-**Proof of Result 9.8**
-
-Write the area integral as $\int_{-1}^1\int_0^{2\pi}f(\mu,\lambda)d\lambda\,d\mu$. Apply the longitude weight $2\pi/M$ and latitude weights $w_i$, then divide by the total solid angle $4\pi$ for the mean. This gives (9.3); exactness follows whenever both component rules are exact on the integrand. $\square$
-:::
-
 ::: {.tb-example #obj-9-9}
 **Example 9.9 - Area weights and their polynomial limit**
 
 For a zonal profile the normalized latitude weights are $w_i/2$. Multiplying by another $\cos\varphi_i$ would count the area Jacobian twice. With $n=2$, nodes $\pm1/\sqrt3$ and weights one give the exact mean $1/3$ for $\mu^2$, but $1/9$ for $\mu^4$ instead of $1/5$; degree four exceeds the exactness guarantee.
 :::
 
-::: {.tb-exercise #ex-9-2}
-**Exercise 9.2 - Choose a quadrature order**
-
-*Application.* How many Gauss-Legendre nodes suffice to integrate every polynomial of degree $8$ exactly? Is the two-node rule sufficient for $\mu^4$?
-:::
-
 ## Exact harmonic recovery and nonlinear aliasing
 
-Recovering a degree-$L$ field needs fewer nodes than exactly projecting a quadratic product back to that degree. Dealiasing addresses this second requirement. Sources: [@ArfkenWeber2005, Sections 12.5-12.6, 14.6]; the sufficient spherical bounds follow below.
+Recovering a degree-$L$ field needs fewer nodes than exactly projecting a quadratic product back to that degree. Dealiasing addresses this second requirement. Sources: [@ArfkenWeber2005, Sections 12.5-12.6, 14.6]; the bounds below concern scalar products, not arbitrary vector-derivative nonlinearities.
 
 ::: {.tb-definition #obj-9-10}
 **Definition 9.10 - Separated spherical analysis**
@@ -131,19 +101,15 @@ For a scalar field bandlimited to degree $L$, longitude analysis forms $F_m(\mu_
 ::: {.tb-result #obj-9-11}
 **Result 9.11 - Exact recovery of a degree-limited scalar field**
 
-For a scalar field bandlimited to degrees through $L$, exact arithmetic and a full Gaussian grid satisfying the displayed bounds recover its coefficients:
+For a scalar field bandlimited to degrees through $L$, exact arithmetic and a full Gaussian grid satisfying the displayed bounds recover its nonnegative-order coefficients, $0\le m\le\ell\le L$:
 
 $$
 f_\ell^m=2\pi N_{\ell m}\sum_iw_iF_m(\mu_i)P_\ell^m(\mu_i),
 \qquad n\ge L+1,\quad M\ge2L+1.
 \tag{9.4}
 $$
-:::
 
-::: {.tb-proof}
-**Proof of Result 9.11**
-
-These bounds make (9.4) exact in exact arithmetic for the stated bandlimited field. Longitude orthogonality eliminates different orders without aliasing. For the same order, the product $P_\ell^mP_j^m$ is $(1-\mu^2)^m$ times two polynomial derivatives, with total degree at most $\ell+j\le2L$. Gaussian quadrature therefore integrates it exactly. Individual odd-order functions need not be polynomials; their same-order products are. $\square$
+For a real field, negative orders follow from $f_\ell^{-m}=(-1)^m\overline{f_\ell^m}$. For a complex field, analyze negative orders using the conjugate basis defined in (8.5).
 :::
 
 ::: {.tb-result #obj-9-12}
@@ -157,27 +123,15 @@ M>3L,\qquad 2n-1\ge3L.
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result 9.12**
-
-The product of two degree-$L$ scalar fields can contain degree $2L$. To compute its coefficients only through degree $L$, the integrand contains three harmonics. The largest possible longitude frequency in this triple product is $3L$, so the strict inequality prevents a nonzero multiple of $M$ from masquerading as zero. After longitude selection, the sum of the three absolute orders is even, because their signed sum is zero. The factors $(1-\mu^2)^{|m|/2}$ therefore combine into an integer power. The surviving latitude integrand is a polynomial of degree at most $3L$, and (9.2) applies. This proves exact low-degree projection, not exact recovery of every degree of the product. It is the reason for padding by roughly a factor $3/2$ relative to the minimal linear-transform grid. Vector derivatives and higher nonlinearities need their own degree analysis. $\square$
-:::
-
 ::: {.tb-example #obj-9-13}
 **Example 9.13 - Linear recovery is weaker than nonlinear projection**
 
 For $L=2$, linear recovery needs $n\ge3$, $M\ge5$; quadratic projection needs $n\ge4$, $M\ge7$. A solver may use larger integer-friendly sizes. A Fourier example makes the danger explicit: on eight longitude points, multiplying mode $3$ by mode $3$ produces mode $6$, which aliases to $-2$. Truncating after this aliased transform cannot identify which $-2$ contribution was physical. Filtering damps modes; dealiasing prevents an incorrect projection. They are different operations.
 :::
 
-::: {.tb-exercise #ex-9-3}
-**Exercise 9.3 - A strict longitude bound**
-
-*Application and boundary case.* At $L=4$, give sufficient $n,M$ for quadratic projection. Why is $M=12$ excluded by (9.5)?
-:::
-
 ## Time stepping and numerical stability
 
-Exact spatial modes do not guarantee stable time stepping. Each modal growth factor must fit the time integrator's stability region. Source: [@ArfkenWeber2005, Section 9.8, modal diffusion]; the discrete amplification calculation is given here explicitly.
+Exact spatial modes do not guarantee stable time stepping. Each modal growth factor must fit the time integrator's stability region. Source: [@ArfkenWeber2005, Section 9.8, modal diffusion]; the bounds below apply to the stated scalar modal equations.
 
 ::: {.tb-definition #obj-9-14}
 **Definition 9.14 - Forward-Euler modal amplification**
@@ -197,12 +151,6 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result 9.15**
-
-The amplification factor is $1-\gamma\Delta t$. Requiring its absolute value to be at most one gives the scalar interval. The largest spherical diffusive rate occurs at degree $L$, so apply the interval to $\gamma_L=\kappa L(L+1)/R^2$. $\square$
-:::
-
 ::: {.tb-counterexample #obj-9-16}
 **Counterexample 9.16 - A small Euler step does not stabilize pure advection**
 
@@ -215,12 +163,6 @@ For pure advection $a'=-i\omega a$ with real nonzero $\omega$, forward Euler ins
 The Courant number $C=U\Delta t/\Delta x$ compares motion in one step with a grid spacing. A Courant bound is scheme-dependent, not a universal theorem that $C\le1$ suffices for every method. Consistency means local discretization error vanishes as resolution increases; stability controls error amplification; convergence means the numerical solution approaches the desired continuum solution. Each is a separate claim.
 :::
 
-::: {.tb-exercise #ex-9-4}
-**Exercise 9.4 - Separate stability from accuracy**
-
-*Calculation and interpretation.* For $a\prime=-\gamma a$, compare backward Euler amplification at $\gamma\Delta t=10$ with exact amplification. Is its magnitude bounded by one?
-:::
-
 ## Weighted errors and verification
 
 A numerical norm approximates a specified continuum norm. Coordinates and weights belong to the scientific definition of an error. Sources: [@ArfkenWeber2005, Sections 10.3-10.4, 12.3]; formulas follow from (9.3).
@@ -228,7 +170,7 @@ A numerical norm approximates a specified continuum norm. Coordinates and weight
 ::: {.tb-definition #obj-9-18}
 **Definition 9.18 - Gaussian-weighted error measures**
 
-Let $a_i=w_i/2$ for a zonal profile, truth $y_i$, prediction $\widehat y_i$, and error $e_i=\widehat y_i-y_i$. Then
+Let $a_i=w_i/2$ for a zonal profile, reference $y_i$, approximation $\widehat y_i$, and error $e_i=\widehat y_i-y_i$. Then
 
 $$
 \operatorname{RMSE}_A=\left(\sum_ia_ie_i^2\right)^{1/2},
@@ -240,7 +182,7 @@ $$
 ::: {.tb-remark #obj-9-19}
 **Remark 9.19 - Units, zero targets, and multiple variables**
 
-RMSE means root-mean-square error and has the field's units; relative $L^2$ is dimensionless and undefined for zero-norm truth. An arbitrary positive denominator floor defines a different score. For a full field use weights $w_i/(2M)$. Errors of variables with different units need separate reporting or explicit scales before aggregation.
+RMSE means root-mean-square error and has the field's units; relative $L^2$ is dimensionless and undefined for a zero-norm reference. An arbitrary positive denominator floor defines a different score. For a full field use weights $w_i/(2M)$. Errors of variables with different units need separate reporting or explicit scales before aggregation.
 :::
 
 ::: {.tb-remark #obj-9-20}
@@ -249,24 +191,24 @@ RMSE means root-mean-square error and has the field's units; relative $L^2$ is d
 Useful independent checks are a constant's area, one harmonic's coefficients, a transform round trip, discrete Parseval, and an analytic diffusion mode. The first two test normalization and phase; the round trip alone does not test continuous sampling. Convergence studies vary retained degree, quadrature density, and time step separately. Reversing latitude requires reversing both data and weights; a changed longitude origin changes Fourier phases.
 :::
 
-::: {.tb-exercise #ex-9-5}
-**Exercise 9.5 - Check the zero predictor**
+## A spherical diffusion check
 
-*Boundary case.* For nonzero-norm truth, what is weighted relative $L^2$ error of a zero prediction? What if truth also vanishes?
+A single harmonic provides an exact check of normalization, the Laplacian eigenvalue, and time integration. Sources: [@ArfkenWeber2005, Sections 9.8, 12.6].
+
+::: {.tb-example #obj-9-21}
+**Example 9.21 - A decaying degree-two field**
+
+For $u_t=\kappa\Delta_su$ with $\kappa>0$, take $u(\mu,0)=\mu^2-1/3=(2/3)P_2(\mu)$, where $\mu=\sin\varphi$. The exact field and area mean square are
+
+$$
+u(\mu,t)=e^{-6\kappa t/R^2}(\mu^2-1/3),
+\qquad \langle u^2\rangle_A=\frac4{45}e^{-12\kappa t/R^2}.
+\tag{9.8}
+$$
+
+The mean remains zero. The field decay rate is $6\kappa/R^2$; its squared norm decays twice as fast.
 :::
 
 ## Chapter summary
 
 Galerkin methods enforce residual orthogonality. Gaussian quadrature uses Legendre roots and integrates through degree $2n-1$. Spherical integration weights already include the latitude Jacobian. Linear transform recovery needs (9.4), while exact scalar quadratic projection needs (9.5). Aliasing, filtering, and truncation are distinct. Modal amplification yields the diffusion time-step bound (9.6). Weighted errors approximate a chosen physical-area norm.
-
-::: {.tb-exercise #ex-9-6}
-**Exercise 9.6 - Connect the chapter results**
-
-*Synthesis.* Give sufficient $n,M$ for linear recovery and quadratic projection at $L=3$. Does adding latitude points change a fixed spectral cutoff? Why can a stable implicit diffusion step still be inaccurate?
-:::
-
-::: {.tb-exercise #ex-9-7}
-**Exercise 9.7 - A conserved mean in exact Galerkin transport**
-
-*Independent proof.* On a closed sphere let a prescribed smooth tangent velocity be divergence-free, and take $q_t=-\mathbf u\cdot\nabla_sq$. An exact Galerkin approximation retains the constant harmonic. Prove that its mean coefficient stays constant. Which step would require a new check with approximate quadrature?
-:::

@@ -36,22 +36,10 @@ e^{i\alpha}=\cos\alpha+i\sin\alpha,\qquad
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result M1.3**
-
-Separate the even and odd terms of the exponential series. The even terms sum to $\cos\alpha$, and the odd terms sum to $i\sin\alpha$. Conjugating changes $i$ to $-i$; multiplying the two conjugate exponentials gives $e^{i\alpha}e^{-i\alpha}=1$. $\square$
-:::
-
 ::: {.tb-definition #obj-1-4}
 **Definition M1.4 - Physical dimensions and admissible operations**
 
 Use $[q]$ for the physical dimensions of $q$. An equation can add only quantities with the same dimensions. If length and time have units $\mathrm m$ and $\mathrm s$, velocity has $[u]=\mathrm m\,\mathrm s^{-1}$, vorticity has $[\zeta]=\mathrm s^{-1}$, and a diffusivity has $[\kappa]=\mathrm m^2\,\mathrm s^{-1}$. Derivatives divide by the units of the independent variable. A logarithm or an exponential requires a dimensionless argument. For example, $\exp(-\kappa k^2t)$ is admissible when $k$ has units $\mathrm m^{-1}$.
-:::
-
-::: {.tb-exercise #ex-1-1}
-**Exercise M1.1 - Check a decay exponent**
-
-*Application.* A decay model uses $e^{-\kappa kt}$. If $[\kappa]=\mathrm m^2\,\mathrm s^{-1}$, $[k]=\mathrm m^{-1}$, and $[t]=\mathrm s$, is the exponent admissible? How would a diffusive exponent change?
 :::
 
 ## Vectors, bases, and linear maps
@@ -85,7 +73,7 @@ A map $A$ is linear if $A(\alpha\mathbf u+\beta\mathbf v)=\alpha A\mathbf u+\bet
 :::
 
 ::: {.tb-result #obj-1-8}
-**Result M1.8 - Invertibility in finite dimensions (quoted)**
+**Result M1.8 - Invertibility in finite dimensions**
 
 For a linear map between two $n$-dimensional spaces, an inverse exists if and only if its kernel is zero, equivalently its range is the whole target. For a square representing matrix, this is also equivalent to a nonzero determinant, its signed volume factor [@ArfkenWeber2005, Section 3.2].
 :::
@@ -94,12 +82,6 @@ For a linear map between two $n$-dimensional spaces, an inverse exists if and on
 **Definition M1.9 - Complex inner products and adjoint matrices**
 
 For complex vectors use the inner product $\langle\mathbf u,\mathbf v\rangle=\sum_j u_j\overline{v_j}$, linear in its first argument throughout this guide. The adjoint matrix $A^*=\overline A^{\mathsf T}$ is the conjugate transpose. A Hermitian matrix has $A=A^*$; a unitary matrix has $A^*A=I$. Unitary changes of coordinates preserve inner products and norms. A real unitary matrix is called orthogonal.
-:::
-
-::: {.tb-exercise #ex-1-2}
-**Exercise M1.2 - Change coefficients without changing length**
-
-*Application.* Let $Q=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ and $\mathbf u=(2,1)^{\mathsf T}$. Compute $Q\mathbf u$ and compare lengths. Is $Q$ orthogonal?
 :::
 
 ## Eigenvectors, projection, and conditioning
@@ -118,24 +100,8 @@ An eigenvector is a nonzero vector $\mathbf v$ such that $A\mathbf v=\lambda\mat
 If $A=A^*$ in the complex Euclidean inner product, every eigenvalue is real and eigenvectors with distinct eigenvalues are orthogonal.
 :::
 
-::: {.tb-proof}
-**Proof of Result M1.11**
-
-Use the adjoint identity to compare the scalar with its conjugate. For $A\mathbf v=\lambda\mathbf v$ and $\mathbf v\ne0$,
-
-$$
-\lambda\|\mathbf v\|^2
-=\langle A\mathbf v,\mathbf v\rangle
-=\langle\mathbf v,A\mathbf v\rangle
-=\overline\lambda\|\mathbf v\|^2.
-\tag{M1.3}
-$$
-
-Thus $\lambda$ is real. Applying the same identity to eigenvectors with eigenvalues $\lambda$ and $\eta$ gives $(\lambda-\eta)\langle\mathbf v,\mathbf w\rangle=0$; distinct eigenvalues have orthogonal eigenvectors. $\square$
-:::
-
 ::: {.tb-result #obj-1-12}
-**Result M1.12 - Finite-dimensional spectral theorem (quoted)**
+**Result M1.12 - Finite-dimensional spectral theorem**
 
 Every Hermitian matrix has an orthonormal eigenbasis: $A=Q\Lambda Q^*$, where $Q$ is unitary and $\Lambda$ is a real diagonal matrix [@ArfkenWeber2005, Sections 3.5-3.6]. The differential analogue will need boundary conditions in [eigenfunction theory](../03-pdes/eigenfunctions.qmd).
 :::
@@ -160,12 +126,6 @@ $$
 Consequently $P\mathbf u$ minimizes the error over that span.
 :::
 
-::: {.tb-proof}
-**Proof of Result M1.14**
-
-The residual $\mathbf u-P\mathbf u$ is orthogonal to each $\mathbf e_j$, hence to $P\mathbf u-\mathbf v$. Expand the squared norm of their sum; both cross terms vanish. This proves (M1.4), and its second term is nonnegative. $\square$
-:::
-
 ::: {.tb-definition #obj-1-15}
 **Definition M1.15 - Induced norm and condition number**
 
@@ -184,30 +144,12 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result M1.16**
-
-Subtract the equations to get $\delta\mathbf u=A^{-1}\delta\mathbf b$. The induced norm gives $\|\delta\mathbf u\|\le\|A^{-1}\|\|\delta\mathbf b\|$ and $\|\mathbf b\|\le\|A\|\|\mathbf u\|$. Combine these bounds and divide by the nonzero norms. $\square$
-:::
-
 ::: {.tb-example #obj-1-17}
 **Example M1.17 - A small eigenvalue amplifies noise**
 
 For $A=\operatorname{diag}(1,\varepsilon)$ with $0<\varepsilon\ll1$, noise in the second component is amplified by $1/\varepsilon$. A zero eigenvalue requires a compatibility condition and an additional choice fixing the nullspace component; division by zero is not an inversion method.
 :::
 
-::: {.tb-exercise #ex-1-3}
-**Exercise M1.3 - Project onto a line**
-
-*Application.* Project $(2,1)$ onto the span of $(1,1)/\sqrt2$. Verify (M1.4) with comparison vector $(1,1)$.
-:::
-
 ## Chapter summary
 
 A field has a domain, value type, and units. A basis defines coefficients; a linear map acts on vectors; its nullspace controls uniqueness. Complex conjugation defines a positive inner product. Hermitian matrices have real eigenvalues and orthonormal eigenbases. Orthogonal projection minimizes squared error by (M1.4). Conditioning measures sensitivity through (M1.5).
-
-::: {.tb-exercise #ex-1-4}
-**Exercise M1.4 - Connect the chapter results**
-
-*Synthesis.* Why does multiplying a complex Fourier coefficient by $e^{i\alpha}$ preserve its squared modulus? What prevents a unique solution of $\operatorname{diag}(1,0)\mathbf u=(1,1)$?
-:::

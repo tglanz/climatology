@@ -11,3 +11,23 @@ function Header(el)
     return {el, pandoc.RawBlock('latex', '\\markboth{' .. title .. '}{' .. (subtitles[title] or title) .. '}')}
   end
 end
+
+-- Keep each short chapter recap with its heading and on one page.
+function Blocks(blocks)
+  if not FORMAT:match('latex') then return nil end
+  local result = pandoc.Blocks{}
+  local summary = false
+  for _, block in ipairs(blocks) do
+    if block.t == 'Header' and block.level == 2 and
+       pandoc.utils.stringify(block.content) == 'Chapter summary' then
+      result:insert(pandoc.RawBlock('latex', '\\begin{samepage}'))
+      summary = true
+    end
+    result:insert(block)
+    if summary and block.t == 'Para' then
+      result:insert(pandoc.RawBlock('latex', '\\end{samepage}'))
+      summary = false
+    end
+  end
+  return result
+end
