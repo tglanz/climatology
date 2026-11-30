@@ -411,11 +411,6 @@ window.Quarto = {
   <li><a href="#closed-spherical-equation-and-a-sign-check" id="toc-closed-spherical-equation-and-a-sign-check" class="nav-link" data-scroll-target="#closed-spherical-equation-and-a-sign-check"><span class="header-section-number">15.3</span> Closed spherical equation and a sign check</a></li>
   <li><a href="#rossby-waves-from-absolute-vorticity-conservation" id="toc-rossby-waves-from-absolute-vorticity-conservation" class="nav-link" data-scroll-target="#rossby-waves-from-absolute-vorticity-conservation"><span class="header-section-number">15.4</span> Rossby waves from absolute-vorticity conservation</a></li>
   <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">15.5</span> Chapter summary</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">15.6</span> Exercises</a>
-  <ul class="collapse">
-  <li><a href="#sphere-and-inversion" id="toc-sphere-and-inversion" class="nav-link" data-scroll-target="#sphere-and-inversion"><span class="header-section-number">15.6.1</span> Sphere and inversion</a></li>
-  <li><a href="#rossby-waves" id="toc-rossby-waves" class="nav-link" data-scroll-target="#rossby-waves"><span class="header-section-number">15.6.2</span> Rossby waves</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -470,10 +465,7 @@ ds^2=a^2\cos^2\phi\,d\lambda^2+a^2d\phi^2,
 +\frac{1}{a^2\cos\phi}\partial_\phi(\cos\phi\,\partial_\phi b).
 \end{aligned}\tag{P6.2}
 \]</span></p>
-</div>
-<div class="tb-derivation">
-<p><strong>Derivation of Result P6.2</strong></p>
-<p>The divergence follows from fluxes through the sides of a small latitude-longitude cell divided by its area. The curl follows from circulation around the same cell. Inserting the gradient into divergence gives the last formula, the <strong>surface Laplacian</strong> or <strong>Laplace-Beltrami operator</strong>. Its units are inverse length squared. The apparent singularities at <span class="math inline">\(\cos\phi=0\)</span> are coordinate singularities: physical fields must be smooth at the poles, rather than assigning arbitrary, longitude-dependent values there.</p>
+<p>The last operator is the <strong>surface Laplacian</strong>, also called the <strong>Laplace-Beltrami operator</strong>. Polar singularities in these coordinates are not physical singularities: fields must be smooth at the poles.</p>
 </div>
 </section>
 <section id="streamfunction-vorticity-inversion-and-the-jacobian" class="level2" data-number="15.2">
@@ -488,18 +480,14 @@ ds^2=a^2\cos^2\phi\,d\lambda^2+a^2d\phi^2,
 \qquad v=\frac{1}{a\cos\phi}\partial_\lambda\psi.
 \tag{P6.3}
 \]</span></p>
+<p>Velocity follows contours of <span class="math inline">\(\psi\)</span>, the instantaneous <strong>streamlines</strong>. These coincide with parcel trajectories only in steady flow.</p>
 </div>
 <div id="obj-6-4" class="tb-result">
 <p><strong>Result P6.4 - Non-divergence and vorticity inversion</strong></p>
-<p>Conversely, every smooth non-divergent tangent velocity on the sphere admits a global single-valued streamfunction, up to an additive constant, as shown below. A smooth streamfunction defines a tangent velocity with <span class="math inline">\(\nabla_h\cdot\mathbf{u}=0\)</span> and</p>
+<p>Every smooth non-divergent tangent velocity on the sphere admits a global single-valued streamfunction, up to an additive constant. A smooth streamfunction defines a tangent velocity with <span class="math inline">\(\nabla_h\cdot\mathbf{u}=0\)</span> and</p>
 <p><span id="law-inversion"></span> <span class="math display">\[
 \zeta=\nabla_h^2\psi.\tag{P6.4}
 \]</span></p>
-</div>
-<div class="tb-proof">
-<p><strong>Proof of Result P6.4</strong></p>
-<p>Substitution into (P6.2) cancels the mixed derivatives in divergence and gives (P6.4).</p>
-<p>The velocity is tangent to contours of <span class="math inline">\(\psi\)</span>, since <span class="math inline">\(\mathbf{u}\cdot\nabla_h\psi=0\)</span>. These contours are instantaneous <strong>streamlines</strong>; they are parcel trajectories only in steady flow. For completeness, prescribe <span class="math inline">\(d\psi=a\cos\phi\,v\,d\lambda-a u\,d\phi\)</span>. Non-divergence makes its integral around an infinitesimal cell zero, because <span class="math inline">\(\partial_\phi(a\cos\phi\,v)+\partial_\lambda(au)=0\)</span>. By the surface Stokes theorem the integral vanishes around every closed loop bounding a surface; every closed loop on the sphere can be contracted without meeting a hole. Thus path integrals from a fixed point define a global single-valued <span class="math inline">\(\psi\)</span> up to a constant. Pole smoothness joins the coordinate charts without a physical singularity. Other domains need boundary and possible circulation information. In particular, constant mean velocity on a periodic plane is not recovered from periodic vorticity alone; here spherical topology avoids that undetermined harmonic flow. <span class="math inline">\(\square\)</span></p>
 </div>
 <div id="obj-6-5" class="tb-result">
 <p><strong>Result P6.5 - Compatibility and gauge on a sphere</strong></p>
@@ -508,10 +496,7 @@ ds^2=a^2\cos^2\phi\,d\lambda^2+a^2d\phi^2,
 \int_{S_a^2}\zeta\,dA=0,\qquad \int_{S_a^2}\psi\,dA=0.
 \tag{P6.5}
 \]</span></p>
-</div>
-<div class="tb-proof">
-<p><strong>Proof of Result P6.5</strong></p>
-<p>Equation (P6.4) is a <strong>Poisson equation</strong>. Integrating over the closed sphere gives the necessary compatibility condition <span class="math inline">\(\int_{S_a^2}\zeta\,dA=0\)</span>. A smooth globally defined tangent velocity satisfies this by Stokes’ theorem. The Laplacian annihilates constants, so <span class="math inline">\(\psi\)</span> is unique only after fixing a <strong>gauge</strong>, as written in (P6.5). To see uniqueness, subtract two zero-mean solutions. Their difference <span class="math inline">\(d\)</span> satisfies <span class="math inline">\(\nabla_h^2d=0\)</span>, so integration by parts gives <span class="math inline">\(\int|\nabla_hd|^2dA=0\)</span>. Thus <span class="math inline">\(d\)</span> is constant, and its zero mean makes it zero. Existence can be constructed by the harmonic expansion in <a href="../04-geophysical-fluid-dynamics/inversion.html">the companion chapter 8</a>. <span class="math inline">\(\square\)</span></p>
+<p>The inversion is a <strong>Poisson equation</strong> (a Laplacian equation with a specified source). A <strong>gauge</strong> fixes an otherwise arbitrary constant without changing velocity.</p>
 </div>
 <div id="obj-6-6" class="tb-definition">
 <p><strong>Definition P6.6 - Spherical Jacobian</strong></p>
@@ -526,7 +511,7 @@ J(A,B)=\frac{\partial_\lambda A\,\partial_\phi B
 </section>
 <section id="closed-spherical-equation-and-a-sign-check" class="level2" data-number="15.3">
 <h2 data-number="15.3" class="anchored" data-anchor-id="closed-spherical-equation-and-a-sign-check"><span class="header-section-number">15.3</span> Closed spherical equation and a sign check</h2>
-<p>The BVE is nonlinear vorticity advection coupled to an elliptic inversion. Planetary rotation contributes an exact linear longitude derivative on the sphere. <span class="citation" data-cites="BarotropicNotes Vallis2006">(<a href="#ref-BarotropicNotes" role="doc-biblioref"><em>The Barotropic Vorticity Equation</em>, n.d.</a>, eq. 11; <a href="#ref-Vallis2006" role="doc-biblioref">Vallis 2006, sec. 4.4.2</a>)</span></p>
+<p>The BVE is nonlinear vorticity advection coupled to a Poisson inversion. Planetary rotation contributes an exact linear longitude derivative on the sphere. <span class="citation" data-cites="BarotropicNotes Vallis2006">(<a href="#ref-BarotropicNotes" role="doc-biblioref"><em>The Barotropic Vorticity Equation</em>, n.d.</a>, eq. 11; <a href="#ref-Vallis2006" role="doc-biblioref">Vallis 2006, sec. 4.4.2</a>)</span></p>
 <div id="obj-6-7" class="tb-result">
 <p><strong>Result P6.7 - Closed spherical BVE</strong></p>
 <p>For the inviscid, unforced, constant-depth model on a rotating sphere, with <span class="math inline">\(f=2\Omega\sin\phi\)</span> and the zero-mean inversion constraints,</p>
@@ -534,17 +519,7 @@ J(A,B)=\frac{\partial_\lambda A\,\partial_\phi B
 \partial_t\zeta+J(\psi,\zeta+f)=0,
 \qquad \nabla_h^2\psi=\zeta.\tag{P6.7}
 \]</span></p>
-</div>
-<div class="tb-derivation">
-<p><strong>Derivation of Result P6.7</strong></p>
-<p>Combining (P5.4) and (P6.4)-(P6.6), with <span class="math inline">\(f=2\Omega\sin\phi\)</span>, gives (P6.7).</p>
-<p>Indeed <span class="math inline">\(\partial_\phi f=2\Omega\cos\phi\)</span> and <span class="math inline">\(\partial_\lambda f=0\)</span>, so</p>
-<p><span class="math display">\[
-J(\psi,f)=\frac{2\Omega}{a^2}\partial_\lambda\psi,
-\qquad
-\partial_t\nabla_h^2\psi+J(\psi,\nabla_h^2\psi)
-+\frac{2\Omega}{a^2}\partial_\lambda\psi=0.
-\]</span></p>
+<p>For the planetary term, <span class="math inline">\(J(\psi,f)=2\Omega\,\partial_\lambda\psi/a^2\)</span>.</p>
 </div>
 <div id="obj-6-8" class="tb-remark">
 <p><strong>Remark P6.8 - Units and nonlinear closure</strong></p>
@@ -586,14 +561,6 @@ J(\psi,f)=\frac{2\Omega}{a^2}\partial_\lambda\psi,
 \tag{P6.8}
 \]</span></p>
 </div>
-<div class="tb-derivation">
-<p><strong>Derivation of Result P6.13</strong></p>
-<p>Since <span class="math inline">\(\nabla_h^2(-Uy)=0\)</span>, substitute <span class="math inline">\(\psi=-Uy+\psi'\)</span> into the beta-plane BVE and discard products of disturbance amplitudes. This gives</p>
-<p><span class="math display">\[
-(\partial_t+U\partial_x)\nabla_h^2\psi'+\beta\partial_x\psi'=0.
-\]</span></p>
-<p>For the plane wave, <span class="math inline">\(\partial_t\)</span> acts as <span class="math inline">\(-i\sigma\)</span>, <span class="math inline">\(\partial_x\)</span> as <span class="math inline">\(ik_x\)</span>, and <span class="math inline">\(\nabla_h^2\)</span> as <span class="math inline">\(-K^2\)</span>. Inserting these into the linear disturbance equation gives <span class="math inline">\(iK^2(\sigma-Uk_x)+i\beta k_x=0\)</span>. Dividing by <span class="math inline">\(iK^2\)</span> yields (P6.8).</p>
-</div>
 <div id="obj-6-14" class="tb-remark">
 <p><strong>Remark P6.14 - Phase propagation and limits</strong></p>
 <p>Here <span class="math inline">\(c_x\)</span> is zonal phase speed. For <span class="math inline">\(\beta&gt;0\)</span>, its intrinsic value <span class="math inline">\(c_x-U\)</span> is negative. Phase speed describes constant-phase lines, not the velocity of a parcel or necessarily the propagation of a localized wave packet. Shorter waves have smaller intrinsic zonal phase speed in magnitude. At <span class="math inline">\(\beta=0\)</span> and no background potential-vorticity gradient, the restoring term disappears. This result is a small-amplitude local-plane limit, not a replacement for the full spherical nonlinear equation.</p>
@@ -607,26 +574,6 @@ J(\psi,f)=\frac{2\Omega}{a^2}\partial_\lambda\psi,
 <li>The spherical Jacobian is exactly non-divergent advection. The closed BVE is (P6.7).</li>
 <li>Planetary advection is <span class="math inline">\(2\Omega\partial_\lambda\psi/a^2\)</span>. The local linear limit gives the Rossby-wave dispersion relation (P6.8).</li>
 </ul>
-</section>
-<section id="exercises" class="level2" data-number="15.6">
-<h2 data-number="15.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">15.6</span> Exercises</h2>
-<section id="sphere-and-inversion" class="level3" data-number="15.6.1">
-<h3 data-number="15.6.1" class="anchored" data-anchor-id="sphere-and-inversion"><span class="header-section-number">15.6.1</span> Sphere and inversion</h3>
-<div id="exercise-6-1" class="tb-exercise">
-<p><strong>Exercise P6.1 - Why a constant cannot be relative vorticity (conceptual)</strong></p>
-<p>Could a nonzero constant <span class="math inline">\(c\)</span> be the relative vorticity of a smooth globally defined tangent velocity on the sphere? Could a constant be added to streamfunction?</p>
-</div>
-<div id="exercise-6-2" class="tb-exercise">
-<p><strong>Exercise P6.2 - Axisymmetric streamfunction (intermediate)</strong></p>
-<p>Given <span class="math inline">\(\psi=-aU_s\sin\phi\)</span>, recover <span class="math inline">\(u,v,\zeta\)</span> directly from (P6.2)-(P6.3).</p>
-</div>
-</section>
-<section id="rossby-waves" class="level3" data-number="15.6.2">
-<h3 data-number="15.6.2" class="anchored" data-anchor-id="rossby-waves"><span class="header-section-number">15.6.2</span> Rossby waves</h3>
-<div id="exercise-6-3" class="tb-exercise">
-<p><strong>Exercise P6.3 - Rotation, mean current, and wave phase (intermediate)</strong></p>
-<p>For a wave with <span class="math inline">\(k_x\ne0\)</span> and <span class="math inline">\(\beta&gt;0\)</span>, find the uniform eastward current that makes its zonal phase stationary. What happens to the intrinsic phase speed if both wavenumbers double?</p>
-</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
@@ -640,7 +587,6 @@ Arfken, George B., and Hans J. Weber. 2005. <em>Mathematical Methods for Physici
 Vallis, Geoffrey K. 2006. <em>Atmospheric and Oceanic Fluid Dynamics: Fundamentals and Large-Scale Circulation</em>. Cambridge University Press.
 </div>
 </div>
-</section>
 </section>
 
 </main> <!-- /main -->
