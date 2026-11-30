@@ -10,7 +10,7 @@ format:
 
 Teaching objects and equations prefixed **P** retain the companion physical-prerequisites numbering. Mathematical operators are introduced in [vector calculus](../01-vector-calculus/operators.qmd) and [integral theorems](../01-vector-calculus/theorems.qmd). Parcel derivatives and transport are developed in [fluid kinematics](kinematics.qmd).
 
-How does a rotating observer change the equations, and which balances describe large-scale motion? We derive the inertial-to-rotating transformation before making local-plane or balance approximations. This keeps exact frame effects separate from hydrostatic, geostrophic, and single-layer assumptions.
+How does a rotating observer change the equations, and which balances describe large-scale motion? Exact frame effects must be distinguished from hydrostatic, geostrophic, and single-layer approximations.
 
 ## Transforming Newton's law to a rotating frame
 
@@ -38,24 +38,11 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result P3.2**
-
-Differentiate both vector components and their rotating basis. The basis-vector relation above gives
-
-$$
-\left(\frac{d\mathbf{a}}{dt}\right)_I
-=\left(\frac{d\mathbf{a}}{dt}\right)_R+\boldsymbol{\Omega}\times\mathbf{a}.
-$$
-
-Apply this to $\mathbf{r}$ and then its velocity: Because $\boldsymbol{\Omega}$ is constant, applying this rule twice gives (P3.1), with two equal cross terms that produce the factor 2.
-:::
-
 ::: {#obj-3-3 .tb-definition}
 **Definition P3.3 - Effective geopotential**
 
 There is no angular-acceleration term because $\boldsymbol{\Omega}$ is constant. From now on $\mathbf{v}$ means velocity relative to the rotating frame. With gravitational potential $\Phi_g$, define the **effective geopotential**
-$\Phi=\Phi_g-|\boldsymbol{\Omega}\times\mathbf{r}|^2/2$. Indeed $\nabla(|\boldsymbol{\Omega}\times\mathbf{r}|^2/2)=-\boldsymbol{\Omega}\times(\boldsymbol{\Omega}\times\mathbf{r})$, so centrifugal acceleration is included in $-\nabla\Phi$. This definition absorbs centrifugal acceleration into a conservative body-force potential.
+$\Phi=\Phi_g-|\boldsymbol{\Omega}\times\mathbf{r}|^2/2$. Centrifugal acceleration is included in $-\nabla\Phi$.
 :::
 
 ::: {#obj-3-4 .tb-result}
@@ -69,12 +56,8 @@ $$
 =-\frac{1}{\rho}\nabla p-\nabla\Phi+\mathbf{F}.
 \tag{P3.2}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result P3.4**
-
-Substitute (P3.1) for inertial acceleration, transfer the Coriolis term to the left, and absorb the centrifugal term in the effective geopotential. Here $\mathbf{F}$ collects non-conservative accelerations, including viscosity if retained. Coriolis acceleration on the right-hand side is $-2\boldsymbol{\Omega}\times\mathbf{v}$. Because $\mathbf{v}\cdot(\boldsymbol{\Omega}\times\mathbf{v})=0$, it contributes no kinetic-energy work. Rotation nevertheless changes which velocity fields solve the equation.
+Coriolis acceleration $-2\boldsymbol{\Omega}\times\mathbf{v}$ is perpendicular to velocity and therefore does no work.
 :::
 
 ## The Coriolis parameter and local planes
@@ -119,12 +102,6 @@ f_0=2\Omega\sin\phi_0,\quad
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result P3.8**
-
-Insert $\phi=\phi_0+y/a$ in $f=2\Omega\sin\phi$ and retain the constant and linear terms. The linear coefficient is $df/dy=(2\Omega/a)\cos\phi_0$; the next term has scale $\Omega y^2/a^2$.
-:::
-
 ::: {#obj-3-9 .tb-definition}
 **Definition P3.9 - $f$-plane and $\beta$-plane**
 
@@ -134,7 +111,7 @@ $O(\cdot)$ denotes the scale of omitted terms. An **$f$-plane** uses constant $f
 ::: {#obj-3-10 .tb-example}
 **Example P3.10 - Coriolis deflection without work**
 
-On an $f$-plane with no horizontal pressure gradient or friction, take $u(0)=U>0$ and $v(0)=0$. The momentum components are $\dot u=f_0v$ and $\dot v=-f_0u$. Direct differentiation verifies $u=U\cos(f_0t)$ and $v=-U\sin(f_0t)$, with $u^2+v^2=U^2$. Thus an initially eastward velocity turns southward when $f_0>0$, while its speed stays fixed. This motion is an inertial oscillation, with period $2\pi/|f_0|$ for $f_0\ne0$.
+On an $f$-plane with no horizontal pressure gradient or friction, take $u(0)=U>0$ and $v(0)=0$. With a dot denoting a time derivative, the momentum components are $\dot u=f_0v$ and $\dot v=-f_0u$. Direct differentiation verifies $u=U\cos(f_0t)$ and $v=-U\sin(f_0t)$, with $u^2+v^2=U^2$. Thus an initially eastward velocity turns southward when $f_0>0$, while its speed stays fixed. This motion is an inertial oscillation, with period $2\pi/|f_0|$ for $f_0\ne0$.
 :::
 
 ## Scaling, hydrostatic balance, and geostrophy
@@ -187,9 +164,9 @@ $$
 Here $\mathbf{u}_g=(u_g,v_g)$ is geostrophic velocity. Opposing pressure-gradient and Coriolis forces give flow along pressure contours, rather than direct flow toward low pressure. Defining $\psi_g=p/(\rho_0f_0)$ gives $\mathbf{u}_g=\hat{\mathbf{k}}\times\nabla_h\psi_g$. Its divergence vanishes for constant $f_0$. With latitude-dependent $f$, this pressure-based velocity is not exactly non-divergent. The BVE streamfunction below is defined kinematically, without imposing geostrophy.
 :::
 
-## Barotropic density and the role of stratification
+## Barotropic and baroclinic structure
 
-A barotropic equation of state eliminates baroclinic vorticity production; a one-layer, depth-independent velocity is a further modeling restriction. This distinction explains what stochastic stirring replaces. [@Vallis2006, secs. 2.4, 2.8-2.9, 4.2]
+A barotropic equation of state eliminates baroclinic vorticity production; a one-layer, depth-independent velocity is a further modeling restriction. Stochastic stirring can represent eddy input from omitted three-dimensional dynamics. [@Vallis2006, secs. 2.4, 4.2]
 
 ::: {#obj-3-14 .tb-definition}
 **Definition P3.14 - Barotropic and baroclinic density-pressure structure**
@@ -197,89 +174,10 @@ A barotropic equation of state eliminates baroclinic vorticity production; a one
 A **barotropic fluid** satisfies $p=p(\rho)$, or locally $\rho=\rho(p)$ where invertible. Pressure and density gradients are parallel, so $\nabla\rho\times\nabla p=0$. **Baroclinicity** means these gradients are not parallel. A constant-density fluid also makes this cross product zero. The thermodynamic definition alone does not force every possible velocity field to be independent of height.
 :::
 
-::: {#obj-3-15 .tb-model}
-**Model P3.15 - Boussinesq balanced density departures**
-
-To see the connection under balanced conditions, use a local Boussinesq model: density departures $\rho'$ from constant $\rho_0$ are retained in the vertical buoyancy acceleration $b=-g\rho'/\rho_0$ but omitted from inertia. Buoyancy is the acceleration caused by a parcel's density difference from its hydrostatic surroundings; a denser parcel has $b<0$. Let $p'$ be pressure relative to a hydrostatic reference state. Combine $f_0\hat{\mathbf{k}}\times\mathbf{u}_g=-\nabla_hp'/\rho_0$ with $\partial_zp'=-g\rho'$.
-:::
-
-::: {#obj-3-16 .tb-result}
-**Result P3.16 - Thermal-wind relation**
-
-For constant $f_0\ne0$ and $\rho_0$, if geostrophic and hydrostatic perturbation balances hold in the stated Boussinesq model, then
-
-[]{#law-thermalwind}
-$$
-f_0\hat{\mathbf{k}}\times\partial_z\mathbf{u}_g
-=\frac{g}{\rho_0}\nabla_h\rho'.
-\tag{P3.8}
-$$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result P3.16**
-
-Differentiate $f_0\hat{\mathbf{k}}\times\mathbf{u}_g=-\nabla_hp'/\rho_0$ with respect to height. Commuting $\partial_z$ with $\nabla_h$ and inserting $\partial_zp'=-g\rho'$ gives (P3.8).
-:::
-
-::: {#obj-3-17 .tb-remark}
-**Remark P3.17 - What thermal wind does and does not imply**
-
-It relates vertical shear of geostrophic velocity to horizontal density gradients; it is not an extra wind component. In this approximation, no horizontal density gradient implies no vertical geostrophic shear. Arbitrary unbalanced motions need not obey this inference.
-:::
-
-::: {#obj-3-18 .tb-result}
-**Result P3.18 - Buoyancy frequency in a resting Boussinesq fluid**
-
-Consider a density-conserving parcel initially matching its hydrostatic surroundings at reference height $z_0$. For a small displacement $\eta$ from that height in the resting Boussinesq reference density $\bar\rho(z)$, with the gradient evaluated at $z_0$, acceleration is $\ddot\eta=-N^2\eta$, with
-
-$$
-N^2=-\frac{g}{\rho_0}\frac{d\bar\rho}{dz}.
-$$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result P3.18**
-
-For a resting Boussinesq reference density $\bar\rho(z)$, a small upward parcel displacement $\eta$ leaves the parcel with density excess $-\eta\,d\bar\rho/dz$. The parcel keeps its initial density while its surroundings change by $\eta\,d\bar\rho/dz$; the resulting buoyancy acceleration is $g\eta(d\bar\rho/dz)/\rho_0=-N^2\eta$.
-:::
-
-::: {#obj-3-19 .tb-definition}
-**Definition P3.19 - Stable stratification and dry-air potential temperature**
-
-$N$ is the **buoyancy frequency** when $N^2>0$: the stratification is stable and resists displacement. Negative $N^2$ indicates instability in this simple parcel model. For dry ideal-gas air, define **potential temperature** $\theta_T=T(p_{\mathrm{ref}}/p)^{R/c_p}$, where $p_{\mathrm{ref}}>0$ is a fixed reference pressure and $c_p$ is constant specific heat at constant pressure ($\mathrm{J\,kg^{-1}\,K^{-1}}$). It is the temperature a parcel would have after compression or expansion to $p_{\mathrm{ref}}$ without heat exchange; it is conserved in dry reversible adiabatic motion. In compressible air, the corresponding stability criterion uses potential temperature, not the raw vertical density gradient; we do not apply this Boussinesq formula to a compressible atmospheric profile. Stratification and thermal wind allow three-dimensional baroclinic dynamics that a homogeneous single-layer BVE omits. Random stirring can parameterize some eddy input from such omitted motions without reproducing their thermodynamics.
-:::
-
 ## Chapter summary
 
 - A rotating frame adds Coriolis acceleration and centrifugal acceleration. The latter enters effective geopotential; Coriolis does no work.
 - $f=2\Omega\sin\phi$ is planetary vorticity normal to the surface; $\beta=2\Omega\cos\phi_0/a$ is its local northward gradient.
 - Rossby number, Reynolds number, and aspect ratio describe distinct approximations. Hydrostatic balance is vertical; geostrophic balance is horizontal.
-- Barotropy removes the density-pressure cross product. Thermal wind links balanced vertical shear to horizontal density variation. Stable stratification resists vertical displacement.
+- Barotropy removes the density-pressure cross product; it does not by itself impose depth-independent velocity.
 - The two-dimensional constant-depth BVE requires explicit restrictions beyond hydrostasy, geostrophy, or thermodynamic barotropy.
-
-## Exercises
-
-### Rotation
-
-::: {#exercise-3-1 .tb-exercise}
-**Exercise P3.1 - Inertial deflection (straightforward)**
-
-In the inertial-oscillation example take $f_0<0$. Starting eastward, which way does the velocity first turn, and what happens to its speed?
-:::
-
-### Balances
-
-::: {#exercise-3-2 .tb-exercise}
-**Exercise P3.2 - When geostrophy fails as an ordering (intermediate)**
-
-For fixed nonzero speed $U$ and length $L$, what happens to $\mathrm{Ro}$ as the reference latitude approaches the equator? Which division in the geostrophic formulas becomes invalid at the equator?
-:::
-
-### Stratification
-
-::: {#exercise-3-3 .tb-exercise}
-**Exercise P3.3 - A linear Boussinesq profile (intermediate)**
-
-Let $\bar\rho(z)=\rho_0-\gamma z$ over a range where density stays positive, with constant $\gamma>0$. Find $N^2$ and the period of the small parcel oscillation when $g$ is constant.
-:::

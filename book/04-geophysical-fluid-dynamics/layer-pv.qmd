@@ -10,7 +10,7 @@ format:
 
 Teaching objects and equations prefixed **P** retain the companion physical-prerequisites numbering. Mathematical operators are introduced in [vector calculus](../01-vector-calculus/operators.qmd) and [integral theorems](../01-vector-calculus/theorems.qmd). Parcel derivatives and transport are developed in [fluid kinematics](kinematics.qmd).
 
-Why is absolute vorticity conserved in the BVE but not in every incompressible layer? A column can conserve volume while changing horizontal area and thickness. We first derive the thickness-normalized invariant, then identify the extra restrictions that turn it into the constant-depth barotropic equation.
+Why is absolute vorticity conserved in the BVE but not in every incompressible layer? A column can conserve volume while changing horizontal area and thickness. Thickness-normalized vorticity is the layer invariant; fixed depth gives the barotropic equation.
 
 ## Layer momentum and thickness conservation
 
@@ -62,19 +62,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result P5.4**
-
-Take $\partial_x$ of the northward momentum equation minus $\partial_y$ of the eastward equation. Mixed pressure derivatives cancel. Differentiating the advective terms gives
-
-$$
-\partial_x(D_hv/Dt)-\partial_y(D_hu/Dt)
-=\frac{D_h\zeta}{Dt}+\zeta\delta.
-$$
-
-For $f=f(y)$ the Coriolis derivatives give $f\delta+v\partial_yf$. Since $\partial_tf=0$, collecting these terms gives (P5.2).
-:::
-
 ::: {#obj-5-5 .tb-definition}
 **Definition P5.5 - Shallow-water potential vorticity**
 
@@ -88,23 +75,15 @@ Under the preceding inviscid shallow-water assumptions, $q$ is conserved along e
 
 []{#law-pv}
 $$
-\frac{D_hq}{Dt}
-=\frac{1}{h}\frac{D_h(\zeta+f)}{Dt}
--\frac{\zeta+f}{h^2}\frac{D_hh}{Dt}=0.
+\frac{D_hq}{Dt}=0.
 \tag{P5.3}
 $$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result P5.6**
-
-Use the quotient rule displayed in (P5.3), then substitute $D_h(\zeta+f)/Dt=-(\zeta+f)\delta$ and $D_hh/Dt=-h\delta$. The two terms cancel exactly.
 :::
 
 ::: {#obj-5-7 .tb-remark}
 **Remark P5.7 - Stretching, circulation, and bottom topography**
 
-A converging column has $\delta<0$, grows thicker, and increases its absolute vorticity in the same ratio, leaving $q$ unchanged. Equivalently, Kelvin's theorem conserves $(\zeta+f)\delta A$, while volume conservation fixes $h\delta A$; dividing the two gives (P5.3). With a stationary uneven bottom, thickness is surface elevation minus bottom elevation, so topography can affect $q$ even beneath a rigid upper boundary. That case is excluded from the constant-depth model below. This layer $q$ is not the general three-dimensional potential vorticity of a stratified compressible atmosphere.
+A converging column has $\delta<0$, grows thicker, and increases its absolute vorticity in the same ratio, leaving $q$ unchanged. With a stationary uneven bottom, thickness is surface elevation minus bottom elevation, so topography can affect $q$ even beneath a rigid upper boundary. That case is excluded from the constant-depth model below. This layer $q$ is not the general three-dimensional potential vorticity of a stratified compressible atmosphere.
 :::
 
 ::: {#obj-5-8 .tb-example}
@@ -142,12 +121,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result P5.11**
-
-It follows equally from (P5.2) with $\delta=0$, or from circulation conservation on an area-preserving surface. There is no need to assume geostrophic balance in (P5.4).
-:::
-
 ::: {#obj-5-12 .tb-remark}
 **Remark P5.12 - Scope of the barotropic reduction**
 
@@ -172,27 +145,3 @@ Time independence gives $\partial_tf=0$, not $D_hf/Dt=0$. This distinction corre
 - Absolute vorticity obeys the stretching law (P5.2). Layer potential vorticity $q=(\zeta+f)/h$ is materially conserved.
 - A rigid lid, flat bottom, and fixed thickness enforce horizontal non-divergence. The pressure adjusts to impose that constraint.
 - The non-divergent BVE (P5.4) conserves $Q=\zeta+f$ on parcels. It is a two-dimensional dynamical model, not a complete thermodynamic atmosphere.
-
-## Exercises
-
-### Layer potential vorticity
-
-::: {#exercise-5-1 .tb-exercise}
-**Exercise P5.1 - Thickness and latitude change together (intermediate)**
-
-A parcel column initially has $(h_1,\zeta_1,f_1)$ and later $(h_2,\zeta_2,f_2)$. Assuming layer potential vorticity is conserved and both thicknesses are positive, solve for $\zeta_2$.
-:::
-
-### Constant-depth reduction
-
-::: {#exercise-5-2 .tb-exercise}
-**Exercise P5.2 - A rigid lid above topography (model evaluation)**
-
-A fixed upper boundary lies above a stationary uneven bottom. Does a rigid lid alone imply constant thickness or horizontal non-divergence?
-:::
-
-::: {#exercise-5-3 .tb-exercise}
-**Exercise P5.3 - Relative vorticity on a beta-plane (straightforward)**
-
-For the unforced non-divergent BVE with northward velocity $v$, find $D_h\zeta/Dt$ and explain why $\partial_tf=0$ is insufficient to set it to zero.
-:::

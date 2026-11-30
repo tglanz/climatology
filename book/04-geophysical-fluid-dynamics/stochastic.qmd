@@ -10,7 +10,7 @@ format:
 
 Teaching objects and equations prefixed **P** retain the companion physical-prerequisites numbering. Mathematical operators are introduced in [vector calculus](../01-vector-calculus/operators.qmd) and [integral theorems](../01-vector-calculus/theorems.qmd). Parcel derivatives and transport are developed in [fluid kinematics](kinematics.qmd).
 
-What must be specified before a random vorticity tendency becomes a closed physical model? We distinguish the forcing law from the fluid response, derive its variance and memory, and construct the spatial covariance after localization. The final energy budget will show why a forcing amplitude is neither an energy-input rate nor a complete dynamical state.
+What must be specified before a random vorticity tendency becomes a closed physical model? The forcing law specifies variance, memory, and spatial covariance after localization. The final energy budget will show why a forcing amplitude is neither an energy-input rate nor a complete dynamical state.
 
 ## What a random forcing specifies
 
@@ -83,29 +83,10 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result P9.5**
-
-Taking expectations gives $\mathbb{E}s^n=\alpha^n\mathbb{E}s^0$. Independence makes the cross term in the variance vanish, so if $V_n=\operatorname{Var}(s^n)$,
-
-$$
-V_{n+1}=\alpha^2V_n+\sigma_s^2(1-\alpha^2),\qquad
-V_n=\alpha^{2n}V_0+\sigma_s^2(1-\alpha^{2n}).
-$$
-
-At stationarity $V_n=\sigma_s^2$. Iterating (P9.2) over $k$ steps, future innovations have zero covariance with $s^n$, as follows. More explicitly, $s^{n+k}=\alpha^ks^n+\sigma_s\sqrt{1-\alpha^2}\sum_{j=0}^{k-1}\alpha^{k-1-j}\xi^{n+j}$. Every term in the sum has zero covariance with $s^n$, leaving $\alpha^k\operatorname{Var}(s^n)$. At stationarity this is (P9.3). $\square$
-:::
-
 ::: {#obj-9-6 .tb-remark}
 **Remark P9.6 - E-folding time and forcing spinup**
 
-The nonnegative integer $k$ counts lag steps; the absolute value extends the covariance symmetrically to negative lag. At elapsed lag $\tau$ the correlation is $e^{-1}$: $\tau$ is an **e-folding time**. Starting at $s^0=0$ produces a forcing spinup in its variance. For Gaussian innovations, drawing $s^0$ from the Gaussian law with mean zero and variance $\sigma_s^2$ gives stationary forcing immediately. A uniform-innovation recurrence has a different stationary distribution; matching initial variance alone does not make its full distribution stationary.
-:::
-
-::: {#obj-9-7 .tb-example}
-**Example P9.7 - Checking the innovation normalization**
-
-As a concrete variance check, choose $\alpha=1/2$. The innovation coefficient is $\sqrt{3}/2$ times $\sigma_s$, so one step preserves variance because $1/4+3/4=1$. Dropping the square root factor would instead give stationary variance $\sigma_s^2/(1-\alpha^2)$, changing the forcing when $\Delta t$ changes.
+The nonnegative integer $k$ counts lag steps; the absolute value extends the covariance symmetrically to negative lag. The exponential correlation has value $e^{-1}$ at lag $\tau$: $\tau$ is an **e-folding time**. Starting at $s^0=0$ produces a forcing spinup in its variance. For Gaussian innovations, drawing $s^0$ from the Gaussian law with mean zero and variance $\sigma_s^2$ gives stationary forcing immediately. A uniform-innovation recurrence has a different stationary distribution; matching initial variance alone does not make its full distribution stationary.
 :::
 
 ## Gaussian OU forcing and bounded innovations
@@ -123,37 +104,13 @@ ds=-\frac{s}{\tau}\,dt+\sigma_s\sqrt{\frac{2}{\tau}}\,dW_t.
 \tag{P9.4}
 $$
 
-This notation is interpreted through a stochastic integral, not an ordinary time derivative of $W_t$. For the deterministic integrand used here, the integral is the mean-square limit of sums of the integrand times independent Wiener increments. Such an integral has zero mean and variance equal to the integral of the squared integrand, directly from independence and $\operatorname{Var}(\Delta W)=\Delta t$.
+This notation is interpreted through a stochastic integral, not an ordinary time derivative of $W_t$. For a deterministic integrand, it is the mean-square limit of sums of that integrand times Wiener increments.
 :::
 
 ::: {#obj-9-9 .tb-result}
 **Result P9.9 - Exact sampled OU recurrence**
 
 For the OU process (P9.4), the update over $\Delta t$ is exactly (P9.2) with independent standard Gaussian innovations. Its innovation conditional on the old state has mean zero and variance $\sigma_s^2(1-e^{-2\Delta t/\tau})$.
-:::
-
-::: {.tb-derivation}
-**Derivation of Result P9.9**
-
-The integrating factor removes the linear decay; independent Wiener increments then determine the innovation variance.
-
-Multiply (P9.4) by $e^{t/\tau}$ and integrate from $t$ to $t+\Delta t$:
-
-$$
-s(t+\Delta t)=e^{-\Delta t/\tau}s(t)
-+\sigma_s\sqrt{\frac{2}{\tau}}
-\int_t^{t+\Delta t}e^{-(t+\Delta t-u)/\tau}\,dW_u.
-$$
-
-The last term is Gaussian, independent of the past, and has variance
-
-$$
-\frac{2\sigma_s^2}{\tau}\int_t^{t+\Delta t}
-e^{-2(t+\Delta t-u)/\tau}du
-=\sigma_s^2(1-e^{-2\Delta t/\tau}).
-$$
-
-This recovers (P9.2) with Gaussian $\xi^n$. It derives the exact sampled OU law, rather than a forward-Euler approximation to it.
 :::
 
 ::: {#obj-9-10 .tb-example}
@@ -199,18 +156,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result P9.13**
-
-All vectors in (P9.5) use the retained real coefficient representation. Independence eliminates the mixed covariance terms, giving
-
-$$
-\mathbf{C}_{n+1}=\alpha^2\mathbf{C}_n+A^2(1-\alpha^2)\mathcal{L}\mathbf{C}_b\mathcal{L}^{T}.
-$$
-
-Setting $\mathbf{C}_{n+1}=\mathbf{C}_n$ and dividing by $1-\alpha^2>0$ gives (P9.5). Here $\mathbf{s}^n$ is the real vector of retained forcing coefficient components, $\mathbf{C}_s$ its covariance, and $\mathcal{L}^T$ the transpose in this real component representation.
-:::
-
 ::: {#obj-9-14 .tb-model}
 **Model P9.14 - Latitude localization and longitude enhancement**
 
@@ -254,20 +199,14 @@ $$
 -\nu_pa^2\sum_{\ell\geq1,m}\kappa_\ell^{2p}|\widehat\zeta_\ell^m|^2.
 \end{aligned}\tag{P9.6}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result P9.17**
-
-For the colored-in-time forcing above, the forcing state is an ordinary time-dependent input to the vorticity equation; ordinary product-rule energy budgets apply. Set $\mathcal{D}$ as in (P8.6). The ideal transport terms cancel as in [the companion chapter 7](turbulence.qmd), giving (P9.6). For the damping terms, multiply the degree-$\ell$ energy and enstrophy contributions (P8.4) by $-2\nu_p\kappa_\ell^{2p}$.
-
-The energy forcing sign comes from $\dot E=-\int\psi\partial_t\zeta\,dA$; the enstrophy sign comes from $\dot Z=\int\zeta\partial_t\zeta\,dA$. The energy forcing integral has units $\mathrm{m^4\,s^{-3}}$. The coefficient amplitude $A$ instead has units $\mathrm{s^{-2}}$, so they cannot be identified. Zero ensemble-mean $S$ does not make the energy input zero: $\psi$ responds to $S$ and can correlate with it. An instantaneous realization need not inject positive energy at every time.
+Energy input is $-\int\psi S\,dA$, a flow-forcing correlation, not the coefficient amplitude $A$. Even if $\mathbb{E}S=0$, that correlation can be nonzero; instantaneous input need not be positive.
 :::
 
 ::: {#obj-9-18 .tb-definition}
 **Definition P9.18 - Statistical steady state**
 
-A **statistical steady state** has time-independent statistics after transient adjustment, even while individual fields continue evolving. If such a state exists with finite moments, ensemble averaging (P9.6) balances mean forcing input against mean dissipation. These identities do not prove existence, uniqueness, or an adequate spinup duration. If the vorticity equation were instead driven directly by ideal temporal white noise, stochastic quadratic-variation terms would be needed in the mean budgets; (P9.6) is stated for finite-memory forcing.
+A **statistical steady state** has time-independent statistics after transient adjustment, even while individual fields continue evolving. If such a state exists with finite moments, ensemble averaging (P9.6) balances mean forcing input against mean dissipation. These identities do not prove existence, uniqueness, or an adequate spinup duration.
 :::
 
 ::: {#obj-9-19 .tb-definition}
@@ -282,28 +221,4 @@ A process is **Markov** when its future probability law, conditional on its pres
 - The AR(1) process (P9.2) has stationary covariance (P9.3). Its innovation normalization fixes variance as the time step changes.
 - Gaussian innovations give exact OU samples. Uniform innovations have different higher moments and require explicit variance normalization.
 - Spectral masks, localization, transform normalization, and global-mean removal determine the final forcing covariance (P9.5).
-- Energy and enstrophy budgets (P9.6) involve flow-forcing correlations. Statistical balance is not a proof of stationarity. Finite-memory stirring is part of the dynamical state.
-
-## Exercises
-
-### Memory and covariance
-
-::: {#exercise-9-1 .tb-exercise}
-**Exercise P9.1 - Forcing spinup from zero (intermediate)**
-
-With $s^0=0$, $\sigma_s>0$, and recurrence (P9.2), express $V_n/\sigma_s^2$ in elapsed time $t=n\Delta t$. Find the first sampled step $n$ at which the normalized variance is at least $1-e^{-2}$, and the corresponding elapsed time.
-:::
-
-::: {#exercise-9-2 .tb-exercise}
-**Exercise P9.2 - Uniform versus unit-variance noise (straightforward)**
-
-If $\eta^n$ is uniform on $[-1,1]$, replace $\xi^n$ in (P9.2) by $\eta^n$ without rescaling. What stationary variance results? What rescaling restores $\sigma_s^2$?
-:::
-
-### Budgets and model state
-
-::: {#exercise-9-3 .tb-exercise}
-**Exercise P9.3 - An unobserved stirring state (model evaluation)**
-
-Two realizations have the same $\zeta$ at one instant but forcing states $S_1\ne S_2$, with the same fixed parameters. Compare their immediate vorticity tendencies and explain why a vorticity-only deterministic forecast need not be unique.
-:::
+- Energy and enstrophy budgets (P9.6) involve flow-forcing correlations. Budget balance does not establish stationarity. Finite-memory stirring is part of the dynamical state.

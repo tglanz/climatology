@@ -29,7 +29,10 @@ assert all(label in compact_text for label in labels), 'Missing teaching-object 
 solutions = (HERE / 'instructor-solutions.md').read_text()
 student_ids = re.findall(r'^\*\*Exercise (\d+\.\d+) - ', manuscript, re.M)
 solution_ids = re.findall(r'^## Solution to Exercise (\d+\.\d+) - ', solutions, re.M)
-assert student_ids == solution_ids, 'Instructor solutions do not match student exercises'
+assert not student_ids, 'Student text contains exercises'
+instructor_ids = re.findall(r'^\*\*Exercise (\d+\.\d+) - ', solutions, re.M)
+assert instructor_ids == solution_ids, 'Instructor exercises and solutions do not match'
+assert not re.search(r'^\*\*(?:Proof|Derivation) of ', manuscript, re.M), 'Student text contains formal arguments'
 names = reader.named_destinations
 links = 0
 for page_number, page in enumerate(reader.pages, 1):
@@ -48,7 +51,7 @@ for page_number, page in enumerate(reader.pages, 1):
             if isinstance(destination, str):
                 assert destination in names, f'Broken destination {destination}'
             links += 1
-assert links >= 60, f'Too few internal links: {links}'
+assert links >= 50, f'Too few internal links: {links}'
 report = {'pages': len(reader.pages), 'internal_links': links,
           'named_destinations': len(names), 'numbered_equations': len(re.findall(r'\\tag\{', manuscript)),
           'teaching_objects': len(labels) - len(student_ids), 'exercises': len(student_ids),

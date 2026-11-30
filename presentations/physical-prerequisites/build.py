@@ -62,15 +62,12 @@ def sync_book(text: str, check: bool) -> None:
                        r'\*\*Result (\d+\.\d+) - Product and rotation identities\*\*.*?^:::')
             result = re.search(pattern, body, re.M | re.S)
             assert result is not None
-            proof = re.search(r'^::: \{\.tb-proof\}\n\*\*Proof of Result '
-                              + re.escape(result[1]) + r'\*\*.*?^:::', body, re.M | re.S)
-            assert proof is not None
             bridge = ('## Vector identities used below\n\n'
                       'Product identities separate flux, advection, and rotation. '
                       'The book develops the general operators in '
                       '[vector calculus](../01-vector-calculus/operators.qmd) and '
                       '[integral theorems](../01-vector-calculus/theorems.qmd).\n\n')
-            body = first + bridge + result[0] + '\n\n' + proof[0] + '\n\n' + last
+            body = first + bridge + result[0] + '\n\n' + last
             body = body.replace('in (1.2)', 'in the divergence definition')
             body = body.replace('are defined by (1.2)', 'are defined in the vector-calculus chapter')
         body = re.sub(r'[Cc]hapter (\d+)',
@@ -110,40 +107,45 @@ def lint(text: str) -> None:
     anchors = re.findall(r'\[\]\{#([^}]+)\}', text)
     if len(tags) != len(set(tags)) or len(anchors) != len(set(anchors)):
         raise SystemExit('Duplicate equation tag or anchor')
-    if len(tags) != 49 or text.count('$$') % 2:
-        raise SystemExit('Expected 49 milestone equations and paired math delimiters')
+    if len(tags) != 47 or text.count('$$') % 2:
+        raise SystemExit('Expected 47 milestone equations and paired math delimiters')
     sections = chapters(text)
-    if len(sections) != 10:
-        raise SystemExit('Expected ten substantive chapters')
+    if len(sections) != 9:
+        raise SystemExit('Expected nine substantive chapters')
     object_pattern = (r'^\*\*(Definition|Assumption|Model|Law|Postulate|Result|Example|'
                       r'Counterexample|Remark) (\d+)\.(\d+) - (.+)\*\*$')
     objects = re.findall(object_pattern, text, re.M)
     for i, body in sections.items():
-        if '## Chapter summary' not in body or '## Exercises' not in body:
-            raise SystemExit(f'Missing recap or exercises in chapter {i}')
+        if '## Chapter summary' not in body:
+            raise SystemExit(f'Missing recap in chapter {i}')
         opening = body.split('\n\n', 2)[1]
         if '?' not in opening:
             raise SystemExit(f'Missing chapter question in chapter {i}')
         local = [int(n) for _, ch, n, _ in objects if int(ch) == i]
-        if local != list(range(1, len(local) + 1)):
-            raise SystemExit(f'Nonconsecutive teaching-object numbering in chapter {i}')
+        if local != sorted(set(local)):
+            raise SystemExit(f'Duplicate or unordered teaching-object numbering in chapter {i}')
         if not re.search(r'^\*\*Example ' + str(i) + r'\.', body, re.M):
             raise SystemExit(f'Missing worked example in chapter {i}')
-        exercises = re.findall(r'^\*\*Exercise ' + str(i) + r'\.(\d+) - ', body, re.M)
-        if exercises != ['1', '2', '3']:
-            raise SystemExit(f'Expected three numbered exercises in chapter {i}')
-    targets = {f'{kind} {ch}.{n}' for kind, ch, n, _ in objects}
-    for target in re.findall(r'^\*\*(?:Proof|Derivation) of ([^*]+)\*\*$', text, re.M):
-        if target not in targets:
-            raise SystemExit(f'Missing argument target: {target}')
     answers = (HERE / 'instructor-solutions.md').read_text()
     if len(re.findall(r'^## Solution to Exercise ', answers, re.M)) != 30:
         raise SystemExit('Expected thirty separate instructor solutions')
-    if re.search(r'^## (Answers|Derivation checks)', text, re.M):
-        raise SystemExit('Student manuscript must not include the instructor answer key')
+    if re.search(r'\.tb-(?:proof|derivation|exercise)\b|^## (?:Answers|Exercises|Derivation checks)', text, re.M):
+        raise SystemExit('Student manuscript contains instructor material')
+    if re.search(r'instructor|answer key|solutions file|omitted (?:proof|derivation)', text, re.I):
+        raise SystemExit('Student manuscript must stand alone without editorial notices')
+    targets = {f'{kind} {ch}.{n}' for kind, ch, n, _ in re.findall(object_pattern, answers, re.M)}
+    arguments = re.findall(r'^\*\*(?:Proof|Derivation) of ([^*]+)\*\*$', answers, re.M)
+    if len(arguments) != 37 or len(arguments) != len(set(arguments)):
+        raise SystemExit('Expected thirty-seven distinct instructor arguments')
+    if not set(arguments) <= targets:
+        raise SystemExit('Instructor argument target is missing')
+    exercise_ids = re.findall(r'^\*\*Exercise (\d+\.\d+) - ', answers, re.M)
+    solution_ids = re.findall(r'^## Solution to Exercise (\d+\.\d+) - ', answers, re.M)
+    if exercise_ids != solution_ids or len(set(exercise_ids)) != 30:
+        raise SystemExit('Instructor exercises and solutions do not correspond')
     if any(ord(char) > 127 for char in text + answers):
         raise SystemExit('Use ASCII prose and LaTeX')
-    print(f'Checked ten chapters, {len(objects)} teaching objects, thirty exercises, and {len(tags)} equations.')
+    print(f'Checked nine chapters, {len(objects)} teaching objects, {len(tags)} equations; instructor arguments and exercises complete.')
 
 
 def main() -> None:
@@ -195,11 +197,13 @@ def main() -> None:
             ['git', '-C', str(ROOT / 'submodules/isca'), 'status', '--short'], text=True),
         'pandoc': subprocess.check_output(['pandoc', '--version'], text=True).splitlines()[0],
         'engine': 'XeLaTeX, three passes; header.tex; report, A4, 11pt',
-        'equation_numbering': 'Preserved 49 chapter-equation tags; book uses P prefix',
+        'equation_numbering': '47 retained chapter-equation tags; book uses P prefix',
         'rendering_sha256': {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in ['build.py', 'header.tex', 'headers.lua', 'objects.lua', 'textbook.css']},
         'editorial_style': 'tg-make-textbook; physics primary, mathematical support; graduate audience',
         'teaching_objects': len(re.findall(r'^\*\*(?:Definition|Assumption|Model|Law|Postulate|Result|Example|Counterexample|Remark) \d+\.\d+ - ', text, re.M)),
-        'exercises': 30,
+        'student_exercises': 0,
+        'instructor_arguments': 37,
+        'instructor_exercises': 30,
         'instructor_solutions_sha256': hashlib.sha256((HERE / 'instructor-solutions.md').read_bytes()).hexdigest(),
     }
     (HERE / 'build-record.json').write_text(json.dumps(record, indent=2) + '\n')

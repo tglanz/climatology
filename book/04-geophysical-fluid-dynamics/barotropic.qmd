@@ -47,14 +47,8 @@ $$
 +\frac{1}{a^2\cos\phi}\partial_\phi(\cos\phi\,\partial_\phi b).
 \end{aligned}\tag{P6.2}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result P6.2**
-
-
-
-The divergence follows from fluxes through the sides of a small latitude-longitude cell divided by its area. The curl follows from circulation around the same cell. Inserting the gradient into divergence gives the last formula, the **surface Laplacian** or **Laplace-Beltrami operator**. Its units are inverse length squared. The apparent singularities at $\cos\phi=0$ are coordinate singularities: physical fields must be smooth at the poles, rather than assigning arbitrary, longitude-dependent values there.
+The last operator is the **surface Laplacian**, also called the **Laplace-Beltrami operator**. Polar singularities in these coordinates are not physical singularities: fields must be smooth at the poles.
 :::
 
 ## Streamfunction, vorticity inversion, and the Jacobian
@@ -73,25 +67,19 @@ $$
 \qquad v=\frac{1}{a\cos\phi}\partial_\lambda\psi.
 \tag{P6.3}
 $$
+
+Velocity follows contours of $\psi$, the instantaneous **streamlines**. These coincide with parcel trajectories only in steady flow.
 :::
 
 ::: {#obj-6-4 .tb-result}
 **Result P6.4 - Non-divergence and vorticity inversion**
 
-Conversely, every smooth non-divergent tangent velocity on the sphere admits a global single-valued streamfunction, up to an additive constant, as shown below. A smooth streamfunction defines a tangent velocity with $\nabla_h\cdot\mathbf{u}=0$ and
+Every smooth non-divergent tangent velocity on the sphere admits a global single-valued streamfunction, up to an additive constant. A smooth streamfunction defines a tangent velocity with $\nabla_h\cdot\mathbf{u}=0$ and
 
 []{#law-inversion}
 $$
 \zeta=\nabla_h^2\psi.\tag{P6.4}
 $$
-:::
-
-::: {.tb-proof}
-**Proof of Result P6.4**
-
-Substitution into (P6.2) cancels the mixed derivatives in divergence and gives (P6.4).
-
-The velocity is tangent to contours of $\psi$, since $\mathbf{u}\cdot\nabla_h\psi=0$. These contours are instantaneous **streamlines**; they are parcel trajectories only in steady flow. For completeness, prescribe $d\psi=a\cos\phi\,v\,d\lambda-a u\,d\phi$. Non-divergence makes its integral around an infinitesimal cell zero, because $\partial_\phi(a\cos\phi\,v)+\partial_\lambda(au)=0$. By the surface Stokes theorem the integral vanishes around every closed loop bounding a surface; every closed loop on the sphere can be contracted without meeting a hole. Thus path integrals from a fixed point define a global single-valued $\psi$ up to a constant. Pole smoothness joins the coordinate charts without a physical singularity. Other domains need boundary and possible circulation information. In particular, constant mean velocity on a periodic plane is not recovered from periodic vorticity alone; here spherical topology avoids that undetermined harmonic flow. $\square$
 :::
 
 ::: {#obj-6-5 .tb-result}
@@ -104,12 +92,8 @@ $$
 \int_{S_a^2}\zeta\,dA=0,\qquad \int_{S_a^2}\psi\,dA=0.
 \tag{P6.5}
 $$
-:::
 
-::: {.tb-proof}
-**Proof of Result P6.5**
-
-Equation (P6.4) is a **Poisson equation**. Integrating over the closed sphere gives the necessary compatibility condition $\int_{S_a^2}\zeta\,dA=0$. A smooth globally defined tangent velocity satisfies this by Stokes' theorem. The Laplacian annihilates constants, so $\psi$ is unique only after fixing a **gauge**, as written in (P6.5). To see uniqueness, subtract two zero-mean solutions. Their difference $d$ satisfies $\nabla_h^2d=0$, so integration by parts gives $\int|\nabla_hd|^2dA=0$. Thus $d$ is constant, and its zero mean makes it zero. Existence can be constructed by the harmonic expansion in [the companion chapter 8](inversion.qmd). $\square$
+The inversion is a **Poisson equation** (a Laplacian equation with a specified source). A **gauge** fixes an otherwise arbitrary constant without changing velocity.
 :::
 
 ::: {#obj-6-6 .tb-definition}
@@ -129,7 +113,7 @@ Inserting (P6.3) into $\mathbf{u}\cdot\nabla_hB$ gives exactly $J(\psi,B)$. The 
 
 ## Closed spherical equation and a sign check
 
-The BVE is nonlinear vorticity advection coupled to an elliptic inversion. Planetary rotation contributes an exact linear longitude derivative on the sphere. [@BarotropicNotes, eq. 11; @Vallis2006, sec. 4.4.2]
+The BVE is nonlinear vorticity advection coupled to a Poisson inversion. Planetary rotation contributes an exact linear longitude derivative on the sphere. [@BarotropicNotes, eq. 11; @Vallis2006, sec. 4.4.2]
 
 ::: {#obj-6-7 .tb-result}
 **Result P6.7 - Closed spherical BVE**
@@ -141,21 +125,8 @@ $$
 \partial_t\zeta+J(\psi,\zeta+f)=0,
 \qquad \nabla_h^2\psi=\zeta.\tag{P6.7}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result P6.7**
-
-Combining (P5.4) and (P6.4)-(P6.6), with $f=2\Omega\sin\phi$, gives (P6.7).
-
-Indeed $\partial_\phi f=2\Omega\cos\phi$ and $\partial_\lambda f=0$, so
-
-$$
-J(\psi,f)=\frac{2\Omega}{a^2}\partial_\lambda\psi,
-\qquad
-\partial_t\nabla_h^2\psi+J(\psi,\nabla_h^2\psi)
-+\frac{2\Omega}{a^2}\partial_\lambda\psi=0.
-$$
+For the planetary term, $J(\psi,f)=2\Omega\,\partial_\lambda\psi/a^2$.
 :::
 
 ::: {#obj-6-8 .tb-remark}
@@ -215,18 +186,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result P6.13**
-
-Since $\nabla_h^2(-Uy)=0$, substitute $\psi=-Uy+\psi'$ into the beta-plane BVE and discard products of disturbance amplitudes. This gives
-
-$$
-(\partial_t+U\partial_x)\nabla_h^2\psi'+\beta\partial_x\psi'=0.
-$$
-
-For the plane wave, $\partial_t$ acts as $-i\sigma$, $\partial_x$ as $ik_x$, and $\nabla_h^2$ as $-K^2$. Inserting these into the linear disturbance equation gives $iK^2(\sigma-Uk_x)+i\beta k_x=0$. Dividing by $iK^2$ yields (P6.8).
-:::
-
 ::: {#obj-6-14 .tb-remark}
 **Remark P6.14 - Phase propagation and limits**
 
@@ -239,27 +198,3 @@ Here $c_x$ is zonal phase speed. For $\beta>0$, its intrinsic value $c_x-U$ is n
 - The streamfunction convention (P6.3) makes velocity non-divergent and gives $\zeta=\nabla_h^2\psi$. Zero-mean compatibility and a gauge are necessary for inversion.
 - The spherical Jacobian is exactly non-divergent advection. The closed BVE is (P6.7).
 - Planetary advection is $2\Omega\partial_\lambda\psi/a^2$. The local linear limit gives the Rossby-wave dispersion relation (P6.8).
-
-## Exercises
-
-### Sphere and inversion
-
-::: {#exercise-6-1 .tb-exercise}
-**Exercise P6.1 - Why a constant cannot be relative vorticity (conceptual)**
-
-Could a nonzero constant $c$ be the relative vorticity of a smooth globally defined tangent velocity on the sphere? Could a constant be added to streamfunction?
-:::
-
-::: {#exercise-6-2 .tb-exercise}
-**Exercise P6.2 - Axisymmetric streamfunction (intermediate)**
-
-Given $\psi=-aU_s\sin\phi$, recover $u,v,\zeta$ directly from (P6.2)-(P6.3).
-:::
-
-### Rossby waves
-
-::: {#exercise-6-3 .tb-exercise}
-**Exercise P6.3 - Rotation, mean current, and wave phase (intermediate)**
-
-For a wave with $k_x\ne0$ and $\beta>0$, find the uniform eastward current that makes its zonal phase stationary. What happens to the intrinsic phase speed if both wavenumbers double?
-:::

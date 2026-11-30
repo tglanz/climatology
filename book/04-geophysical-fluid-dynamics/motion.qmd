@@ -10,7 +10,7 @@ format:
 
 Teaching objects and equations prefixed **P** retain the companion physical-prerequisites numbering. Mathematical operators are introduced in [vector calculus](../01-vector-calculus/operators.qmd) and [integral theorems](../01-vector-calculus/theorems.qmd). Parcel derivatives and transport are developed in [fluid kinematics](kinematics.qmd).
 
-Which forces change parcel momentum, and what does incompressibility actually constrain? We derive the local mass and momentum balances from material conservation laws. The resulting pressure and kinetic-energy equations will separate constraint forces from dissipative forces.
+Which forces change parcel momentum, and what does incompressibility actually constrain? Mass and momentum balances distinguish pressure constraints from dissipative forces.
 
 ## Mass conservation and incompressibility
 
@@ -41,16 +41,10 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result P2.3**
-
-Set $b=\rho$ in (P1.4). The integral of $\partial_t\rho+\nabla\cdot(\rho\mathbf{v})$ is zero over every material volume, so its continuous integrand is zero at each point. Expanding the divergence gives the material form in (P2.1).
-:::
-
 ::: {#obj-2-4 .tb-definition}
 **Definition P2.4 - Incompressible flow and homogeneous density**
 
-An **incompressible flow** preserves parcel volume: $\nabla\cdot\mathbf{v}=0$. Then $D\rho/Dt=0$, although different parcels can retain different densities. A **homogeneous fluid** has spatially uniform density. The constant-density, incompressible model uses one fixed density $\rho_0$. These distinctions prevent the incorrect inference that incompressibility alone removes buoyancy (acceleration due to density contrasts in gravity) or density gradients.
+An **incompressible flow** preserves parcel volume: $\nabla\cdot\mathbf{v}=0$. Then $D\rho/Dt=0$, although different parcels can retain different densities. A **homogeneous fluid** has spatially uniform density. The constant-density, incompressible model uses one fixed density $\rho_0$. These distinctions prevent the incorrect inference that incompressibility alone removes buoyancy (acceleration due to density contrasts in gravity) or density gradients. **Stratification** is vertical density structure that affects buoyant displacement.
 :::
 
 ::: {#obj-2-5 .tb-remark}
@@ -97,20 +91,14 @@ $$
 \rho\frac{D\mathbf{v}}{Dt}=-\nabla p+\nabla\cdot\boldsymbol{\tau}+\rho\mathbf{b}.
 \tag{P2.2}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result P2.9**
-
-Apply (P1.4), cancel terms using (P2.1), and apply the divergence theorem component by component to the stress. Because the volume is arbitrary, the integrands agree pointwise, giving (P2.2).
-
-In Cartesian components, $(\nabla\cdot\boldsymbol{\tau})_i=\sum_j\partial_j\tau_{ij}$. The indices $i,j$ run over three coordinate directions. Every term has units of force per volume. Pressure accelerates fluid toward lower pressure; a uniform pressure has no bulk acceleration because forces on opposite faces cancel.
+Here $(\nabla\cdot\boldsymbol{\tau})_i=\sum_j\partial_j\tau_{ij}$; $i,j$ index the three Cartesian directions. Each term has units of force per volume. Pressure accelerates fluid toward lower pressure.
 :::
 
 ::: {#obj-2-10 .tb-model}
 **Model P2.10 - Constant-density Newtonian fluid**
 
-For a constant-density, incompressible **Newtonian fluid** with constant dynamic viscosity $\mu\geq0$ ($\mathrm{Pa\,s}$), the viscous force density is $\nabla\cdot\boldsymbol{\tau}=\mu\nabla^2\mathbf{v}$. Newtonian means local viscous shear stress is proportional to local shear rate. This is a constitutive assumption about the material, not a consequence of Newton's second law. We use the constant-density viscosity model of Vallis, sec. 1.3.3; a general compressible stress law requires additional terms. With $\nu=\mu/\rho_0$ the kinematic viscosity ($\mathrm{m^2\,s^{-1}}$), (P2.2) becomes the incompressible **Navier-Stokes equation**
+For a constant-density, incompressible **Newtonian fluid** with constant dynamic viscosity $\mu\geq0$ ($\mathrm{Pa\,s}$), the viscous force density is $\nabla\cdot\boldsymbol{\tau}=\mu\nabla^2\mathbf{v}$. Newtonian means local viscous shear stress is proportional to local shear rate. This is a constitutive assumption about the material, not a consequence of Newton's second law. With $\nu=\mu/\rho_0$ the kinematic viscosity ($\mathrm{m^2\,s^{-1}}$), (P2.2) becomes the incompressible **Navier-Stokes equation**
 
 []{#law-ns}
 $$
@@ -140,16 +128,10 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result P2.12**
-
-Take the divergence of (P2.3). Time differentiation and the Laplacian commute with divergence, so $\nabla\cdot\partial_t\mathbf{v}=0$ and $\nabla\cdot\nabla^2\mathbf{v}=0$. The remaining terms give the displayed Poisson equation, supplemented by the physical boundary conditions.
-:::
-
 ::: {#obj-2-13 .tb-remark}
 **Remark P2.13 - Diagnostic pressure and thermodynamic closure**
 
-Thus pressure is determined diagnostically by an elliptic equation: a spatial boundary-value problem, here a Poisson equation, solved across the domain at each time, rather than independently stepped in time. An additive spatial constant in pressure does not affect motion. This closure is specific to the incompressible reduction. A compressible atmosphere instead also needs an equation of state and a thermodynamic evolution law. For example $p=\rho R T$ relates ideal-gas pressure, absolute temperature $T$, and specific gas constant $R$; it is not by itself a complete evolution system. The constant-density BVE does not retain that thermodynamic system.
+Pressure is **diagnostic**: a spatial boundary-value problem determines it at each time, rather than an independent evolution law. Its additive constant does not affect motion. This incompressible closure omits the thermodynamic evolution required for a compressible atmosphere.
 :::
 
 ::: {#obj-2-14 .tb-definition}
@@ -169,15 +151,8 @@ $$
 =-\nu\int_V\sum_{i,j}(\partial_jv_i)^2\,dV\leq0.
 \tag{P2.4}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result P2.15**
-
-Dot (P2.3) with $\mathbf{v}$. Use $\mathbf{v}\cdot\nabla\Pi=\nabla\cdot(\Pi\mathbf{v})$ and
-$\mathbf{v}\cdot\nabla^2\mathbf{v}=\nabla^2K-\sum_{i,j}(\partial_jv_i)^2$. Integrating over the periodic volume gives (P2.4).
-
-Flux terms integrate to zero by periodicity. The same conclusion holds with suitable stationary no-slip walls. Locally, pressure can do work; its net contribution vanishes under these boundary conditions. Molecular viscosity removes kinetic energy into internal energy; neglecting heat in the reduced equations does not change the sign of this kinetic-energy sink.
+Pressure redistributes kinetic energy but contributes no net work in this periodic domain. Molecular viscosity converts kinetic energy into internal energy.
 :::
 
 ## Chapter summary
@@ -186,27 +161,3 @@ Flux terms integrate to zero by periodicity. The same conclusion holds with suit
 - Incompressibility means volume preservation; homogeneity means spatially uniform density. Horizontal non-divergence is an additional restriction.
 - The viscous term $\nu\nabla^2\mathbf{v}$ requires constant viscosity and incompressibility. The inviscid counterpart is Euler's equation.
 - Incompressible pressure enforces the velocity constraint. Conservative forces are potential gradients. Viscosity is a kinetic-energy sink under the stated boundary conditions.
-
-## Exercises
-
-### Mass and momentum
-
-::: {#exercise-2-1 .tb-exercise}
-**Exercise P2.1 - Advected nonuniform density (conceptual)**
-
-Can an incompressible flow contain spatially nonuniform density? State the conservation equation that decides the answer.
-:::
-
-::: {#exercise-2-2 .tb-exercise}
-**Exercise P2.2 - Linear pressure gradient (straightforward)**
-
-In a local nonrotating constant-density fluid patch initially at rest, neglect viscosity and body forces. Without imposing periodicity on the prescribed pressure, set $p=p_0+G_px$, with constant pressure gradient $G_p$. Find the initial acceleration and its units.
-:::
-
-### Pressure and energy
-
-::: {#exercise-2-3 .tb-exercise}
-**Exercise P2.3 - What boundary terms were removed? (model evaluation)**
-
-Explain why the integrated pressure-work and viscous-flux terms vanish on the periodic volume used in (P2.4). Would the same cancellation follow at an open boundary?
-:::

@@ -1,7 +1,7 @@
 ---
 title: "Physical prerequisites for barotropic dynamics"
 subtitle: "From continuum mechanics to the stochastically stirred vorticity equation"
-date: "22 November 2026"
+date: "30 November 2026"
 lang: en-US
 ---
 
@@ -18,21 +18,20 @@ lang: en-US
 7. [Invariants, turbulence, and eddy-driven flow](#invariants-turbulence-and-eddy-driven-flow)
 8. [Spherical harmonics, inversion, and dissipation](#spherical-harmonics-inversion-and-dissipation)
 9. [Stochastic stirring and the closed forced model](#stochastic-stirring-and-the-closed-forced-model)
-10. [Relating the theory to this repository](#relating-the-theory-to-this-repository)
 
 <!-- markdown-toc:end -->
 
 # Reading map {.unnumbered}
 
-The target is to derive, interpret, and close the forced barotropic vorticity equation (BVE) on a rotating sphere. The path is conservation of mass and momentum, rotating frames, vorticity and circulation, a constant-depth layer, spherical geometry, invariants, spectral inversion, and stochastic forcing. Basic differentiation, integration, linear algebra, and Newton's second law are assumed. The fluid mechanics, differential operators, and probability used below are defined where needed.
+The target is to interpret and close the forced barotropic vorticity equation (BVE) on a rotating sphere. The path is conservation of mass and momentum, rotating frames, vorticity and circulation, a constant-depth layer, spherical geometry, invariants, spectral inversion, and stochastic forcing. Basic differentiation, integration, linear algebra, and Newton's second law are assumed. The fluid mechanics, differential operators, and probability used below are defined where needed.
 
-The main sources are the **2006 first edition** of Vallis [@Vallis2006], the supplied unsigned notes *The barotropic vorticity equation* [@BarotropicNotes], and **Arfken and Weber, sixth edition (2005)** [@ArfkenWeber2005]. Section and page locators refer to printed numbering, not PDF viewer indices. Their arguments are reconstructed here, rather than quoted. The final forcing construction also uses the locally supplied Vallis et al. **2004** paper [@VallisEtAl2004]; its filename contains `2024`, but its title page and journal volume identify 2004. The three main sources alone do not specify that stirring process.
+The main sources are the **2006 first edition** of Vallis [@Vallis2006], the supplied unsigned notes *The barotropic vorticity equation* [@BarotropicNotes], and **Arfken and Weber, sixth edition (2005)** [@ArfkenWeber2005]. Section and page locators refer to printed numbering, not PDF viewer indices. The final forcing construction also uses the locally supplied Vallis et al. **2004** paper [@VallisEtAl2004]; its filename contains `2024`, but its title page and journal volume identify 2004. The three main sources alone do not specify that stirring process.
 
-All fields are smooth enough for the differentiations and integrations stated, except where stochastic forcing is explicitly discussed. Ideal conservation results concern continuous equations. Discretization, forcing, and damping can change those budgets. A sphere has no lateral boundary; planar examples use periodic boundaries unless otherwise stated. Coordinates have SI units, angles in differential formulas are radians, and time is in seconds. A superscript on a time-indexed random variable is an index, not a power. A hat on a field coefficient denotes a spectral coefficient; a hat on a basis vector denotes unit length. Symbols are defined locally and collected at the end. Numbered Models and Assumptions identify idealizations; Laws identify adopted physical principles; Definitions fix terminology; Results state derived conclusions. Each chapter uses one teaching-object counter across those labels, separate from its unchanged equation numbers. Proofs and Derivations name their target. Worked Examples show the use or limits of a method. Chapter exercises use a separate sequence; checked solutions are kept in the instructor file.
+All fields are smooth enough for the differentiations and integrations stated, except where stochastic forcing is explicitly discussed. Ideal conservation results concern continuous equations. Discretization, forcing, and damping can change those budgets. A sphere has no lateral boundary; planar examples use periodic boundaries unless otherwise stated. Coordinates have SI units, angles in differential formulas are radians, and time is in seconds. A superscript on a time-indexed random variable is an index, not a power. A hat on a field coefficient denotes a spectral coefficient; a hat on a basis vector denotes unit length. Symbols are defined locally and collected at the end. Models and Assumptions state idealizations; Laws state physical principles; Definitions fix terminology; Results give conclusions. Teaching objects and milestone equations have separate identifiers.
 
 # Kinematics and mathematical language
 
-How can Newton's law describe a fluid when different parcels continually pass the same point? The first task is to distinguish a field from a moving parcel. We then derive the derivative and transport rules that turn conservation of a material quantity into a local field equation.
+How can Newton's law describe a fluid when different parcels continually pass the same point? The first task is to distinguish a field from a moving parcel. Material derivatives and transport rules connect parcel conservation to local field equations.
 
 ## Fields, parcels, and the material derivative
 
@@ -60,22 +59,8 @@ $$
 \frac{Db}{Dt}=\partial_t b+\mathbf{v}\cdot\nabla b.
 \tag{1.1}
 $$
-:::
 
-::: {.tb-proof}
-**Proof of Result 1.3**
-
-For a scalar field $b(\mathbf{x},t)$, the chain rule gives
-
-$$
-\frac{d}{dt}b(\mathbf{X}(t),t)
-=\frac{\partial b}{\partial t}
- +\frac{dX_x}{dt}\frac{\partial b}{\partial x}
- +\frac{dX_y}{dt}\frac{\partial b}{\partial y}
- +\frac{dX_z}{dt}\frac{\partial b}{\partial z}.
-$$
-
-Here $\partial_t$ means the partial derivative with respect to time; $\nabla$ is the spatial gradient defined next. The term $\mathbf{v}\cdot\nabla b$ is **advection**, the change caused by transport through a spatial gradient. In Cartesian components, $D\mathbf{v}/Dt=\partial_t\mathbf{v}+(\mathbf{v}\cdot\nabla)\mathbf{v}$ is parcel acceleration. A steady field ($\partial_t b=0$) need not be materially constant ($Db/Dt=0$). $\square$
+The gradient $\nabla b$ measures spatial variation. The term $\mathbf{v}\cdot\nabla b$ is **advection**, change caused by motion through that variation. In Cartesian components, parcel acceleration is $D\mathbf{v}/Dt=\partial_t\mathbf{v}+(\mathbf{v}\cdot\nabla)\mathbf{v}$.
 :::
 
 ::: {#obj-1-4 .tb-example}
@@ -134,14 +119,6 @@ $$
 The line element $d\boldsymbol{\ell}$ points along $C$ in the right-hand direction relative to $\mathbf{n}$. These formulas explain why divergence is net outward flux per unit volume and normal curl is circulation per unit area. They have intrinsic surface counterparts on the sphere.
 :::
 
-::: {.tb-proof}
-**Proof of Result 1.7**
-
-The idea is to establish each identity on a small cell and then cancel its internal boundaries when cells are joined. For a Cartesian box of volume $\delta V$, the difference of the two face fluxes normal to coordinate $x_i$ is $\partial_i a_i\,\delta V$ to leading order in the side lengths. Adding the three pairs gives $(\nabla\cdot\mathbf{a})\delta V$. When boxes tile a volume, each internal face occurs twice with opposite normal; only the outer flux remains. The smooth-field limit gives the divergence theorem.
-
-For Stokes' theorem, first take a small rectangle in a plane with normal $\hat{\mathbf{z}}$ and counterclockwise boundary. Adding its four edge integrals gives $(\partial_xa_y-\partial_ya_x)\delta A=(\nabla\times\mathbf{a})\cdot\hat{\mathbf{z}}\,\delta A$ to leading order. On joining oriented surface patches, internal edges are traversed twice in opposite directions and cancel. Approximating a smooth curved surface by such tangent patches and taking the limit gives the surface integral of normal curl, with only the exterior boundary left. The stated smoothness and boundary conditions justify these limits. $\square$
-:::
-
 ::: {#obj-1-8 .tb-result}
 **Result 1.8 - Product and rotation identities**
 
@@ -156,12 +133,6 @@ $$
 -\mathbf{v}\times(\nabla\times\mathbf{v}).
 \end{aligned}\tag{1.3}
 $$
-:::
-
-::: {.tb-proof}
-**Proof of Result 1.8**
-
-Both follow by expanding Cartesian components. The second separates acceleration into a gradient and a rotational contribution. For example, the first identity follows by summing the Cartesian product rules $\partial_i(ba_i)=a_i\partial_i b+b\partial_i a_i$ over the three directions. $\square$
 :::
 
 ## Material volumes and transport
@@ -182,12 +153,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 1.9**
-
-Track both the value of $b$ and the volume carrying it. Let $V(t)$ move with the fluid. An infinitesimal material volume $\delta V$ changes at the rate $D\delta V/Dt=(\nabla\cdot\mathbf{v})\delta V$: differences between velocities on opposite faces give the three normal expansion rates in (1.2). Summing the resulting product rule over all material elements gives (1.4). The last equality uses the divergence product identity.
-:::
-
 ::: {#obj-1-10 .tb-remark}
 **Remark 1.10 - Volume and surface area preservation**
 
@@ -201,33 +166,9 @@ Here $b$ is a density per unit volume of whatever is being integrated. It need n
 - Gradient, divergence, curl, and Laplacian are defined by (1.2). Divergence and Stokes theorems connect local derivatives with flux and circulation.
 - The transport theorem (1.4) includes material volume expansion. Non-divergent motion preserves the relevant volume or area.
 
-## Exercises
-
-### Parcels and fields
-
-::: {#exercise-1-1 .tb-exercise}
-**Exercise 1.1 - A steady gradient (straightforward)**
-
-Let $b=b_0+Gx$ and $\mathbf{v}=U\hat{\mathbf{x}}$, with constants as in the worked example. Find $b(\mathbf{X}(t))$ for $X_x(0)=x_0$. Can a steady field be materially conserved when $UG\ne0$?
-:::
-
-::: {#exercise-1-2 .tb-exercise}
-**Exercise 1.2 - Flux through a cube (intermediate)**
-
-Let $\mathbf{a}=c(x,y,z)$, where $c$ is a constant rate, and let $V$ be the cube $[-L/2,L/2]^3$ with $L>0$. Compute $\nabla\cdot\mathbf{a}$ and its volume integral. Verify the same total outward flux by adding the six face fluxes.
-:::
-
-### Transport
-
-::: {#exercise-1-3 .tb-exercise}
-**Exercise 1.3 - Uniform expansion (intermediate)**
-
-Let $\mathbf{v}=c(x,y,z)$ on a local three-dimensional domain, where $c$ is constant. Solve for the volume of a material parcel initially of volume $V_0$.
-:::
-
 # Mass, forces, and the momentum equation
 
-Which forces change parcel momentum, and what does incompressibility actually constrain? We derive the local mass and momentum balances from material conservation laws. The resulting pressure and kinetic-energy equations will separate constraint forces from dissipative forces.
+Which forces change parcel momentum, and what does incompressibility actually constrain? Mass and momentum balances distinguish pressure constraints from dissipative forces.
 
 ## Mass conservation and incompressibility
 
@@ -258,16 +199,10 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 2.3**
-
-Set $b=\rho$ in (1.4). The integral of $\partial_t\rho+\nabla\cdot(\rho\mathbf{v})$ is zero over every material volume, so its continuous integrand is zero at each point. Expanding the divergence gives the material form in (2.1).
-:::
-
 ::: {#obj-2-4 .tb-definition}
 **Definition 2.4 - Incompressible flow and homogeneous density**
 
-An **incompressible flow** preserves parcel volume: $\nabla\cdot\mathbf{v}=0$. Then $D\rho/Dt=0$, although different parcels can retain different densities. A **homogeneous fluid** has spatially uniform density. The constant-density, incompressible model uses one fixed density $\rho_0$. These distinctions prevent the incorrect inference that incompressibility alone removes buoyancy (acceleration due to density contrasts in gravity) or density gradients.
+An **incompressible flow** preserves parcel volume: $\nabla\cdot\mathbf{v}=0$. Then $D\rho/Dt=0$, although different parcels can retain different densities. A **homogeneous fluid** has spatially uniform density. The constant-density, incompressible model uses one fixed density $\rho_0$. These distinctions prevent the incorrect inference that incompressibility alone removes buoyancy (acceleration due to density contrasts in gravity) or density gradients. **Stratification** is vertical density structure that affects buoyant displacement.
 :::
 
 ::: {#obj-2-5 .tb-remark}
@@ -314,20 +249,14 @@ $$
 \rho\frac{D\mathbf{v}}{Dt}=-\nabla p+\nabla\cdot\boldsymbol{\tau}+\rho\mathbf{b}.
 \tag{2.2}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result 2.9**
-
-Apply (1.4), cancel terms using (2.1), and apply the divergence theorem component by component to the stress. Because the volume is arbitrary, the integrands agree pointwise, giving (2.2).
-
-In Cartesian components, $(\nabla\cdot\boldsymbol{\tau})_i=\sum_j\partial_j\tau_{ij}$. The indices $i,j$ run over three coordinate directions. Every term has units of force per volume. Pressure accelerates fluid toward lower pressure; a uniform pressure has no bulk acceleration because forces on opposite faces cancel.
+Here $(\nabla\cdot\boldsymbol{\tau})_i=\sum_j\partial_j\tau_{ij}$; $i,j$ index the three Cartesian directions. Each term has units of force per volume. Pressure accelerates fluid toward lower pressure.
 :::
 
 ::: {#obj-2-10 .tb-model}
 **Model 2.10 - Constant-density Newtonian fluid**
 
-For a constant-density, incompressible **Newtonian fluid** with constant dynamic viscosity $\mu\geq0$ ($\mathrm{Pa\,s}$), the viscous force density is $\nabla\cdot\boldsymbol{\tau}=\mu\nabla^2\mathbf{v}$. Newtonian means local viscous shear stress is proportional to local shear rate. This is a constitutive assumption about the material, not a consequence of Newton's second law. We use the constant-density viscosity model of Vallis, sec. 1.3.3; a general compressible stress law requires additional terms. With $\nu=\mu/\rho_0$ the kinematic viscosity ($\mathrm{m^2\,s^{-1}}$), (2.2) becomes the incompressible **Navier-Stokes equation**
+For a constant-density, incompressible **Newtonian fluid** with constant dynamic viscosity $\mu\geq0$ ($\mathrm{Pa\,s}$), the viscous force density is $\nabla\cdot\boldsymbol{\tau}=\mu\nabla^2\mathbf{v}$. Newtonian means local viscous shear stress is proportional to local shear rate. This is a constitutive assumption about the material, not a consequence of Newton's second law. With $\nu=\mu/\rho_0$ the kinematic viscosity ($\mathrm{m^2\,s^{-1}}$), (2.2) becomes the incompressible **Navier-Stokes equation**
 
 []{#law-ns}
 $$
@@ -357,16 +286,10 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 2.12**
-
-Take the divergence of (2.3). Time differentiation and the Laplacian commute with divergence, so $\nabla\cdot\partial_t\mathbf{v}=0$ and $\nabla\cdot\nabla^2\mathbf{v}=0$. The remaining terms give the displayed Poisson equation, supplemented by the physical boundary conditions.
-:::
-
 ::: {#obj-2-13 .tb-remark}
 **Remark 2.13 - Diagnostic pressure and thermodynamic closure**
 
-Thus pressure is determined diagnostically by an elliptic equation: a spatial boundary-value problem, here a Poisson equation, solved across the domain at each time, rather than independently stepped in time. An additive spatial constant in pressure does not affect motion. This closure is specific to the incompressible reduction. A compressible atmosphere instead also needs an equation of state and a thermodynamic evolution law. For example $p=\rho R T$ relates ideal-gas pressure, absolute temperature $T$, and specific gas constant $R$; it is not by itself a complete evolution system. The constant-density BVE does not retain that thermodynamic system.
+Pressure is **diagnostic**: a spatial boundary-value problem determines it at each time, rather than an independent evolution law. Its additive constant does not affect motion. This incompressible closure omits the thermodynamic evolution required for a compressible atmosphere.
 :::
 
 ::: {#obj-2-14 .tb-definition}
@@ -386,15 +309,8 @@ $$
 =-\nu\int_V\sum_{i,j}(\partial_jv_i)^2\,dV\leq0.
 \tag{2.4}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result 2.15**
-
-Dot (2.3) with $\mathbf{v}$. Use $\mathbf{v}\cdot\nabla\Pi=\nabla\cdot(\Pi\mathbf{v})$ and
-$\mathbf{v}\cdot\nabla^2\mathbf{v}=\nabla^2K-\sum_{i,j}(\partial_jv_i)^2$. Integrating over the periodic volume gives (2.4).
-
-Flux terms integrate to zero by periodicity. The same conclusion holds with suitable stationary no-slip walls. Locally, pressure can do work; its net contribution vanishes under these boundary conditions. Molecular viscosity removes kinetic energy into internal energy; neglecting heat in the reduced equations does not change the sign of this kinetic-energy sink.
+Pressure redistributes kinetic energy but contributes no net work in this periodic domain. Molecular viscosity converts kinetic energy into internal energy.
 :::
 
 ## Chapter summary
@@ -404,33 +320,9 @@ Flux terms integrate to zero by periodicity. The same conclusion holds with suit
 - The viscous term $\nu\nabla^2\mathbf{v}$ requires constant viscosity and incompressibility. The inviscid counterpart is Euler's equation.
 - Incompressible pressure enforces the velocity constraint. Conservative forces are potential gradients. Viscosity is a kinetic-energy sink under the stated boundary conditions.
 
-## Exercises
-
-### Mass and momentum
-
-::: {#exercise-2-1 .tb-exercise}
-**Exercise 2.1 - Advected nonuniform density (conceptual)**
-
-Can an incompressible flow contain spatially nonuniform density? State the conservation equation that decides the answer.
-:::
-
-::: {#exercise-2-2 .tb-exercise}
-**Exercise 2.2 - Linear pressure gradient (straightforward)**
-
-In a local nonrotating constant-density fluid patch initially at rest, neglect viscosity and body forces. Without imposing periodicity on the prescribed pressure, set $p=p_0+G_px$, with constant pressure gradient $G_p$. Find the initial acceleration and its units.
-:::
-
-### Pressure and energy
-
-::: {#exercise-2-3 .tb-exercise}
-**Exercise 2.3 - What boundary terms were removed? (model evaluation)**
-
-Explain why the integrated pressure-work and viscous-flux terms vanish on the periodic volume used in (2.4). Would the same cancellation follow at an open boundary?
-:::
-
 # Rotation and large-scale balances
 
-How does a rotating observer change the equations, and which balances describe large-scale motion? We derive the inertial-to-rotating transformation before making local-plane or balance approximations. This keeps exact frame effects separate from hydrostatic, geostrophic, and single-layer assumptions.
+How does a rotating observer change the equations, and which balances describe large-scale motion? Exact frame effects must be distinguished from hydrostatic, geostrophic, and single-layer approximations.
 
 ## Transforming Newton's law to a rotating frame
 
@@ -458,24 +350,11 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 3.2**
-
-Differentiate both vector components and their rotating basis. The basis-vector relation above gives
-
-$$
-\left(\frac{d\mathbf{a}}{dt}\right)_I
-=\left(\frac{d\mathbf{a}}{dt}\right)_R+\boldsymbol{\Omega}\times\mathbf{a}.
-$$
-
-Apply this to $\mathbf{r}$ and then its velocity: Because $\boldsymbol{\Omega}$ is constant, applying this rule twice gives (3.1), with two equal cross terms that produce the factor 2.
-:::
-
 ::: {#obj-3-3 .tb-definition}
 **Definition 3.3 - Effective geopotential**
 
 There is no angular-acceleration term because $\boldsymbol{\Omega}$ is constant. From now on $\mathbf{v}$ means velocity relative to the rotating frame. With gravitational potential $\Phi_g$, define the **effective geopotential**
-$\Phi=\Phi_g-|\boldsymbol{\Omega}\times\mathbf{r}|^2/2$. Indeed $\nabla(|\boldsymbol{\Omega}\times\mathbf{r}|^2/2)=-\boldsymbol{\Omega}\times(\boldsymbol{\Omega}\times\mathbf{r})$, so centrifugal acceleration is included in $-\nabla\Phi$. This definition absorbs centrifugal acceleration into a conservative body-force potential.
+$\Phi=\Phi_g-|\boldsymbol{\Omega}\times\mathbf{r}|^2/2$. Centrifugal acceleration is included in $-\nabla\Phi$.
 :::
 
 ::: {#obj-3-4 .tb-result}
@@ -489,12 +368,8 @@ $$
 =-\frac{1}{\rho}\nabla p-\nabla\Phi+\mathbf{F}.
 \tag{3.2}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result 3.4**
-
-Substitute (3.1) for inertial acceleration, transfer the Coriolis term to the left, and absorb the centrifugal term in the effective geopotential. Here $\mathbf{F}$ collects non-conservative accelerations, including viscosity if retained. Coriolis acceleration on the right-hand side is $-2\boldsymbol{\Omega}\times\mathbf{v}$. Because $\mathbf{v}\cdot(\boldsymbol{\Omega}\times\mathbf{v})=0$, it contributes no kinetic-energy work. Rotation nevertheless changes which velocity fields solve the equation.
+Coriolis acceleration $-2\boldsymbol{\Omega}\times\mathbf{v}$ is perpendicular to velocity and therefore does no work.
 :::
 
 ## The Coriolis parameter and local planes
@@ -539,12 +414,6 @@ f_0=2\Omega\sin\phi_0,\quad
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 3.8**
-
-Insert $\phi=\phi_0+y/a$ in $f=2\Omega\sin\phi$ and retain the constant and linear terms. The linear coefficient is $df/dy=(2\Omega/a)\cos\phi_0$; the next term has scale $\Omega y^2/a^2$.
-:::
-
 ::: {#obj-3-9 .tb-definition}
 **Definition 3.9 - $f$-plane and $\beta$-plane**
 
@@ -554,7 +423,7 @@ $O(\cdot)$ denotes the scale of omitted terms. An **$f$-plane** uses constant $f
 ::: {#obj-3-10 .tb-example}
 **Example 3.10 - Coriolis deflection without work**
 
-On an $f$-plane with no horizontal pressure gradient or friction, take $u(0)=U>0$ and $v(0)=0$. The momentum components are $\dot u=f_0v$ and $\dot v=-f_0u$. Direct differentiation verifies $u=U\cos(f_0t)$ and $v=-U\sin(f_0t)$, with $u^2+v^2=U^2$. Thus an initially eastward velocity turns southward when $f_0>0$, while its speed stays fixed. This motion is an inertial oscillation, with period $2\pi/|f_0|$ for $f_0\ne0$.
+On an $f$-plane with no horizontal pressure gradient or friction, take $u(0)=U>0$ and $v(0)=0$. With a dot denoting a time derivative, the momentum components are $\dot u=f_0v$ and $\dot v=-f_0u$. Direct differentiation verifies $u=U\cos(f_0t)$ and $v=-U\sin(f_0t)$, with $u^2+v^2=U^2$. Thus an initially eastward velocity turns southward when $f_0>0$, while its speed stays fixed. This motion is an inertial oscillation, with period $2\pi/|f_0|$ for $f_0\ne0$.
 :::
 
 ## Scaling, hydrostatic balance, and geostrophy
@@ -607,9 +476,9 @@ $$
 Here $\mathbf{u}_g=(u_g,v_g)$ is geostrophic velocity. Opposing pressure-gradient and Coriolis forces give flow along pressure contours, rather than direct flow toward low pressure. Defining $\psi_g=p/(\rho_0f_0)$ gives $\mathbf{u}_g=\hat{\mathbf{k}}\times\nabla_h\psi_g$. Its divergence vanishes for constant $f_0$. With latitude-dependent $f$, this pressure-based velocity is not exactly non-divergent. The BVE streamfunction below is defined kinematically, without imposing geostrophy.
 :::
 
-## Barotropic density and the role of stratification
+## Barotropic and baroclinic structure
 
-A barotropic equation of state eliminates baroclinic vorticity production; a one-layer, depth-independent velocity is a further modeling restriction. This distinction explains what stochastic stirring replaces. [@Vallis2006, secs. 2.4, 2.8-2.9, 4.2]
+A barotropic equation of state eliminates baroclinic vorticity production; a one-layer, depth-independent velocity is a further modeling restriction. Stochastic stirring can represent eddy input from omitted three-dimensional dynamics. [@Vallis2006, secs. 2.4, 4.2]
 
 ::: {#obj-3-14 .tb-definition}
 **Definition 3.14 - Barotropic and baroclinic density-pressure structure**
@@ -617,92 +486,13 @@ A barotropic equation of state eliminates baroclinic vorticity production; a one
 A **barotropic fluid** satisfies $p=p(\rho)$, or locally $\rho=\rho(p)$ where invertible. Pressure and density gradients are parallel, so $\nabla\rho\times\nabla p=0$. **Baroclinicity** means these gradients are not parallel. A constant-density fluid also makes this cross product zero. The thermodynamic definition alone does not force every possible velocity field to be independent of height.
 :::
 
-::: {#obj-3-15 .tb-model}
-**Model 3.15 - Boussinesq balanced density departures**
-
-To see the connection under balanced conditions, use a local Boussinesq model: density departures $\rho'$ from constant $\rho_0$ are retained in the vertical buoyancy acceleration $b=-g\rho'/\rho_0$ but omitted from inertia. Buoyancy is the acceleration caused by a parcel's density difference from its hydrostatic surroundings; a denser parcel has $b<0$. Let $p'$ be pressure relative to a hydrostatic reference state. Combine $f_0\hat{\mathbf{k}}\times\mathbf{u}_g=-\nabla_hp'/\rho_0$ with $\partial_zp'=-g\rho'$.
-:::
-
-::: {#obj-3-16 .tb-result}
-**Result 3.16 - Thermal-wind relation**
-
-For constant $f_0\ne0$ and $\rho_0$, if geostrophic and hydrostatic perturbation balances hold in the stated Boussinesq model, then
-
-[]{#law-thermalwind}
-$$
-f_0\hat{\mathbf{k}}\times\partial_z\mathbf{u}_g
-=\frac{g}{\rho_0}\nabla_h\rho'.
-\tag{3.8}
-$$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 3.16**
-
-Differentiate $f_0\hat{\mathbf{k}}\times\mathbf{u}_g=-\nabla_hp'/\rho_0$ with respect to height. Commuting $\partial_z$ with $\nabla_h$ and inserting $\partial_zp'=-g\rho'$ gives (3.8).
-:::
-
-::: {#obj-3-17 .tb-remark}
-**Remark 3.17 - What thermal wind does and does not imply**
-
-It relates vertical shear of geostrophic velocity to horizontal density gradients; it is not an extra wind component. In this approximation, no horizontal density gradient implies no vertical geostrophic shear. Arbitrary unbalanced motions need not obey this inference.
-:::
-
-::: {#obj-3-18 .tb-result}
-**Result 3.18 - Buoyancy frequency in a resting Boussinesq fluid**
-
-Consider a density-conserving parcel initially matching its hydrostatic surroundings at reference height $z_0$. For a small displacement $\eta$ from that height in the resting Boussinesq reference density $\bar\rho(z)$, with the gradient evaluated at $z_0$, acceleration is $\ddot\eta=-N^2\eta$, with
-
-$$
-N^2=-\frac{g}{\rho_0}\frac{d\bar\rho}{dz}.
-$$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 3.18**
-
-For a resting Boussinesq reference density $\bar\rho(z)$, a small upward parcel displacement $\eta$ leaves the parcel with density excess $-\eta\,d\bar\rho/dz$. The parcel keeps its initial density while its surroundings change by $\eta\,d\bar\rho/dz$; the resulting buoyancy acceleration is $g\eta(d\bar\rho/dz)/\rho_0=-N^2\eta$.
-:::
-
-::: {#obj-3-19 .tb-definition}
-**Definition 3.19 - Stable stratification and dry-air potential temperature**
-
-$N$ is the **buoyancy frequency** when $N^2>0$: the stratification is stable and resists displacement. Negative $N^2$ indicates instability in this simple parcel model. For dry ideal-gas air, define **potential temperature** $\theta_T=T(p_{\mathrm{ref}}/p)^{R/c_p}$, where $p_{\mathrm{ref}}>0$ is a fixed reference pressure and $c_p$ is constant specific heat at constant pressure ($\mathrm{J\,kg^{-1}\,K^{-1}}$). It is the temperature a parcel would have after compression or expansion to $p_{\mathrm{ref}}$ without heat exchange; it is conserved in dry reversible adiabatic motion. In compressible air, the corresponding stability criterion uses potential temperature, not the raw vertical density gradient; we do not apply this Boussinesq formula to a compressible atmospheric profile. Stratification and thermal wind allow three-dimensional baroclinic dynamics that a homogeneous single-layer BVE omits. Random stirring can parameterize some eddy input from such omitted motions without reproducing their thermodynamics.
-:::
-
 ## Chapter summary
 
 - A rotating frame adds Coriolis acceleration and centrifugal acceleration. The latter enters effective geopotential; Coriolis does no work.
 - $f=2\Omega\sin\phi$ is planetary vorticity normal to the surface; $\beta=2\Omega\cos\phi_0/a$ is its local northward gradient.
 - Rossby number, Reynolds number, and aspect ratio describe distinct approximations. Hydrostatic balance is vertical; geostrophic balance is horizontal.
-- Barotropy removes the density-pressure cross product. Thermal wind links balanced vertical shear to horizontal density variation. Stable stratification resists vertical displacement.
+- Barotropy removes the density-pressure cross product; it does not by itself impose depth-independent velocity.
 - The two-dimensional constant-depth BVE requires explicit restrictions beyond hydrostasy, geostrophy, or thermodynamic barotropy.
-
-## Exercises
-
-### Rotation
-
-::: {#exercise-3-1 .tb-exercise}
-**Exercise 3.1 - Inertial deflection (straightforward)**
-
-In the inertial-oscillation example take $f_0<0$. Starting eastward, which way does the velocity first turn, and what happens to its speed?
-:::
-
-### Balances
-
-::: {#exercise-3-2 .tb-exercise}
-**Exercise 3.2 - When geostrophy fails as an ordering (intermediate)**
-
-For fixed nonzero speed $U$ and length $L$, what happens to $\mathrm{Ro}$ as the reference latitude approaches the equator? Which division in the geostrophic formulas becomes invalid at the equator?
-:::
-
-### Stratification
-
-::: {#exercise-3-3 .tb-exercise}
-**Exercise 3.3 - A linear Boussinesq profile (intermediate)**
-
-Let $\bar\rho(z)=\rho_0-\gamma z$ over a range where density stays positive, with constant $\gamma>0$. Find $N^2$ and the period of the small parcel oscillation when $g$ is constant.
-:::
 
 # Vorticity and circulation
 
@@ -739,7 +529,7 @@ Consider solid rotation in a horizontal plane: $u=-\Omega_s y$, $v=\Omega_s x$, 
 In contrast, a shear flow $u=U(y)$, $v=0$ has $\zeta=-dU/dy$ even though its streamlines (curves everywhere tangent to instantaneous velocity) are straight. Curved trajectories and local spin are different concepts.
 :::
 
-## Taking the curl of momentum
+## The vorticity budget
 
 Vorticity changes through stretching and tilting, divergence, baroclinicity, and the curl of non-conservative forces. A scalar conservation law emerges only after these terms are controlled. [@Vallis2006, secs. 4.2, 4.4]
 
@@ -765,65 +555,10 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 4.5**
-
-Use the rotation identity (1.3) to separate gradient accelerations before taking the curl of (3.2). This gives the vector-invariant momentum equation
-
-$$
-\partial_t\mathbf{v}+\boldsymbol{\omega}_a\times\mathbf{v}
-=-\nabla\left(\Phi+\tfrac12|\mathbf{v}|^2\right)
--\rho^{-1}\nabla p+\mathbf{F}.
-$$
-
-The curl of the gradient vanishes. The pressure term gives
-
-$$
-\nabla\times(-\rho^{-1}\nabla p)
-=-\nabla(\rho^{-1})\times\nabla p
-=\rho^{-2}\nabla\rho\times\nabla p.
-$$
-
-For vector fields $\mathbf{a},\mathbf{b}$, the product identity
-
-$$
-\nabla\times(\mathbf{a}\times\mathbf{b})
-=\mathbf{a}\nabla\cdot\mathbf{b}-\mathbf{b}\nabla\cdot\mathbf{a}
-+(\mathbf{b}\cdot\nabla)\mathbf{a}-(\mathbf{a}\cdot\nabla)\mathbf{b}
-$$
-
-follows componentwise. Apply it with $\mathbf{a}=\boldsymbol{\omega}_a$, $\mathbf{b}=\mathbf{v}$. Since $\nabla\cdot\boldsymbol{\omega}_a=0$ and $\boldsymbol{\Omega}$ is a constant vector in rotating Cartesian coordinates, obtain (4.2)
-:::
-
 ::: {#obj-4-6 .tb-remark}
 **Remark 4.6 - Stretching, divergence, baroclinicity, and forcing**
 
 The first term differentiates velocity along the vorticity direction. It stretches a vortex when neighboring points separate along it, and tilts it when that separation changes direction. The second accounts for volume expansion. The third is **baroclinic production**, present when density and pressure surfaces are misaligned. The last represents friction or applied torque. For constant viscosity and homogeneous incompressible flow, molecular viscosity contributes $\nu\nabla^2\boldsymbol{\omega}$.
-:::
-
-::: {#obj-4-7 .tb-result}
-**Result 4.7 - Vorticity per unit density**
-
-Under the same conditions, mass continuity absorbs the volume-dilatation term into the material derivative:
-
-$$
-\frac{D}{Dt}\left(\frac{\boldsymbol{\omega}_a}{\rho}\right)
-=\left(\frac{\boldsymbol{\omega}_a}{\rho}\cdot\nabla\right)\mathbf{v}
-+\frac{\nabla\rho\times\nabla p}{\rho^3}
-+\frac{\nabla\times\mathbf{F}}{\rho}.
-$$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 4.7**
-
-Apply the quotient rule to $\boldsymbol{\omega}_a/\rho$ and use $D\rho/Dt=-\rho\nabla\cdot\mathbf{v}$. The two terms proportional to $\boldsymbol{\omega}_a\nabla\cdot\mathbf{v}$ cancel.
-:::
-
-::: {#obj-4-8 .tb-remark}
-**Remark 4.8 - A vector equation is not yet layer potential vorticity**
-
-This is still a vector stretching equation, not the shallow-water potential-vorticity conservation law derived next. In spherical coordinates the local basis varies with position; one must not discard that variation by treating (4.2) as three unrelated scalar equations.
 :::
 
 ## Kelvin's theorem and rotation
@@ -833,31 +568,12 @@ Inviscid barotropic motion under conservative body forces conserves circulation 
 ::: {#obj-4-9 .tb-result}
 **Result 4.9 - Kelvin's material-circulation theorem**
 
-For an inviscid barotropic fluid with conservative body forces, circulation around every smooth material loop in an inertial frame is constant. The same conclusion holds for a homogeneous fluid. In particular, $d\Gamma/dt=0$ in (4.3).
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 4.9**
-
-Differentiate both the velocity and the moving line element; treating the loop as fixed would miss the second integral.
-
-First use an inertial frame, with material loop $C(t)$. Parametrize it by $s$ and position $\mathbf{X}(s,t)$. Differentiating its line element gives $D(d\boldsymbol{\ell})/Dt=d\mathbf{v}$. Therefore
-
-$$
-\frac{d\Gamma}{dt}
-=\oint_{C(t)}\frac{D\mathbf{v}}{Dt}\cdot d\boldsymbol{\ell}
-+\oint_{C(t)}\mathbf{v}\cdot d\mathbf{v}.
-$$
-
-The second integral is $\oint d(|\mathbf{v}|^2/2)=0$. In a barotropic fluid define the pressure potential $\mathcal{H}(p)=\int^p dp'/\rho(p')$. Here $p'$ is an integration variable, not a pressure perturbation. Then $\rho^{-1}\nabla p=\nabla\mathcal{H}$. Euler's equation with $\mathbf{b}=-\nabla\Phi_g$ gives
+For an inviscid barotropic fluid with conservative body forces, circulation around every smooth material loop in an inertial frame is constant. The same conclusion holds for a homogeneous fluid.
 
 []{#law-kelvin}
 $$
-\frac{d\Gamma}{dt}=-\oint_{C(t)}\nabla(\mathcal{H}+\Phi_g)\cdot d\boldsymbol{\ell}=0.
-\tag{4.3}
+\frac{d\Gamma}{dt}=0.\tag{4.3}
 $$
-
-The same result follows for homogeneous density. It requires a material loop, conservative body forces, and no non-conservative stress contribution to the circulation budget.
 :::
 
 ::: {#obj-4-10 .tb-definition}
@@ -887,35 +603,9 @@ $\Gamma_a$ denotes absolute circulation. The factor 2 comes from the curl of sol
 - Kelvin's theorem conserves circulation only under its stated dynamical and material-loop assumptions. In a rotating frame, absolute circulation (4.4) is the conserved quantity.
 - Normal absolute vorticity is conserved on an area-preserving spherical material patch. Relative vorticity alone generally is not.
 
-## Exercises
-
-### Spin and circulation
-
-::: {#exercise-4-1 .tb-exercise}
-**Exercise 4.1 - A square in uniform shear (intermediate)**
-
-In $u=cy$, $v=0$, compute the counterclockwise circulation around a square of side $L$ in the horizontal plane. Compare it with the vorticity-area formula.
-:::
-
-### Material loops
-
-::: {#exercise-4-2 .tb-exercise}
-**Exercise 4.2 - Which Kelvin hypothesis fails? (model evaluation)**
-
-For a fluid with $\nabla\rho\times\nabla p\ne0$, can the barotropic pressure-potential step in the Kelvin derivation be used? Identify the obstruction.
-:::
-
-### Planetary rotation
-
-::: {#exercise-4-3 .tb-exercise}
-**Exercise 4.3 - A northward material patch (intermediate)**
-
-A small horizontal material patch preserves its area while moving by $\Delta y$ on a beta-plane. In inviscid unforced motion, find its relative-vorticity change.
-:::
-
 # A shallow layer and the barotropic reduction
 
-Why is absolute vorticity conserved in the BVE but not in every incompressible layer? A column can conserve volume while changing horizontal area and thickness. We first derive the thickness-normalized invariant, then identify the extra restrictions that turn it into the constant-depth barotropic equation.
+Why is absolute vorticity conserved in the BVE but not in every incompressible layer? A column can conserve volume while changing horizontal area and thickness. Thickness-normalized vorticity is the layer invariant; fixed depth gives the barotropic equation.
 
 ## Layer momentum and thickness conservation
 
@@ -967,19 +657,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 5.4**
-
-Take $\partial_x$ of the northward momentum equation minus $\partial_y$ of the eastward equation. Mixed pressure derivatives cancel. Differentiating the advective terms gives
-
-$$
-\partial_x(D_hv/Dt)-\partial_y(D_hu/Dt)
-=\frac{D_h\zeta}{Dt}+\zeta\delta.
-$$
-
-For $f=f(y)$ the Coriolis derivatives give $f\delta+v\partial_yf$. Since $\partial_tf=0$, collecting these terms gives (5.2).
-:::
-
 ::: {#obj-5-5 .tb-definition}
 **Definition 5.5 - Shallow-water potential vorticity**
 
@@ -993,23 +670,15 @@ Under the preceding inviscid shallow-water assumptions, $q$ is conserved along e
 
 []{#law-pv}
 $$
-\frac{D_hq}{Dt}
-=\frac{1}{h}\frac{D_h(\zeta+f)}{Dt}
--\frac{\zeta+f}{h^2}\frac{D_hh}{Dt}=0.
+\frac{D_hq}{Dt}=0.
 \tag{5.3}
 $$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 5.6**
-
-Use the quotient rule displayed in (5.3), then substitute $D_h(\zeta+f)/Dt=-(\zeta+f)\delta$ and $D_hh/Dt=-h\delta$. The two terms cancel exactly.
 :::
 
 ::: {#obj-5-7 .tb-remark}
 **Remark 5.7 - Stretching, circulation, and bottom topography**
 
-A converging column has $\delta<0$, grows thicker, and increases its absolute vorticity in the same ratio, leaving $q$ unchanged. Equivalently, Kelvin's theorem conserves $(\zeta+f)\delta A$, while volume conservation fixes $h\delta A$; dividing the two gives (5.3). With a stationary uneven bottom, thickness is surface elevation minus bottom elevation, so topography can affect $q$ even beneath a rigid upper boundary. That case is excluded from the constant-depth model below. This layer $q$ is not the general three-dimensional potential vorticity of a stratified compressible atmosphere.
+A converging column has $\delta<0$, grows thicker, and increases its absolute vorticity in the same ratio, leaving $q$ unchanged. With a stationary uneven bottom, thickness is surface elevation minus bottom elevation, so topography can affect $q$ even beneath a rigid upper boundary. That case is excluded from the constant-depth model below. This layer $q$ is not the general three-dimensional potential vorticity of a stratified compressible atmosphere.
 :::
 
 ::: {#obj-5-8 .tb-example}
@@ -1047,12 +716,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 5.11**
-
-It follows equally from (5.2) with $\delta=0$, or from circulation conservation on an area-preserving surface. There is no need to assume geostrophic balance in (5.4).
-:::
-
 ::: {#obj-5-12 .tb-remark}
 **Remark 5.12 - Scope of the barotropic reduction**
 
@@ -1077,30 +740,6 @@ Time independence gives $\partial_tf=0$, not $D_hf/Dt=0$. This distinction corre
 - Absolute vorticity obeys the stretching law (5.2). Layer potential vorticity $q=(\zeta+f)/h$ is materially conserved.
 - A rigid lid, flat bottom, and fixed thickness enforce horizontal non-divergence. The pressure adjusts to impose that constraint.
 - The non-divergent BVE (5.4) conserves $Q=\zeta+f$ on parcels. It is a two-dimensional dynamical model, not a complete thermodynamic atmosphere.
-
-## Exercises
-
-### Layer potential vorticity
-
-::: {#exercise-5-1 .tb-exercise}
-**Exercise 5.1 - Thickness and latitude change together (intermediate)**
-
-A parcel column initially has $(h_1,\zeta_1,f_1)$ and later $(h_2,\zeta_2,f_2)$. Assuming layer potential vorticity is conserved and both thicknesses are positive, solve for $\zeta_2$.
-:::
-
-### Constant-depth reduction
-
-::: {#exercise-5-2 .tb-exercise}
-**Exercise 5.2 - A rigid lid above topography (model evaluation)**
-
-A fixed upper boundary lies above a stationary uneven bottom. Does a rigid lid alone imply constant thickness or horizontal non-divergence?
-:::
-
-::: {#exercise-5-3 .tb-exercise}
-**Exercise 5.3 - Relative vorticity on a beta-plane (straightforward)**
-
-For the unforced non-divergent BVE with northward velocity $v$, find $D_h\zeta/Dt$ and explain why $\partial_tf=0$ is insufficient to set it to zero.
-:::
 
 # The BVE on a rotating sphere
 
@@ -1141,14 +780,8 @@ $$
 +\frac{1}{a^2\cos\phi}\partial_\phi(\cos\phi\,\partial_\phi b).
 \end{aligned}\tag{6.2}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result 6.2**
-
-
-
-The divergence follows from fluxes through the sides of a small latitude-longitude cell divided by its area. The curl follows from circulation around the same cell. Inserting the gradient into divergence gives the last formula, the **surface Laplacian** or **Laplace-Beltrami operator**. Its units are inverse length squared. The apparent singularities at $\cos\phi=0$ are coordinate singularities: physical fields must be smooth at the poles, rather than assigning arbitrary, longitude-dependent values there.
+The last operator is the **surface Laplacian**, also called the **Laplace-Beltrami operator**. Polar singularities in these coordinates are not physical singularities: fields must be smooth at the poles.
 :::
 
 ## Streamfunction, vorticity inversion, and the Jacobian
@@ -1167,25 +800,19 @@ $$
 \qquad v=\frac{1}{a\cos\phi}\partial_\lambda\psi.
 \tag{6.3}
 $$
+
+Velocity follows contours of $\psi$, the instantaneous **streamlines**. These coincide with parcel trajectories only in steady flow.
 :::
 
 ::: {#obj-6-4 .tb-result}
 **Result 6.4 - Non-divergence and vorticity inversion**
 
-Conversely, every smooth non-divergent tangent velocity on the sphere admits a global single-valued streamfunction, up to an additive constant, as shown below. A smooth streamfunction defines a tangent velocity with $\nabla_h\cdot\mathbf{u}=0$ and
+Every smooth non-divergent tangent velocity on the sphere admits a global single-valued streamfunction, up to an additive constant. A smooth streamfunction defines a tangent velocity with $\nabla_h\cdot\mathbf{u}=0$ and
 
 []{#law-inversion}
 $$
 \zeta=\nabla_h^2\psi.\tag{6.4}
 $$
-:::
-
-::: {.tb-proof}
-**Proof of Result 6.4**
-
-Substitution into (6.2) cancels the mixed derivatives in divergence and gives (6.4).
-
-The velocity is tangent to contours of $\psi$, since $\mathbf{u}\cdot\nabla_h\psi=0$. These contours are instantaneous **streamlines**; they are parcel trajectories only in steady flow. For completeness, prescribe $d\psi=a\cos\phi\,v\,d\lambda-a u\,d\phi$. Non-divergence makes its integral around an infinitesimal cell zero, because $\partial_\phi(a\cos\phi\,v)+\partial_\lambda(au)=0$. By the surface Stokes theorem the integral vanishes around every closed loop bounding a surface; every closed loop on the sphere can be contracted without meeting a hole. Thus path integrals from a fixed point define a global single-valued $\psi$ up to a constant. Pole smoothness joins the coordinate charts without a physical singularity. Other domains need boundary and possible circulation information. In particular, constant mean velocity on a periodic plane is not recovered from periodic vorticity alone; here spherical topology avoids that undetermined harmonic flow. $\square$
 :::
 
 ::: {#obj-6-5 .tb-result}
@@ -1198,12 +825,8 @@ $$
 \int_{S_a^2}\zeta\,dA=0,\qquad \int_{S_a^2}\psi\,dA=0.
 \tag{6.5}
 $$
-:::
 
-::: {.tb-proof}
-**Proof of Result 6.5**
-
-Equation (6.4) is a **Poisson equation**. Integrating over the closed sphere gives the necessary compatibility condition $\int_{S_a^2}\zeta\,dA=0$. A smooth globally defined tangent velocity satisfies this by Stokes' theorem. The Laplacian annihilates constants, so $\psi$ is unique only after fixing a **gauge**, as written in (6.5). To see uniqueness, subtract two zero-mean solutions. Their difference $d$ satisfies $\nabla_h^2d=0$, so integration by parts gives $\int|\nabla_hd|^2dA=0$. Thus $d$ is constant, and its zero mean makes it zero. Existence can be constructed by the harmonic expansion in Chapter 8. $\square$
+The inversion is a **Poisson equation** (a Laplacian equation with a specified source). A **gauge** fixes an otherwise arbitrary constant without changing velocity.
 :::
 
 ::: {#obj-6-6 .tb-definition}
@@ -1223,7 +846,7 @@ Inserting (6.3) into $\mathbf{u}\cdot\nabla_hB$ gives exactly $J(\psi,B)$. The s
 
 ## Closed spherical equation and a sign check
 
-The BVE is nonlinear vorticity advection coupled to an elliptic inversion. Planetary rotation contributes an exact linear longitude derivative on the sphere. [@BarotropicNotes, eq. 11; @Vallis2006, sec. 4.4.2]
+The BVE is nonlinear vorticity advection coupled to a Poisson inversion. Planetary rotation contributes an exact linear longitude derivative on the sphere. [@BarotropicNotes, eq. 11; @Vallis2006, sec. 4.4.2]
 
 ::: {#obj-6-7 .tb-result}
 **Result 6.7 - Closed spherical BVE**
@@ -1235,21 +858,8 @@ $$
 \partial_t\zeta+J(\psi,\zeta+f)=0,
 \qquad \nabla_h^2\psi=\zeta.\tag{6.7}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result 6.7**
-
-Combining (5.4) and (6.4)-(6.6), with $f=2\Omega\sin\phi$, gives (6.7).
-
-Indeed $\partial_\phi f=2\Omega\cos\phi$ and $\partial_\lambda f=0$, so
-
-$$
-J(\psi,f)=\frac{2\Omega}{a^2}\partial_\lambda\psi,
-\qquad
-\partial_t\nabla_h^2\psi+J(\psi,\nabla_h^2\psi)
-+\frac{2\Omega}{a^2}\partial_\lambda\psi=0.
-$$
+For the planetary term, $J(\psi,f)=2\Omega\,\partial_\lambda\psi/a^2$.
 :::
 
 ::: {#obj-6-8 .tb-remark}
@@ -1309,18 +919,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 6.13**
-
-Since $\nabla_h^2(-Uy)=0$, substitute $\psi=-Uy+\psi'$ into the beta-plane BVE and discard products of disturbance amplitudes. This gives
-
-$$
-(\partial_t+U\partial_x)\nabla_h^2\psi'+\beta\partial_x\psi'=0.
-$$
-
-For the plane wave, $\partial_t$ acts as $-i\sigma$, $\partial_x$ as $ik_x$, and $\nabla_h^2$ as $-K^2$. Inserting these into the linear disturbance equation gives $iK^2(\sigma-Uk_x)+i\beta k_x=0$. Dividing by $iK^2$ yields (6.8).
-:::
-
 ::: {#obj-6-14 .tb-remark}
 **Remark 6.14 - Phase propagation and limits**
 
@@ -1334,33 +932,9 @@ Here $c_x$ is zonal phase speed. For $\beta>0$, its intrinsic value $c_x-U$ is n
 - The spherical Jacobian is exactly non-divergent advection. The closed BVE is (6.7).
 - Planetary advection is $2\Omega\partial_\lambda\psi/a^2$. The local linear limit gives the Rossby-wave dispersion relation (6.8).
 
-## Exercises
-
-### Sphere and inversion
-
-::: {#exercise-6-1 .tb-exercise}
-**Exercise 6.1 - Why a constant cannot be relative vorticity (conceptual)**
-
-Could a nonzero constant $c$ be the relative vorticity of a smooth globally defined tangent velocity on the sphere? Could a constant be added to streamfunction?
-:::
-
-::: {#exercise-6-2 .tb-exercise}
-**Exercise 6.2 - Axisymmetric streamfunction (intermediate)**
-
-Given $\psi=-aU_s\sin\phi$, recover $u,v,\zeta$ directly from (6.2)-(6.3).
-:::
-
-### Rossby waves
-
-::: {#exercise-6-3 .tb-exercise}
-**Exercise 6.3 - Rotation, mean current, and wave phase (intermediate)**
-
-For a wave with $k_x\ne0$ and $\beta>0$, find the uniform eastward current that makes its zonal phase stationary. What happens to the intrinsic phase speed if both wavenumbers double?
-:::
-
 # Invariants, turbulence, and eddy-driven flow
 
-What constrains the rearrangement of vorticity after the forcing is removed? We derive the ideal integral invariants and use their different spectral weights to constrain transfer between scales. Eddy momentum flux then explains how fluctuating motion can change a coherent mean jet.
+What constrains the rearrangement of vorticity after the forcing is removed? The ideal invariants and their different spectral weights constrain transfer between scales. Eddy momentum flux then explains how fluctuating motion can change a coherent mean jet.
 
 ## Conserved vorticity distributions and kinetic energy
 
@@ -1383,18 +957,6 @@ $$
 \qquad Z_a=\frac12\int_{S_a^2}Q^2\,dA=\text{constant}.
 \tag{7.1}
 $$
-:::
-
-::: {.tb-proof}
-**Proof of Result 7.2**
-
-Apply the chain rule to $G(Q)$ and use non-divergence to express advection as a flux:
-
-$$
-\partial_tG(Q)+\nabla_h\cdot[\mathbf{u}G(Q)]=0.
-$$
-
-Integrating a surface divergence over the sphere gives zero. This proves (7.1). $\square$
 :::
 
 ::: {#obj-7-3 .tb-definition}
@@ -1423,36 +985,8 @@ The equality for $E$ uses $|\mathbf{u}|=|\nabla_h\psi|$ and integration by parts
 **Result 7.5 - Ideal energy and relative-enstrophy conservation**
 
 For the smooth unforced non-divergent spherical BVE with $f=2\Omega\sin\phi$, both $E$ and $Z$ defined in (7.2) satisfy $\dot E=\dot Z=0$. A dot denotes the ordinary time derivative of an integral quantity.
-:::
 
-::: {.tb-proof}
-**Proof of Result 7.5**
-
-The strategy is to remove advection by integration by parts, then check separately that the latitude-dependent planetary term cannot change these two quadratic integrals.
-
-For smooth scalars $A,B,C$, integration by parts yields the cyclic Jacobian identity
-
-$$
-\int A J(B,C)\,dA=\int B J(C,A)\,dA=\int C J(A,B)\,dA.
-$$
-
-For example, integrate $A(\partial_\lambda B\,\partial_\phi C-\partial_\phi B\,\partial_\lambda C)$ by parts; the metric factor in $dA$ cancels the denominator in (6.6), mixed second derivatives cancel, longitude is periodic, and pole terms vanish for smooth fields. Since $J(\psi,\psi)=0$, this gives $\int\psi J(\psi,Q)\,dA=0$. Integration by parts also gives $\int A\nabla_h^2B\,dA=\int B\nabla_h^2A\,dA=-\int\nabla_hA\cdot\nabla_hB\,dA$. The symmetry under exchanging $A$ and $B$ is called **self-adjointness**. In particular, differentiating $\zeta=\nabla_h^2\psi$ lets the two terms in $d(\int\psi\zeta\,dA)/dt$ be made equal, so
-
-$$
-\dot E=-\int\psi\,\partial_t\zeta\,dA
-=\int\psi J(\psi,Q)\,dA=0.
-$$
-
-The overdot means ordinary time derivative of a global quantity. Thus the pressure-free vorticity formulation still conserves kinetic energy.
-
-Relative enstrophy has $\dot Z=-\int\zeta J(\psi,\zeta)\,dA-\int\zeta J(\psi,f)\,dA$. The first term vanishes by the cyclic identity. For the second, use $J(\psi,f)=2\Omega\partial_\lambda\psi/a^2$. If $I=\int(\nabla_h^2\psi)\partial_\lambda\psi\,dA$, self-adjointness and commutation of $\nabla_h^2$ with $\partial_\lambda$ give
-
-$$
-I=\int\psi\,\partial_\lambda\nabla_h^2\psi\,dA
-=-\int(\partial_\lambda\psi)\nabla_h^2\psi\,dA=-I.
-$$
-
-Therefore $I=0$ and $\dot Z=0$ as well. This additional quadratic conservation uses the spherical planetary-vorticity profile. The general parcel invariants in (7.1) involve $Q$, not $\zeta$: higher relative-vorticity moments are not generally conserved when parcels cross latitude. This qualifies the statement about higher moments on p. 3 of the supplied notes. $\square$
+Higher moments of relative vorticity are generally not conserved: the parcel invariant is $Q$, not $\zeta$.
 :::
 
 ## Scale transfer and why two sinks are useful
@@ -1462,7 +996,7 @@ Simultaneous energy and enstrophy conservation constrains nonlinear transfer bet
 ::: {#obj-7-6 .tb-result}
 **Result 7.6 - Energy and enstrophy weight a mode differently**
 
-For a Laplacian eigenmode with $-\nabla_h^2\psi=\kappa^2\psi$, $\kappa>0$ is an inverse length. Since vorticity adds two spatial derivatives while velocity adds one, the mode contributions satisfy $Z_\kappa=\kappa^2E_\kappa$. The harmonic construction in the next chapter makes this precise on the sphere. Enstrophy thus weights short scales more strongly than energy. More explicitly, $E_\kappa=\kappa^2\int|\psi|^2dA/2$ and $Z_\kappa=\kappa^4\int|\psi|^2dA/2$, by integration by parts and $\zeta=-\kappa^2\psi$.
+For a Laplacian eigenmode with $-\nabla_h^2\psi=\kappa^2\psi$, $\kappa>0$ is an inverse length. Since vorticity adds two spatial derivatives while velocity adds one, the mode contributions satisfy $Z_\kappa=\kappa^2E_\kappa$. The harmonic construction in the next chapter makes this precise on the sphere. Enstrophy thus weights short scales more strongly than energy.
 :::
 
 ::: {#obj-7-7 .tb-model}
@@ -1488,12 +1022,6 @@ $$
 \delta E_3=\frac{\kappa_2^2-\kappa_1^2}{\kappa_3^2-\kappa_1^2}\Delta.
 \tag{7.3}
 $$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 7.8**
-
-Eliminate $\delta E_3=\Delta-\delta E_1$ from the two conservation equations. This gives $(\kappa_3^2-\kappa_1^2)\delta E_1=(\kappa_3^2-\kappa_2^2)\Delta$, and the second increment follows by subtraction.
 :::
 
 ::: {#obj-7-9 .tb-example}
@@ -1530,12 +1058,8 @@ $$
 \partial_tU=-\partial_y\overline{u'v'}-rU+\overline{F_x}.
 \tag{7.4}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result 7.12**
-
-Here $r\geq0$ is the drag rate ($\mathrm{s^{-1}}$), and $\overline{u'v'}$ is the northward flux of eastward momentum per unit mass. To derive the flux term, use non-divergence to write $u\partial_xu+v\partial_yu=\partial_x(u^2)+\partial_y(uv)$. The $x$ derivative and mean pressure gradient average to zero; $f\overline v=0$. Decomposing $uv$ then leaves $\overline{u'v'}$.
+The drag rate $r$ has units $\mathrm{s^{-1}}$; $\overline{u'v'}$ is the northward flux of eastward momentum per unit mass.
 :::
 
 ::: {#obj-7-13 .tb-remark}
@@ -1547,7 +1071,7 @@ Where the eddy momentum flux decreases northward, its convergence accelerates th
 ::: {#obj-7-14 .tb-result}
 **Result 7.14 - Rhines crossover estimate**
 
-The competition between nonlinear transport and Rossby-wave propagation also suggests a scale [@Vallis2006, sec. 9.1.1]. At eddy size $L_e$, estimate a turnover rate $U_e/L_e$ and an intrinsic Rossby frequency of order $\beta L_e$, where $U_e$ is an eddy speed. Equating them gives the **Rhines scale** $L_\beta\sim\sqrt{U_e/\beta}$ for $\beta>0$. The symbol $\sim$ here means an order-of-magnitude balance. It suggests when wave effects can organize turbulence into anisotropic structures and jets; it does not uniquely predict jet spacing for the localized, damped spherical model.
+The competition between nonlinear transport and Rossby-wave propagation also suggests a scale [@Vallis2006, sec. 9.1.1]. For eddy speed $U_e$ and $\beta>0$, the **Rhines scale** is $L_\beta\sim\sqrt{U_e/\beta}$. Near this scale, nonlinear turnover and Rossby-wave frequencies are comparable. The symbol $\sim$ here means an order-of-magnitude balance. It suggests when wave effects can organize turbulence into anisotropic structures and jets; it does not uniquely predict jet spacing for the localized, damped spherical model.
 :::
 
 ## Chapter summary
@@ -1557,33 +1081,9 @@ The competition between nonlinear transport and Rossby-wave propagation also sug
 - $Z_\kappa=\kappa^2E_\kappa$ constrains transfers. The three-scale calculation (7.3) motivates, but does not prove, dual cascade behavior.
 - Eddy momentum-flux convergence accelerates a mean jet. The Rhines scale estimates competition between advection and planetary Rossby waves.
 
-## Exercises
-
-### Invariants and transfer
-
-::: {#exercise-7-1 .tb-exercise}
-**Exercise 7.1 - Why absolute-vorticity moments? (conceptual)**
-
-Why does the general functional invariant use $G(\zeta+f)$ rather than $G(\zeta)$ when $f$ varies with latitude?
-:::
-
-::: {#exercise-7-2 .tb-exercise}
-**Exercise 7.2 - A different three-scale exchange (intermediate)**
-
-In the exchange model, take $\kappa_1=\kappa_0$, $\kappa_2=2\kappa_0$, $\kappa_3=4\kappa_0$, and $\delta E_2=-\Delta$. Find both energy gains and verify the enstrophy balance.
-:::
-
-### Mean flow
-
-::: {#exercise-7-3 .tb-exercise}
-**Exercise 7.3 - Momentum-flux convergence (straightforward)**
-
-On a local interval let $\overline{u'v'}=F_0-Cy$, with constants $F_0$ and $C>0$. With no drag or mean applied acceleration, what is the eddy contribution to $\partial_tU$?
-:::
-
 # Spherical harmonics, inversion, and dissipation
 
-How is the velocity recovered from vorticity, and which resolved structures does dissipation remove? Laplacian eigenfunctions turn both questions into algebra on spherical harmonic coefficients. We then distinguish the finite represented state from the grid used to evaluate its nonlinear transport.
+How is the velocity recovered from vorticity, and which resolved structures does dissipation remove? Laplacian eigenfunctions turn both questions into algebra on spherical harmonic coefficients. Finite spectral resolution sets the smallest retained scales.
 
 ## Harmonics as Laplacian eigenfunctions
 
@@ -1603,29 +1103,10 @@ $$
 $$ The integers $\ell$ and $m$ are respectively degree (total wavenumber) and order (zonal wavenumber).
 :::
 
-::: {#obj-8-2 .tb-result}
-**Result 8.2 - Separation selects the spherical spectrum**
-
-Smoothness at both poles and periodicity in longitude select eigenvalues $-\ell(\ell+1)/a^2$ with integer $\ell\geq0$ and $|m|\leq\ell$, as used in (8.1).
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 8.2**
-
-The nonnegative integer $\ell$ is **degree** or total wavenumber; the integer $m$ is **order** or zonal wavenumber. To obtain this structure, separate an angular eigenfunction as $Y=\Theta(\phi)e^{im\lambda}$. Periodicity in longitude forces integer $m$. Substitution into (6.2), followed by $\mu=\sin\phi$, gives
-
-$$
-\frac{d}{d\mu}\left[(1-\mu^2)\frac{d\Theta}{d\mu}\right]
-+\left[a^2\kappa^2-\frac{m^2}{1-\mu^2}\right]\Theta=0.
-$$
-
-Regularity at both poles selects $a^2\kappa^2=\ell(\ell+1)$ and associated Legendre functions $P_\ell^m(\mu)$. This is an eigenvalue problem: allowed smooth functions occur only for particular eigenvalues. The associated Legendre functions below give the regular solutions.
-:::
-
 ::: {#obj-8-3 .tb-definition .keep-first-display}
 **Definition 8.3 - Orthonormal harmonics and phase convention**
 
-For integers $\ell\geq0$ and $0\leq m\leq\ell$, define
+Let $\mu=\sin\phi\in[-1,1]$. For integers $\ell\geq0$ and $0\leq m\leq\ell$, define
 
 $$
 \begin{aligned}
@@ -1636,7 +1117,7 @@ P_\ell^m(\sin\phi)e^{im\lambda}.
 \end{aligned}
 $$
 
-Here $n!$ denotes the product of integers from 1 to $n$, with $0!=1$. Negative orders are defined by $Y_\ell^{-m}=(-1)^m\overline{Y_\ell^m}$; an overbar on a complex quantity means complex conjugation, whereas an overbar on a flow field in Chapter 7 meant zonal averaging. This is the standard orthonormal, Condon-Shortley phase convention:
+Here $n!$ denotes the product of integers from 1 to $n$, with $0!=1$. Negative orders are defined by $Y_\ell^{-m}=(-1)^m\overline{Y_\ell^m}$; an overbar on a complex quantity means complex conjugation, whereas an overbar on a flow field in Chapter 7 meant zonal averaging. These formulas fix the orthonormal, Condon-Shortley phase convention.
 :::
 
 ::: {#obj-8-4 .tb-result}
@@ -1678,12 +1159,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 8.6**
-
-Insert the expansion (8.2) into $\nabla_h^2\psi=\zeta$ and match orthogonal coefficients. Each nonconstant coefficient satisfies $-\kappa_\ell^2\widehat\psi_\ell^m=\widehat\zeta_\ell^m$; division is valid only for $\ell\geq1$.
-:::
-
 ::: {#obj-8-7 .tb-remark}
 **Remark 8.7 - Compatibility is different from gauge freedom**
 
@@ -1705,12 +1180,6 @@ Z=\frac{a^2}{2}\sum_{\ell\geq1,m}|\widehat\zeta_\ell^m|^2.
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 8.8**
-
-Orthogonality gives **Parseval's identity**, $\int|\zeta|^2d\omega=\sum_{\ell,m}|\widehat\zeta_\ell^m|^2$. Since $dA=a^2d\omega$, (7.2) gives (8.4). Cross-mode products integrate to zero. The streamfunction inversion supplies the factor $a^2/[\ell(\ell+1)]$ in energy.
-:::
-
 ::: {#obj-8-9 .tb-definition}
 **Definition 8.9 - Degree spectra and inverse-wavenumber length**
 
@@ -1723,48 +1192,14 @@ Define $E_\ell,Z_\ell$ by the corresponding sums over $m$ at fixed $\ell$. Then 
 Let the only nonzero vorticity coefficient be $\widehat\zeta_2^0=A_\zeta$, where $A_\zeta\ne0$ is real and has units $\mathrm{s^{-1}}$. Then $\widehat\psi_2^0=-a^2A_\zeta/6$, $E=a^4A_\zeta^2/12$, and $Z=a^2A_\zeta^2/2$. Their ratio is $Z/E=6/a^2=\kappa_2^2$, checking the inversion sign, radius factors, and spectral weights together.
 :::
 
-## Truncation and evaluation of nonlinear transport
+## Finite spectral resolution
 
-A finite harmonic expansion defines the represented state, while a sufficiently fine transform grid evaluates the nonlinear term. These are different resolutions. [@BarotropicNotes, pp. 4-8]
+A finite harmonic expansion restricts the represented scales. [@BarotropicNotes, pp. 4-8]
 
 ::: {#obj-8-11 .tb-model}
 **Model 8.11 - Triangular spectral projection**
 
-**Triangular truncation** at degree $N$ retains $0\leq\ell\leq N$ and all $|m|\leq\ell$, often denoted T$N$. There are $(N+1)^2$ real degrees of freedom for a real scalar before imposing its mean constraint. Define $\mathcal{P}_N$ to be orthogonal projection onto these retained modes. The ideal projected equation is
-
-$$
-\partial_t\zeta_N=-\mathcal{P}_NJ(\psi_N,\zeta_N+f),
-\qquad \nabla_h^2\psi_N=\zeta_N.
-$$
-
-The subscript $N$ denotes a truncated field. The nonlinear product produces degrees outside the retained set. One must compute its projection, rather than assume that the product is itself truncated.
-:::
-
-::: {#obj-8-12 .tb-definition}
-**Definition 8.12 - Spectral transforms and aliasing**
-
-A **pseudospectral** or spectral-transform method inverts vorticity in harmonic space, transforms to a longitude-latitude grid, forms velocity-vorticity products there, and transforms the resulting tendency back. Sampling too coarsely causes **aliasing**: unresolved product modes masquerade as retained modes. For the triangular spherical transform model in the notes, the quadratic de-aliasing requirements are
-:::
-
-::: {#obj-8-13 .tb-result}
-**Result 8.13 - Quadratic de-aliasing grid**
-
-For the triangular spherical spectral-transform construction in the supplied notes, exact projection of the quadratic products requires at least
-
-[]{#law-dealias}
-$$
-N_\lambda\geq3N+1,\qquad
-N_\phi\geq\left\lceil\frac{3N+1}{2}\right\rceil.
-\tag{8.5}
-$$
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 8.13**
-
-Here $N_\lambda$ is the number of equally spaced longitudes, $N_\phi$ the number of Gaussian latitudes, and $\lceil x\rceil$ the smallest integer at least $x$. **Gaussian latitudes** are $\phi_j=\arcsin\mu_j$, where $\mu_j$ are roots of the Legendre polynomial $P_{N_\phi}$. Their weights $w_j>0$ give $\int_{-1}^{1}g(\mu)d\mu=\sum_jw_jg(\mu_j)$ for polynomial $g$ of degree at most $2N_\phi-1$. Since $d\omega=d\lambda\,d\mu$, this quadrature is adapted to the spherical transform.
-
-In longitude, two factors with wavenumbers at most $N$ have product modes up to $2N$. Projecting onto a mode up to $N$ involves integration of a trigonometric polynomial with wavenumbers up to $3N$; more than $3N$ equally spaced points avoid spurious nonzero discrete averages. The latitude requirement in (8.5) is the spherical-transform counterpart derived in the supplied notes. T85 therefore admits $N_\lambda=256$, $N_\phi=128$. These conditions concern quadratic products; they do not guarantee that arbitrary localized functions, higher nonlinearities, or time integration are exact.
+**Triangular truncation** at degree $N$ retains $0\leq\ell\leq N$ and all $|m|\leq\ell$, denoted T$N$. The orthogonal projection $\mathcal{P}_N$ retains these modes and discards the rest. Nonlinear products and localized forcing can contain discarded modes, so projection is part of a finite-resolution model.
 :::
 
 ## Drag, hyperdiffusion, and their signs
@@ -1799,12 +1234,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 8.15**
-
-Apply (8.1) repeatedly: $(-\nabla_h^2)^pY_\ell^m=\kappa_\ell^{2p}Y_\ell^m$. Inserting this in (8.6) gives the rate in (8.7), whose two contributions are nonnegative.
-:::
-
 ::: {#obj-8-16 .tb-remark}
 **Remark 8.16 - Decay times and resolution-dependent coefficients**
 
@@ -1822,36 +1251,12 @@ With no drag and $p=2$, choose the cutoff-rate form $\nu_2=\gamma_*/\kappa_N^4$.
 - Harmonics $Y_\ell^m$ are smooth Laplacian eigenfunctions with eigenvalues $-\ell(\ell+1)/a^2$. Normalization and phase conventions affect coefficients.
 - Inversion is division by those eigenvalues for $\ell\geq1$. The zero vorticity mode is excluded; the zero streamfunction mode is a gauge.
 - Spectral energy gives more weight to large spatial scales than enstrophy. Their exact weights are (8.4).
-- T$N$ truncation and the transform grid are distinct. Adequate Gaussian and longitude sampling prevent quadratic aliasing under the stated transform assumptions.
+- T$N$ truncation retains harmonic degrees through $N$; projection discards finer structure.
 - Linear drag and hyperdiffusion give nonnegative modal damping rates (8.7). Their coefficients have different units and scale dependence.
-
-## Exercises
-
-### Inversion and spectra
-
-::: {#exercise-8-1 .tb-exercise}
-**Exercise 8.1 - A degree-one coefficient (straightforward)**
-
-If the only nonzero coefficient is $\widehat\zeta_1^0=A_\zeta$, with real $A_\zeta\ne0$, find the streamfunction coefficient and the ratio $Z/E$.
-:::
-
-### Truncation and damping
-
-::: {#exercise-8-2 .tb-exercise}
-**Exercise 8.2 - A smaller transform grid (intermediate)**
-
-For triangular truncation T21, find the minimum longitude and Gaussian-latitude counts from (8.5). Is a 64 by 32 grid sufficient for the stated quadratic transform construction?
-:::
-
-::: {#exercise-8-3 .tb-exercise}
-**Exercise 8.3 - Amplitude versus enstrophy decay (intermediate)**
-
-A single mode has damping rate $\gamma>0$ and no advection or forcing. Find the time for its amplitude to halve and the time for its enstrophy to halve.
-:::
 
 # Stochastic stirring and the closed forced model
 
-What must be specified before a random vorticity tendency becomes a closed physical model? We distinguish the forcing law from the fluid response, derive its variance and memory, and construct the spatial covariance after localization. The final energy budget will show why a forcing amplitude is neither an energy-input rate nor a complete dynamical state.
+What must be specified before a random vorticity tendency becomes a closed physical model? The forcing law specifies variance, memory, and spatial covariance after localization. The final energy budget will show why a forcing amplitude is neither an energy-input rate nor a complete dynamical state.
 
 ## What a random forcing specifies
 
@@ -1924,29 +1329,10 @@ $$
 $$
 :::
 
-::: {.tb-proof}
-**Proof of Result 9.5**
-
-Taking expectations gives $\mathbb{E}s^n=\alpha^n\mathbb{E}s^0$. Independence makes the cross term in the variance vanish, so if $V_n=\operatorname{Var}(s^n)$,
-
-$$
-V_{n+1}=\alpha^2V_n+\sigma_s^2(1-\alpha^2),\qquad
-V_n=\alpha^{2n}V_0+\sigma_s^2(1-\alpha^{2n}).
-$$
-
-At stationarity $V_n=\sigma_s^2$. Iterating (9.2) over $k$ steps, future innovations have zero covariance with $s^n$, as follows. More explicitly, $s^{n+k}=\alpha^ks^n+\sigma_s\sqrt{1-\alpha^2}\sum_{j=0}^{k-1}\alpha^{k-1-j}\xi^{n+j}$. Every term in the sum has zero covariance with $s^n$, leaving $\alpha^k\operatorname{Var}(s^n)$. At stationarity this is (9.3). $\square$
-:::
-
 ::: {#obj-9-6 .tb-remark}
 **Remark 9.6 - E-folding time and forcing spinup**
 
-The nonnegative integer $k$ counts lag steps; the absolute value extends the covariance symmetrically to negative lag. At elapsed lag $\tau$ the correlation is $e^{-1}$: $\tau$ is an **e-folding time**. Starting at $s^0=0$ produces a forcing spinup in its variance. For Gaussian innovations, drawing $s^0$ from the Gaussian law with mean zero and variance $\sigma_s^2$ gives stationary forcing immediately. A uniform-innovation recurrence has a different stationary distribution; matching initial variance alone does not make its full distribution stationary.
-:::
-
-::: {#obj-9-7 .tb-example}
-**Example 9.7 - Checking the innovation normalization**
-
-As a concrete variance check, choose $\alpha=1/2$. The innovation coefficient is $\sqrt{3}/2$ times $\sigma_s$, so one step preserves variance because $1/4+3/4=1$. Dropping the square root factor would instead give stationary variance $\sigma_s^2/(1-\alpha^2)$, changing the forcing when $\Delta t$ changes.
+The nonnegative integer $k$ counts lag steps; the absolute value extends the covariance symmetrically to negative lag. The exponential correlation has value $e^{-1}$ at lag $\tau$: $\tau$ is an **e-folding time**. Starting at $s^0=0$ produces a forcing spinup in its variance. For Gaussian innovations, drawing $s^0$ from the Gaussian law with mean zero and variance $\sigma_s^2$ gives stationary forcing immediately. A uniform-innovation recurrence has a different stationary distribution; matching initial variance alone does not make its full distribution stationary.
 :::
 
 ## Gaussian OU forcing and bounded innovations
@@ -1964,37 +1350,13 @@ ds=-\frac{s}{\tau}\,dt+\sigma_s\sqrt{\frac{2}{\tau}}\,dW_t.
 \tag{9.4}
 $$
 
-This notation is interpreted through a stochastic integral, not an ordinary time derivative of $W_t$. For the deterministic integrand used here, the integral is the mean-square limit of sums of the integrand times independent Wiener increments. Such an integral has zero mean and variance equal to the integral of the squared integrand, directly from independence and $\operatorname{Var}(\Delta W)=\Delta t$.
+This notation is interpreted through a stochastic integral, not an ordinary time derivative of $W_t$. For a deterministic integrand, it is the mean-square limit of sums of that integrand times Wiener increments.
 :::
 
 ::: {#obj-9-9 .tb-result}
 **Result 9.9 - Exact sampled OU recurrence**
 
 For the OU process (9.4), the update over $\Delta t$ is exactly (9.2) with independent standard Gaussian innovations. Its innovation conditional on the old state has mean zero and variance $\sigma_s^2(1-e^{-2\Delta t/\tau})$.
-:::
-
-::: {.tb-derivation}
-**Derivation of Result 9.9**
-
-The integrating factor removes the linear decay; independent Wiener increments then determine the innovation variance.
-
-Multiply (9.4) by $e^{t/\tau}$ and integrate from $t$ to $t+\Delta t$:
-
-$$
-s(t+\Delta t)=e^{-\Delta t/\tau}s(t)
-+\sigma_s\sqrt{\frac{2}{\tau}}
-\int_t^{t+\Delta t}e^{-(t+\Delta t-u)/\tau}\,dW_u.
-$$
-
-The last term is Gaussian, independent of the past, and has variance
-
-$$
-\frac{2\sigma_s^2}{\tau}\int_t^{t+\Delta t}
-e^{-2(t+\Delta t-u)/\tau}du
-=\sigma_s^2(1-e^{-2\Delta t/\tau}).
-$$
-
-This recovers (9.2) with Gaussian $\xi^n$. It derives the exact sampled OU law, rather than a forward-Euler approximation to it.
 :::
 
 ::: {#obj-9-10 .tb-example}
@@ -2040,18 +1402,6 @@ $$
 $$
 :::
 
-::: {.tb-derivation}
-**Derivation of Result 9.13**
-
-All vectors in (9.5) use the retained real coefficient representation. Independence eliminates the mixed covariance terms, giving
-
-$$
-\mathbf{C}_{n+1}=\alpha^2\mathbf{C}_n+A^2(1-\alpha^2)\mathcal{L}\mathbf{C}_b\mathcal{L}^{T}.
-$$
-
-Setting $\mathbf{C}_{n+1}=\mathbf{C}_n$ and dividing by $1-\alpha^2>0$ gives (9.5). Here $\mathbf{s}^n$ is the real vector of retained forcing coefficient components, $\mathbf{C}_s$ its covariance, and $\mathcal{L}^T$ the transpose in this real component representation.
-:::
-
 ::: {#obj-9-14 .tb-model}
 **Model 9.14 - Latitude localization and longitude enhancement**
 
@@ -2095,20 +1445,14 @@ $$
 -\nu_pa^2\sum_{\ell\geq1,m}\kappa_\ell^{2p}|\widehat\zeta_\ell^m|^2.
 \end{aligned}\tag{9.6}
 $$
-:::
 
-::: {.tb-derivation}
-**Derivation of Result 9.17**
-
-For the colored-in-time forcing above, the forcing state is an ordinary time-dependent input to the vorticity equation; ordinary product-rule energy budgets apply. Set $\mathcal{D}$ as in (8.6). The ideal transport terms cancel as in Chapter 7, giving (9.6). For the damping terms, multiply the degree-$\ell$ energy and enstrophy contributions (8.4) by $-2\nu_p\kappa_\ell^{2p}$.
-
-The energy forcing sign comes from $\dot E=-\int\psi\partial_t\zeta\,dA$; the enstrophy sign comes from $\dot Z=\int\zeta\partial_t\zeta\,dA$. The energy forcing integral has units $\mathrm{m^4\,s^{-3}}$. The coefficient amplitude $A$ instead has units $\mathrm{s^{-2}}$, so they cannot be identified. Zero ensemble-mean $S$ does not make the energy input zero: $\psi$ responds to $S$ and can correlate with it. An instantaneous realization need not inject positive energy at every time.
+Energy input is $-\int\psi S\,dA$, a flow-forcing correlation, not the coefficient amplitude $A$. Even if $\mathbb{E}S=0$, that correlation can be nonzero; instantaneous input need not be positive.
 :::
 
 ::: {#obj-9-18 .tb-definition}
 **Definition 9.18 - Statistical steady state**
 
-A **statistical steady state** has time-independent statistics after transient adjustment, even while individual fields continue evolving. If such a state exists with finite moments, ensemble averaging (9.6) balances mean forcing input against mean dissipation. These identities do not prove existence, uniqueness, or an adequate spinup duration. If the vorticity equation were instead driven directly by ideal temporal white noise, stochastic quadratic-variation terms would be needed in the mean budgets; (9.6) is stated for finite-memory forcing.
+A **statistical steady state** has time-independent statistics after transient adjustment, even while individual fields continue evolving. If such a state exists with finite moments, ensemble averaging (9.6) balances mean forcing input against mean dissipation. These identities do not prove existence, uniqueness, or an adequate spinup duration.
 :::
 
 ::: {#obj-9-19 .tb-definition}
@@ -2123,130 +1467,13 @@ A process is **Markov** when its future probability law, conditional on its pres
 - The AR(1) process (9.2) has stationary covariance (9.3). Its innovation normalization fixes variance as the time step changes.
 - Gaussian innovations give exact OU samples. Uniform innovations have different higher moments and require explicit variance normalization.
 - Spectral masks, localization, transform normalization, and global-mean removal determine the final forcing covariance (9.5).
-- Energy and enstrophy budgets (9.6) involve flow-forcing correlations. Statistical balance is not a proof of stationarity. Finite-memory stirring is part of the dynamical state.
-
-## Exercises
-
-### Memory and covariance
-
-::: {#exercise-9-1 .tb-exercise}
-**Exercise 9.1 - Forcing spinup from zero (intermediate)**
-
-With $s^0=0$, $\sigma_s>0$, and recurrence (9.2), express $V_n/\sigma_s^2$ in elapsed time $t=n\Delta t$. Find the first sampled step $n$ at which the normalized variance is at least $1-e^{-2}$, and the corresponding elapsed time.
-:::
-
-::: {#exercise-9-2 .tb-exercise}
-**Exercise 9.2 - Uniform versus unit-variance noise (straightforward)**
-
-If $\eta^n$ is uniform on $[-1,1]$, replace $\xi^n$ in (9.2) by $\eta^n$ without rescaling. What stationary variance results? What rescaling restores $\sigma_s^2$?
-:::
-
-### Budgets and model state
-
-::: {#exercise-9-3 .tb-exercise}
-**Exercise 9.3 - An unobserved stirring state (model evaluation)**
-
-Two realizations have the same $\zeta$ at one instant but forcing states $S_1\ne S_2$, with the same fixed parameters. Compare their immediate vorticity tendencies and explain why a vorticity-only deterministic forecast need not be unique.
-:::
-
-# Relating the theory to this repository
-
-Which pieces of the idealized physical model are present in the local implementation? We map its diagnostics, damping parameters, and random forcing to the definitions already derived. This distinguishes a continuous equation, a discrete update, and the configuration or restart needed to identify one numerical experiment.
-
-## Reading the implemented equation
-
-The repository evolves relative vorticity on a sphere, reconstructs a non-divergent wind, and adds localized, finite-memory stirring. Runtime configuration determines the numerical experiment; the equations do not determine one universal parameter set.
-
-::: {#obj-10-1 .tb-remark}
-**Remark 10.1 - Scope of the implementation evidence**
-
-The evidence below is the local source inspected on 21 November 2026. Repository-specific facts in this chapter come from code, rather than the textbooks. The submodule has local changes, so its commit identifier alone is not a complete provenance record. Source file hashes are recorded in the accompanying build record.
-:::
-
-::: {#obj-10-2 .tb-definition}
-**Definition 10.2 - Prognostic and diagnostic fields**
-
-A **prognostic** field is advanced in time; a **diagnostic** field is computed from the current state. In the vorticity formulation, $\zeta$ is prognostic and $\psi,u,v$ are diagnostic. The stirring has its own evolving state. The main call path is `sim/barotropic_stirring.py`, then Isca's `barotropic_dynamics.F90`, `stirring.F90`, and `spectral_damping.F90`. These files are linked in the directory README. The diagnostic called `vor` is $\zeta$. The internal diagnostic called `pv` is $\zeta+f$, not thickness-normalized shallow-water $q$ with variable $h$. Velocity and `stream` correspond to (6.3)-(6.4).
-:::
-
-::: {#obj-10-3 .tb-model}
-**Model 10.3 - Default spectral and damping configuration**
-
-The wrapper requests T85 by default, with 128 Gaussian latitudes and 256 longitudes, and sets a 600 s atmospheric step. It sets diffusion order $p=2$, cutoff damping rate $1.157\times10^{-4}\ \mathrm{s^{-1}}$, and linear drag $r=1.929\times10^{-6}\ \mathrm{s^{-1}}$. These are source defaults in this wrapper, not a claim about every saved run. The associated drag time is $1/r\simeq6.00$ days and the cutoff hyperdiffusion time is about 2.40 hours. The configured `resolution_dependent` option implements the cutoff-rate form following (8.7); its `damping_coeff` is not a dimensional $\nu_2$.
-:::
-
-::: {#obj-10-4 .tb-example}
-**Example 10.4 - Converting rates into physical times**
-
-For the stated wrapper defaults, the drag e-folding time is $r^{-1}=(1.929\times10^{-6}\,\mathrm{s^{-1}})^{-1}=5.184\times10^5\,\mathrm{s}\simeq6.00$ days. The cutoff hyperdiffusion time is $(1.157\times10^{-4}\,\mathrm{s^{-1}})^{-1}=8.643\times10^3\,\mathrm{s}\simeq2.40$ hours. These are amplitude decay times for the separate sinks. Squared modal amplitudes decay twice as fast, and their combined sink rates add.
-:::
-
-::: {#obj-10-5 .tb-remark}
-**Remark 10.5 - Continuous tendencies and the discrete update**
-
-The notes describe leapfrog stepping: $\zeta^{n+1}-\zeta^{n-1}=2\Delta t\,\mathcal{R}^n$ for an undamped tendency $\mathcal{R}^n$. That recurrence supports both a physical solution and an odd-even computational mode. A Robert-Asselin time filter suppresses the latter; implicit spectral damping controls fast decaying modes. In the inspected code, damping modifies the preexisting tendency before `stirring` adds its increment. Therefore the continuous equation (9.1) identifies modeled terms, but is not a complete algebraic description of the time-discrete update. No stability guarantee follows from a quoted default time step.
-:::
-
-## Reading the stirring implementation
-
-The code implements the AR(1) covariance structure with bounded uniform innovations, followed by spatial localization and projection. Its amplitude is not a prescribed energy injection or pointwise standard deviation.
-
-::: {#obj-10-6 .tb-model}
-**Model 10.6 - Bounded localized spectral innovations**
-
-In `stirring.F90`, the factors `bstir` and `astir` are $\alpha=e^{-\Delta t/\tau}$ and $\sqrt{1-\alpha^2}$. The innovations are complex numbers whose real and imaginary parts are each drawn uniformly from $[-1,1]$ and multiplied by the configured amplitude. The default initial spectral mask uses stored indices $(m,n)$ with total degree $\ell=m+n$, requiring $m>3$ and $9<\ell<15$. It initially selects degrees 10 through 14 and positive orders 4 or greater. Reality is handled by the transform's coefficient storage convention.
-
-The code transforms this innovation to grid space, multiplies by the fixed latitude-longitude envelope, transforms back, and sets the $(0,0)$ component to zero. It then updates `s_stir = bstir*s_stir + new_stirring`. This is the map order described by (9.5), with the actual finite transforms providing the projection. The spectral mask acts before localization. The final forcing can contain other degrees and orders, including $m=0$ when longitudinal modulation is used. The global mean remains removed.
-:::
-
-::: {#obj-10-7 .tb-model}
-**Model 10.7 - Default forcing parameters and angular units**
-
-The wrapper defaults are amplitude $A=10^{-10}\ \mathrm{s^{-2}}$, memory time $\tau=172800\ \mathrm{s}=2$ days, latitude center $45$ degrees, latitude width $12$ degrees, longitude center $180$ degrees, longitude width $45$ degrees, and enhancement $B=0.4$. The code evaluates envelope ratios in degrees; ratios agree with the radian expression when all centers and widths are converted consistently. The unlocalized coefficient variance per real component tends to $A^2/3$. Localization and transforms determine physical-space variance, so the wrapper amplitude cannot be read as a gridpoint root-mean-square forcing.
-:::
-
-::: {#obj-10-8 .tb-remark}
-**Remark 10.8 - Restart provenance and time-averaged diagnostics**
-
-Fresh stirring starts with zero forcing state unless a restart is loaded. A restart stores the current forcing coefficients and random-generator state. Reproduction therefore needs the realized namelist, initial fields, forcing state or reproducible generator initialization, time stepping, code revision and patches, and transform convention. Matching only nominal amplitude and correlation time does not reproduce an individual trajectory. A daily time average of a diagnostic is also not an instantaneous BVE state: averaging and nonlinear advection do not commute.
-:::
-
-## Chapter summary
-
-- The local model matches the non-divergent spherical vorticity framework. `pv` denotes absolute vorticity in this implementation.
-- The wrapper sets defaults, while saved configuration and restarts identify an experiment. The cutoff damping coefficient is a rate.
-- Stirring uses uniform complex-component innovations, pre-localization spectral selection, grid-space localization, mean removal, and AR(1) memory.
-- Continuous equations, the discrete update, instantaneous fields, and time-averaged diagnostics are different objects. Preserving these distinctions is necessary when interpreting simulations.
-
-## Exercises
-
-### Configuration and diagnostics
-
-::: {#exercise-10-1 .tb-exercise}
-**Exercise 10.1 - Comparing two drag settings (straightforward)**
-
-If the wrapper drag rate were doubled with every other setting fixed, how would its amplitude and energy e-folding times change?
-:::
-
-::: {#exercise-10-2 .tb-exercise}
-**Exercise 10.2 - The diagnostic called pv (conceptual)**
-
-Can the diagnostic named `pv` in the inspected code be interpreted as variable-thickness shallow-water $q$? State its actual mathematical meaning.
-:::
-
-### Reproduction and averaging
-
-::: {#exercise-10-3 .tb-exercise}
-**Exercise 10.3 - Daily averages as dynamical states (model evaluation)**
-
-Why do a daily mean vorticity field and matching nominal stirring amplitude not determine a reproducible next-day instantaneous field?
-:::
+- Energy and enstrophy budgets (9.6) involve flow-forcing correlations. Budget balance does not establish stationarity. Finite-memory stirring is part of the dynamical state.
 
 # Notation and source guide {.unnumbered}
 
 ## Core notation {.unnumbered}
 
-The same conventions apply throughout the derivation; source-specific alternatives require conversion.
+The same conventions apply throughout; source-specific alternatives require conversion.
 
 | Symbol | Meaning and units |
 |:---|:---|
@@ -2268,7 +1495,7 @@ The same conventions apply throughout the derivation; source-specific alternativ
 
 ## Source locations and limits {.unnumbered}
 
-Each derivation has a source locator, and extensions beyond the three requested PDFs are identified explicitly.
+Section citations use the following source locations.
 
 | Material | Primary source locations |
 |:---|:---|
@@ -2279,14 +1506,9 @@ Each derivation has a source locator, and extensions beyond the three requested 
 | Vorticity, circulation, barotropic limit | Vallis, secs. 4.1-4.4; barotropic notes, pp. 1-3 |
 | Rossby waves and turbulent transfer | Vallis, secs. 5.7, 8.3, 12.1 |
 | Harmonics, inversion, transform model | Arfken and Weber, secs. 12.3-12.6; barotropic notes, pp. 4-8 |
-| Hyperdiffusion and time stepping | Barotropic notes, pp. 3-4, 9, 11 |
+| Hyperdiffusion | Barotropic notes, pp. 3-4, 11 |
 | Random variables and normal law | Arfken and Weber, secs. 19.1-19.2, 19.5 |
 | Finite-memory stirring and OU distinction | Vallis et al. (2004), sec. 3 and appendix, pp. 279-280 |
-| Implementation and current defaults | Local code linked and hashed in the accompanying README and build record |
-
-The barotropic notes' sentence equating the material derivatives of absolute and relative vorticity on p. 2 is not used: only their *partial time derivatives* agree. Their claim of a unique Poisson solution needs the compatibility and gauge conditions in (6.5). Their broad higher-moment statement is interpreted through (7.1); relative enstrophy has the additional spherical proof given above. These qualifications follow directly from the displayed equations, rather than an inferred attribution or an unverified correction list.
-
-The unsigned barotropic PDF supplies no author or publication date on its pages. The bibliography therefore lists its title without inventing either. Stochastic forcing details are attributed to the supplementary local 2004 paper and code, not retroactively to those unsigned notes.
 
 # References {.unnumbered}
 
