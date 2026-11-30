@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>19&nbsp; Probability, averages, and climatological estimates – Global Physical Climatology</title>
+<title>19&nbsp; Random forcing, averages, and correlation – Global Physical Climatology</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -138,7 +138,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../06-statistics/index.html">Probability and averages</a></li><li class="breadcrumb-item"><a href="../06-statistics/averages.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Probability, averages, and climatological estimates</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../06-statistics/index.html">Random forcing and averages</a></li><li class="breadcrumb-item"><a href="../06-statistics/averages.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Random forcing, averages, and correlation</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -218,7 +218,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-harmonic-analysis/function-spaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Function spaces, limits, and weak derivatives</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Function spaces and orthogonal approximation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -332,8 +332,8 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../06-statistics/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Probability and averages</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Probability and averages">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Random forcing and averages</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Random forcing and averages">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -341,7 +341,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../06-statistics/averages.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Probability, averages, and climatological estimates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Random forcing, averages, and correlation</span></span></a>
   </div>
 </li>
       </ul>
@@ -408,7 +408,7 @@ window.Quarto = {
   <li><a href="#random-variables-expectation-and-covariance" id="toc-random-variables-expectation-and-covariance" class="nav-link active" data-scroll-target="#random-variables-expectation-and-covariance"><span class="header-section-number">19.1</span> Random variables, expectation, and covariance</a></li>
   <li><a href="#spatial-temporal-and-ensemble-means" id="toc-spatial-temporal-and-ensemble-means" class="nav-link" data-scroll-target="#spatial-temporal-and-ensemble-means"><span class="header-section-number">19.2</span> Spatial, temporal, and ensemble means</a></li>
   <li><a href="#autocorrelation-and-uncertainty-of-a-mean" id="toc-autocorrelation-and-uncertainty-of-a-mean" class="nav-link" data-scroll-target="#autocorrelation-and-uncertainty-of-a-mean"><span class="header-section-number">19.3</span> Autocorrelation and uncertainty of a mean</a></li>
-  <li><a href="#squared-error-prediction-and-normalization" id="toc-squared-error-prediction-and-normalization" class="nav-link" data-scroll-target="#squared-error-prediction-and-normalization"><span class="header-section-number">19.4</span> Squared-error prediction and normalization</a></li>
+  <li><a href="#finite-memory-stirring" id="toc-finite-memory-stirring" class="nav-link" data-scroll-target="#finite-memory-stirring"><span class="header-section-number">19.4</span> Finite-memory stirring</a></li>
   <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">19.5</span> Chapter summary</a></li>
   </ul>
 </nav>
@@ -416,9 +416,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../06-statistics/index.html">Probability and averages</a></li><li class="breadcrumb-item"><a href="../06-statistics/averages.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Probability, averages, and climatological estimates</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../06-statistics/index.html">Random forcing and averages</a></li><li class="breadcrumb-item"><a href="../06-statistics/averages.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Random forcing, averages, and correlation</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="ch-statistics" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Probability, averages, and climatological estimates</span></span></h1>
+<h1 class="title"><span id="ch-statistics" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Random forcing, averages, and correlation</span></span></h1>
 </div>
 
 
@@ -436,7 +436,7 @@ window.Quarto = {
 
 
 <!-- Generated by presentations/mathematical-prerequisites/sync_book.py; edit chapters/*.md and run build.py --sync-book. -->
-<p>What does an average estimated from a simulation mean? Spatial integration, time averaging, and ensemble expectation are distinct operations. We introduce their probability assumptions, derive the effect of serial dependence on an estimated mean, and identify what a quadratic prediction objective can recover.</p>
+<p>What does an average estimated from a simulation mean? Spatial integration, time averaging, and ensemble expectation are distinct operations. We specify forcing variance and memory, then state how serial dependence limits the precision of an estimated mean.</p>
 <section id="random-variables-expectation-and-covariance" class="level2" data-number="19.1">
 <h2 data-number="19.1" class="anchored" data-anchor-id="random-variables-expectation-and-covariance"><span class="header-section-number">19.1</span> Random variables, expectation, and covariance</h2>
 <p>Probability distinguishes an ensemble average from one observed realization. Covariance measures the dependence that determines uncertainty in averages. Sources: <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, secs. 19.1-19.2, 19.5-19.6</a>)</span>.</p>
@@ -466,12 +466,8 @@ P(X\in A)=\int_Ap_X(x)dx,\quad \int_{\mathbb R}p_Xdx=1,
 <p>A Gaussian (normal) variable has density <span class="math inline">\(p_X(x)=(2\pi\sigma_X^2)^{-1/2}\exp[-(x-m_X)^2/(2\sigma_X^2)]\)</span> when <span class="math inline">\(\sigma_X&gt;0\)</span>. Normality is an additional distributional assumption, not a consequence of having a mean and variance.</p>
 </div>
 <div id="obj-11-6" class="tb-result">
-<p><strong>Result M11.6 - Independent means and the central limit theorem (quoted)</strong></p>
+<p><strong>Result M11.6 - Independent means and the central limit theorem</strong></p>
 <p>For independent identically distributed samples with variance <span class="math inline">\(0&lt;\sigma_X^2&lt;\infty\)</span>, the sample mean has variance <span class="math inline">\(\sigma_X^2/N\)</span>. The central limit theorem gives an asymptotically Gaussian standardized mean under these assumptions; correlated time samples need additional hypotheses. <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, secs. 19.5–19.6</a>)</span>.</p>
-</div>
-<div id="ex-11-1" class="tb-exercise">
-<p><strong>Exercise M11.1 - Scale a random variable</strong></p>
-<p><em>Application.</em> If <span class="math inline">\(Y=3X+2\)</span> with finite second moments, express its mean and variance in terms of those of <span class="math inline">\(X\)</span>.</p>
 </div>
 </section>
 <section id="spatial-temporal-and-ensemble-means" class="level2" data-number="19.2">
@@ -493,10 +489,6 @@ P(X\in A)=\int_Ap_X(x)dx,\quad \int_{\mathbb R}p_Xdx=1,
 <p><strong>Remark M11.10 - Finite-time climate estimates and spin-up</strong></p>
 <p>A finite-time climatological estimate can retain initial-state transients, sampling variability, and slow fluctuations. Excluding an initial adjustment interval (spin-up) is a modeling decision whose adequacy requires diagnostics; it is not a theorem that any fixed exclusion time yields equilibrium. Independent simulations and adjacent windows of one simulation are not interchangeable sampling units.</p>
 </div>
-<div id="ex-11-2" class="tb-exercise">
-<p><strong>Exercise M11.2 - Name the missing averaging assumption</strong></p>
-<p><em>Reasoning.</em> A time series has constant ensemble mean and covariance depending only on lag. Does that prove its long-time mean equals the ensemble mean? Explain with the random-constant example.</p>
-</div>
 </section>
 <section id="autocorrelation-and-uncertainty-of-a-mean" class="level2" data-number="19.3">
 <h2 data-number="19.3" class="anchored" data-anchor-id="autocorrelation-and-uncertainty-of-a-mean"><span class="header-section-number">19.3</span> Autocorrelation and uncertainty of a mean</h2>
@@ -517,60 +509,57 @@ P(X\in A)=\int_Ap_X(x)dx,\quad \int_{\mathbb R}p_Xdx=1,
 \tag{M11.2}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M11.12</strong></p>
-<p>Expand the centered sum before taking expectation to obtain the double covariance sum. There are <span class="math inline">\(N\)</span> diagonal terms and <span class="math inline">\(N-k\)</span> pairs at each positive lag <span class="math inline">\(k\)</span>, with the same number at negative lag. Substituting <span class="math inline">\(\operatorname{Cov}(X_j,X_{j+k})=\sigma^2\rho_k\)</span> gives (M11.2). <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-11-13" class="tb-definition">
 <p><strong>Definition M11.13 - Variance-equivalent effective sample count</strong></p>
-<p>There are <span class="math inline">\(N-k\)</span> pairs at each positive lag and the same number at negative lag, explaining the factor two. Define <span class="math inline">\(N_{\rm eff}=N/[1+2\sum_{k=1}^{N-1}(1-k/N)\rho_k]\)</span> when the denominator is positive; then <span class="math inline">\(\operatorname{Var}(\overline X)=\sigma^2/N_{\rm eff}\)</span>. This is a variance-equivalent sample count, not literally a count of independent observations. Negative correlation can make it exceed <span class="math inline">\(N\)</span>.</p>
+<p>Define <span class="math inline">\(N_{\rm eff}=N/[1+2\sum_{k=1}^{N-1}(1-k/N)\rho_k]\)</span> when the denominator is positive; then <span class="math inline">\(\operatorname{Var}(\overline X)=\sigma^2/N_{\rm eff}\)</span>. This is a variance-equivalent sample count, not literally a count of independent observations. Negative correlation can make it exceed <span class="math inline">\(N\)</span>.</p>
 </div>
 <div id="obj-11-14" class="tb-example">
 <p><strong>Example M11.14 - Geometric serial correlation</strong></p>
 <p>For <span class="math inline">\(\rho_k=r^k\)</span>, <span class="math inline">\(|r|&lt;1\)</span>, and <span class="math inline">\(N\)</span> long relative to the correlation decay, the bracket approaches <span class="math inline">\((1+r)/(1-r)\)</span>. With <span class="math inline">\(r=0.8\)</span>, <span class="math inline">\(N_{\rm eff}\approx N/9\)</span>. If correlations are estimated from a short series, the estimated effective count is itself uncertain. A decorrelation formula does not establish stationarity or supply independent replicas.</p>
 </div>
-<div id="ex-11-3" class="tb-exercise">
-<p><strong>Exercise M11.3 - Use negative correlation</strong></p>
-<p><em>Interpretation.</em> For a long series with <span class="math inline">\(\rho_k=r^k\)</span> and <span class="math inline">\(r=-1/2\)</span>, what is the approximate ratio <span class="math inline">\(N_{\rm eff}/N\)</span>? Does this denote a literal count of independent observations?</p>
-</div>
 </section>
-<section id="squared-error-prediction-and-normalization" class="level2" data-number="19.4">
-<h2 data-number="19.4" class="anchored" data-anchor-id="squared-error-prediction-and-normalization"><span class="header-section-number">19.4</span> Squared-error prediction and normalization</h2>
-<p>The conditional mean minimizes expected squared error. This identifies the target of a quadratic loss but does not establish optimality for a relative-error loss. Sources: <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, secs. 19.2, 19.6</a>)</span>; projection argument follows <a href="../02-harmonic-analysis/function-spaces.html">function spaces</a>.</p>
-<div id="obj-11-15" class="tb-definition">
-<p><strong>Definition M11.15 - Conditional mean and conditional variance</strong></p>
-<p>For predictor information <span class="math inline">\(X\)</span> and square-integrable scalar target <span class="math inline">\(Y\)</span>, the conditional expectation <span class="math inline">\(m(X)=\mathbb E[Y\mid X]\)</span> is the mean given that information; it is characterized by <span class="math inline">\(\mathbb E[(Y-m(X))h(X)]=0\)</span> for suitable functions <span class="math inline">\(h\)</span>. For a square-integrable predictor <span class="math inline">\(a(X)\)</span>, the conditional variance is <span class="math inline">\(\operatorname{Var}(Y\mid X)=\mathbb E[(Y-m(X))^2\mid X]\)</span>.</p>
-</div>
-<div id="obj-11-16" class="tb-result">
-<p><strong>Result M11.16 - The conditional mean minimizes quadratic risk</strong></p>
-<p>Let <span class="math inline">\(Y\)</span> and the predictor <span class="math inline">\(a(X)\)</span> have finite second moments. For <span class="math inline">\(m(X)=\mathbb E[Y\mid X]\)</span>,</p>
+<section id="finite-memory-stirring" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="finite-memory-stirring"><span class="header-section-number">19.4</span> Finite-memory stirring</h2>
+<p>An autoregressive recurrence specifies forcing memory independently of the fluid response. A spectral mask sets the initial forcing scales; spatial localization mixes them. Source: <span class="citation" data-cites="VallisEtAl2004">(<a href="#ref-VallisEtAl2004" role="doc-biblioref">Vallis et al. 2004, sec. 3</a> and Appendix A)</span>.</p>
+<div id="obj-11-18" class="tb-model">
+<p><strong>Model M11.18 - Autoregressive forcing with prescribed variance</strong></p>
+<p>Let <span class="math inline">\(s^n\)</span> be one real forcing component at <span class="math inline">\(t_n=n\Delta t\)</span>, where <span class="math inline">\(\Delta t&gt;0\)</span>. Choose memory time <span class="math inline">\(\tau&gt;0\)</span> and stationary standard deviation <span class="math inline">\(\sigma_s&gt;0\)</span>. Innovations <span class="math inline">\(\xi^n\)</span> are independent of each other and of the past, with mean zero and variance one. The autoregressive process of order one, AR(1), is</p>
 <p><span class="math display">\[
-\mathbb E[(Y-a(X))^2\mid X]
-=\operatorname{Var}(Y\mid X)+[m(X)-a(X)]^2.
-\tag{M11.3}
+s^{n+1}=\alpha s^n+\sigma_s\sqrt{1-\alpha^2}\,\xi^n,
+\qquad \alpha=e^{-\Delta t/\tau}.
+\tag{M11.4}
 \]</span></p>
-<p>Consequently <span class="math inline">\(a(X)=m(X)\)</span> minimizes expected squared error.</p>
+<p>Here <span class="math inline">\([s^n]=[\sigma_s]=\mathrm s^{-2}\)</span>; <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\xi^n\)</span> are dimensionless. The initial state must also be specified. Gaussian innovations give a Gaussian stationary process; centered uniform innovations give different higher moments even at the same variance.</p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M11.16</strong></p>
-<p>Expand <span class="math inline">\(Y-a=(Y-m)+(m-a)\)</span>; the cross term vanishes conditionally. This proves the optimum. It extends to a fixed weighted quadratic norm on finite-dimensional profiles by summing the component identities. It does not automatically extend to <span class="math inline">\(\mathbb E[\|Y-a\|/\|Y\|]\)</span>, whose weighting and unsquared norm differ. Also, variability between targets with the same external configuration need not be irreducible when the predictor sees extra state information. <span class="math inline">\(\square\)</span></p>
+<div id="obj-11-19" class="tb-result">
+<p><strong>Result M11.19 - Stationary forcing covariance</strong></p>
+<p>For (M11.4), finite initial second moment gives mean tending to zero and variance tending to <span class="math inline">\(\sigma_s^2\)</span>. In the second-order stationary state,</p>
+<p><span class="math display">\[
+\operatorname{Cov}(s^{n+k},s^n)=\sigma_s^2\alpha^{|k|}
+=\sigma_s^2e^{-|k|\Delta t/\tau}.
+\tag{M11.5}
+\]</span></p>
+<p>Thus <span class="math inline">\(\tau\)</span> is an e-folding time: the correlation at that elapsed lag is <span class="math inline">\(e^{-1}\)</span>. It is the imposed forcing memory, not necessarily the fluid’s correlation time.</p>
 </div>
-<div id="obj-11-17" class="tb-definition">
-<p><strong>Definition M11.17 - Affine normalization for learning</strong></p>
-<p>For a scalar training variable <span class="math inline">\(x\)</span>, a mean <span class="math inline">\(m\)</span>, standard deviation <span class="math inline">\(s\)</span>, and small positive <span class="math inline">\(\epsilon\)</span> in the same units as <span class="math inline">\(x\)</span>, affine normalization is <span class="math inline">\(z=(x-m)/(s+\epsilon)\)</span>, with inverse <span class="math inline">\(x=(s+\epsilon)z+m\)</span>. Fit these scales on training data only to avoid using held-out information. Equal sample weights for a numerical scaling convention need not coincide with physical area weights for a climatological mean. One changes coordinates for learning; the other defines an observable.</p>
+<div id="obj-11-20" class="tb-example">
+<p><strong>Example M11.20 - Uniform innovations and the variance scale</strong></p>
+<p>If <span class="math inline">\(U\)</span> is uniform on <span class="math inline">\([-1,1]\)</span>, its variance is <span class="math inline">\(1/3\)</span>, so <span class="math inline">\(\xi=\sqrt3U\)</span> has unit variance. Using <span class="math inline">\(U\)</span> directly with prefactor <span class="math inline">\(A\sqrt{1-\alpha^2}\)</span> gives stationary component variance <span class="math inline">\(A^2/3\)</span>, rather than <span class="math inline">\(A^2\)</span>. A stated amplitude requires a stated innovation normalization.</p>
 </div>
-<div id="ex-11-4" class="tb-exercise">
-<p><strong>Exercise M11.4 - Invert a normalization</strong></p>
-<p><em>Application.</em> If <span class="math inline">\(z=(x-m)/(s+\epsilon)\)</span>, derive the inverse and state what dimensions <span class="math inline">\(\epsilon\)</span> must have.</p>
+<div id="obj-11-21" class="tb-model">
+<p><strong>Model M11.21 - Spectral selection, localization, and mean removal</strong></p>
+<p>For a degree cutoff <span class="math inline">\(L\)</span>, let <span class="math inline">\(\mathcal P_L\)</span> be harmonic projection through degree <span class="math inline">\(L\)</span>, let <span class="math inline">\(\mathcal P_0\)</span> retain only the constant harmonic, and let <span class="math inline">\(\mathcal M\)</span> multiply each harmonic coefficient by a specified zero-or-one mask <span class="math inline">\(M_\ell^m\)</span>. Require <span class="math inline">\(M_\ell^{-m}=M_\ell^m\)</span>. Choose random coefficients with <span class="math inline">\(\eta_\ell^{-m}=(-1)^m\overline{\eta_\ell^m}\)</span> and real <span class="math inline">\(\eta_\ell^0\)</span>, so masking preserves a real field. Let <span class="math inline">\(A(\lambda,\varphi)\)</span> be a real dimensionless envelope. A spatial forcing innovation can be defined by</p>
+<p><span class="math display">\[
+F_{\rm new}=(I-\mathcal P_0)\mathcal P_L
+\left[A(\lambda,\varphi)\sum_{\ell=0}^{L}\sum_{m=-\ell}^{\ell}
+M_\ell^m\eta_\ell^mY_\ell^m\right].
+\tag{M11.6}
+\]</span></p>
+<p>Here <span class="math inline">\(I\)</span> is the identity map and <span class="math inline">\([\eta_\ell^m]=\mathrm s^{-2}\)</span>. The mask selects scales before localization. Multiplication by a nonconstant envelope couples harmonic degrees and orders, so the final field need not remain in the original forcing band. Removing its constant harmonic preserves the zero-mean compatibility of vorticity inversion. The covariance after localization is generally spatially nonuniform.</p>
 </div>
 </section>
 <section id="chapter-summary" class="level2" data-number="19.5">
 <h2 data-number="19.5" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">19.5</span> Chapter summary</h2>
-<p>Probability assigns weights to outcomes; expectation, variance, and covariance depend on that distribution. Zero covariance does not imply independence. Ensemble, time, zonal, and area averages are different operators. Stationarity is time-shift invariance of specified statistics; ergodicity is an additional long-time averaging property. Equation (M11.2) gives exact sample-mean variance from autocorrelations. The conditional mean minimizes quadratic risk by (M11.3). Normalization and physical averaging need separate definitions.</p>
-<div id="ex-11-5" class="tb-exercise">
-<p><strong>Exercise M11.5 - Connect the chapter results</strong></p>
-<p><em>Synthesis.</em> Can ten overlapping windows from one run be assumed independent? For <span class="math inline">\(r=0.8\)</span>, how many variance-equivalent samples do <span class="math inline">\(900\)</span> long-series samples supply approximately? Why does predicting the conditional mean not remove conditional variance?</p>
-</div>
+<p>Expectation averages over outcomes; variance and covariance require a probability law. Ensemble, time, zonal, and area means are different operations. Stationarity alone does not imply ergodicity. Autocorrelation sets the sample-mean variance (M11.2). AR(1) forcing specifies a memory time and innovation variance separately (M11.4)-(M11.5). Spectral masking precedes localization in (M11.6); localization mixes modes, and zero-mode removal preserves Poisson compatibility.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
@@ -579,6 +568,9 @@ Arfken, George B., and Hans J. Weber. 2005. <em>Mathematical Methods for Physici
 </div>
 <div id="ref-Vallis2006" class="csl-entry" role="listitem">
 Vallis, Geoffrey K. 2006. <em>Atmospheric and Oceanic Fluid Dynamics: Fundamentals and Large-Scale Circulation</em>. Cambridge University Press.
+</div>
+<div id="ref-VallisEtAl2004" class="csl-entry" role="listitem">
+Vallis, Geoffrey K., Edwin P. Gerber, Paul J. Kushner, and Benjamin A. Cash. 2004. <span>“A Mechanism and Simple Dynamical Model of the North Atlantic Oscillation and Annular Modes.”</span> <em>Journal of the Atmospheric Sciences</em> 61 (3): 264–80. <a href="https://doi.org/10.1175/1520-0469(2004)061<0264:AMASDM>2.0.CO;2">https://doi.org/10.1175/1520-0469(2004)061&lt;0264:AMASDM&gt;2.0.CO;2</a>.
 </div>
 </div>
 </section>
@@ -1062,8 +1054,8 @@ Vallis, Geoffrey K. 2006. <em>Atmospheric and Oceanic Fluid Dynamics: Fundamenta
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../06-statistics/index.html" class="pagination-link" aria-label="Probability and averages">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Probability and averages</span>
+      <a href="../06-statistics/index.html" class="pagination-link" aria-label="Random forcing and averages">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Random forcing and averages</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

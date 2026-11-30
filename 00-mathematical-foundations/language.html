@@ -218,7 +218,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-harmonic-analysis/function-spaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Function spaces, limits, and weak derivatives</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Function spaces and orthogonal approximation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -332,8 +332,8 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../06-statistics/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Probability and averages</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Probability and averages">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Random forcing and averages</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Random forcing and averages">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -341,7 +341,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../06-statistics/averages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Probability, averages, and climatological estimates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Random forcing, averages, and correlation</span></span></a>
   </div>
 </li>
       </ul>
@@ -458,17 +458,9 @@ e^{i\alpha}=\cos\alpha+i\sin\alpha,\qquad
 \tag{M1.1}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M1.3</strong></p>
-<p>Separate the even and odd terms of the exponential series. The even terms sum to <span class="math inline">\(\cos\alpha\)</span>, and the odd terms sum to <span class="math inline">\(i\sin\alpha\)</span>. Conjugating changes <span class="math inline">\(i\)</span> to <span class="math inline">\(-i\)</span>; multiplying the two conjugate exponentials gives <span class="math inline">\(e^{i\alpha}e^{-i\alpha}=1\)</span>. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-1-4" class="tb-definition">
 <p><strong>Definition M1.4 - Physical dimensions and admissible operations</strong></p>
 <p>Use <span class="math inline">\([q]\)</span> for the physical dimensions of <span class="math inline">\(q\)</span>. An equation can add only quantities with the same dimensions. If length and time have units <span class="math inline">\(\mathrm m\)</span> and <span class="math inline">\(\mathrm s\)</span>, velocity has <span class="math inline">\([u]=\mathrm m\,\mathrm s^{-1}\)</span>, vorticity has <span class="math inline">\([\zeta]=\mathrm s^{-1}\)</span>, and a diffusivity has <span class="math inline">\([\kappa]=\mathrm m^2\,\mathrm s^{-1}\)</span>. Derivatives divide by the units of the independent variable. A logarithm or an exponential requires a dimensionless argument. For example, <span class="math inline">\(\exp(-\kappa k^2t)\)</span> is admissible when <span class="math inline">\(k\)</span> has units <span class="math inline">\(\mathrm m^{-1}\)</span>.</p>
-</div>
-<div id="ex-1-1" class="tb-exercise">
-<p><strong>Exercise M1.1 - Check a decay exponent</strong></p>
-<p><em>Application.</em> A decay model uses <span class="math inline">\(e^{-\kappa kt}\)</span>. If <span class="math inline">\([\kappa]=\mathrm m^2\,\mathrm s^{-1}\)</span>, <span class="math inline">\([k]=\mathrm m^{-1}\)</span>, and <span class="math inline">\([t]=\mathrm s\)</span>, is the exponent admissible? How would a diffusive exponent change?</p>
 </div>
 </section>
 <section id="vectors-bases-and-linear-maps" class="level2" data-number="1.2">
@@ -493,16 +485,12 @@ e^{i\alpha}=\cos\alpha+i\sin\alpha,\qquad
 <p>A map <span class="math inline">\(A\)</span> is linear if <span class="math inline">\(A(\alpha\mathbf u+\beta\mathbf v)=\alpha A\mathbf u+\beta A\mathbf v\)</span>. A matrix represents that map in chosen input and output bases: <span class="math inline">\((A\mathbf u)_i=\sum_jA_{ij}u_j\)</span>. Matrix multiplication represents composition. The identity matrix <span class="math inline">\(I\)</span> leaves vectors unchanged. The nullspace is <span class="math inline">\(\ker A=\{\mathbf u:A\mathbf u=0\}\)</span>; the range is the set of outputs.</p>
 </div>
 <div id="obj-1-8" class="tb-result">
-<p><strong>Result M1.8 - Invertibility in finite dimensions (quoted)</strong></p>
+<p><strong>Result M1.8 - Invertibility in finite dimensions</strong></p>
 <p>For a linear map between two <span class="math inline">\(n\)</span>-dimensional spaces, an inverse exists if and only if its kernel is zero, equivalently its range is the whole target. For a square representing matrix, this is also equivalent to a nonzero determinant, its signed volume factor <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, sec. 3.2</a>)</span>.</p>
 </div>
 <div id="obj-1-9" class="tb-definition">
 <p><strong>Definition M1.9 - Complex inner products and adjoint matrices</strong></p>
 <p>For complex vectors use the inner product <span class="math inline">\(\langle\mathbf u,\mathbf v\rangle=\sum_j u_j\overline{v_j}\)</span>, linear in its first argument throughout this guide. The adjoint matrix <span class="math inline">\(A^*=\overline A^{\mathsf T}\)</span> is the conjugate transpose. A Hermitian matrix has <span class="math inline">\(A=A^*\)</span>; a unitary matrix has <span class="math inline">\(A^*A=I\)</span>. Unitary changes of coordinates preserve inner products and norms. A real unitary matrix is called orthogonal.</p>
-</div>
-<div id="ex-1-2" class="tb-exercise">
-<p><strong>Exercise M1.2 - Change coefficients without changing length</strong></p>
-<p><em>Application.</em> Let <span class="math inline">\(Q=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\)</span> and <span class="math inline">\(\mathbf u=(2,1)^{\mathsf T}\)</span>. Compute <span class="math inline">\(Q\mathbf u\)</span> and compare lengths. Is <span class="math inline">\(Q\)</span> orthogonal?</p>
 </div>
 </section>
 <section id="eigenvectors-projection-and-conditioning" class="level2" data-number="1.3">
@@ -516,20 +504,8 @@ e^{i\alpha}=\cos\alpha+i\sin\alpha,\qquad
 <p><strong>Result M1.11 - Hermitian eigenvalues and orthogonality</strong></p>
 <p>If <span class="math inline">\(A=A^*\)</span> in the complex Euclidean inner product, every eigenvalue is real and eigenvectors with distinct eigenvalues are orthogonal.</p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M1.11</strong></p>
-<p>Use the adjoint identity to compare the scalar with its conjugate. For <span class="math inline">\(A\mathbf v=\lambda\mathbf v\)</span> and <span class="math inline">\(\mathbf v\ne0\)</span>,</p>
-<p><span class="math display">\[
-\lambda\|\mathbf v\|^2
-=\langle A\mathbf v,\mathbf v\rangle
-=\langle\mathbf v,A\mathbf v\rangle
-=\overline\lambda\|\mathbf v\|^2.
-\tag{M1.3}
-\]</span></p>
-<p>Thus <span class="math inline">\(\lambda\)</span> is real. Applying the same identity to eigenvectors with eigenvalues <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\eta\)</span> gives <span class="math inline">\((\lambda-\eta)\langle\mathbf v,\mathbf w\rangle=0\)</span>; distinct eigenvalues have orthogonal eigenvectors. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-1-12" class="tb-result">
-<p><strong>Result M1.12 - Finite-dimensional spectral theorem (quoted)</strong></p>
+<p><strong>Result M1.12 - Finite-dimensional spectral theorem</strong></p>
 <p>Every Hermitian matrix has an orthonormal eigenbasis: <span class="math inline">\(A=Q\Lambda Q^*\)</span>, where <span class="math inline">\(Q\)</span> is unitary and <span class="math inline">\(\Lambda\)</span> is a real diagonal matrix <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, secs. 3.5–3.6</a>)</span>. The differential analogue will need boundary conditions in <a href="../03-pdes/eigenfunctions.html">eigenfunction theory</a>.</p>
 </div>
 <div id="obj-1-13" class="tb-definition">
@@ -546,10 +522,6 @@ e^{i\alpha}=\cos\alpha+i\sin\alpha,\qquad
 \]</span></p>
 <p>Consequently <span class="math inline">\(P\mathbf u\)</span> minimizes the error over that span.</p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M1.14</strong></p>
-<p>The residual <span class="math inline">\(\mathbf u-P\mathbf u\)</span> is orthogonal to each <span class="math inline">\(\mathbf e_j\)</span>, hence to <span class="math inline">\(P\mathbf u-\mathbf v\)</span>. Expand the squared norm of their sum; both cross terms vanish. This proves (M1.4), and its second term is nonnegative. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-1-15" class="tb-definition">
 <p><strong>Definition M1.15 - Induced norm and condition number</strong></p>
 <p>For invertible <span class="math inline">\(A\)</span>, define <span class="math inline">\(\sup\)</span> as the least upper bound of a set of real numbers. Its induced norm is <span class="math inline">\(\|A\|=\sup_{\mathbf v\ne0}\|A\mathbf v\|/\|\mathbf v\|\)</span> and condition number <span class="math inline">\(\operatorname{cond}(A)=\|A\|\|A^{-1}\|\)</span>.</p>
@@ -563,26 +535,14 @@ e^{i\alpha}=\cos\alpha+i\sin\alpha,\qquad
 \tag{M1.5}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M1.16</strong></p>
-<p>Subtract the equations to get <span class="math inline">\(\delta\mathbf u=A^{-1}\delta\mathbf b\)</span>. The induced norm gives <span class="math inline">\(\|\delta\mathbf u\|\le\|A^{-1}\|\|\delta\mathbf b\|\)</span> and <span class="math inline">\(\|\mathbf b\|\le\|A\|\|\mathbf u\|\)</span>. Combine these bounds and divide by the nonzero norms. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-1-17" class="tb-example">
 <p><strong>Example M1.17 - A small eigenvalue amplifies noise</strong></p>
 <p>For <span class="math inline">\(A=\operatorname{diag}(1,\varepsilon)\)</span> with <span class="math inline">\(0&lt;\varepsilon\ll1\)</span>, noise in the second component is amplified by <span class="math inline">\(1/\varepsilon\)</span>. A zero eigenvalue requires a compatibility condition and an additional choice fixing the nullspace component; division by zero is not an inversion method.</p>
-</div>
-<div id="ex-1-3" class="tb-exercise">
-<p><strong>Exercise M1.3 - Project onto a line</strong></p>
-<p><em>Application.</em> Project <span class="math inline">\((2,1)\)</span> onto the span of <span class="math inline">\((1,1)/\sqrt2\)</span>. Verify (M1.4) with comparison vector <span class="math inline">\((1,1)\)</span>.</p>
 </div>
 </section>
 <section id="chapter-summary" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">1.4</span> Chapter summary</h2>
 <p>A field has a domain, value type, and units. A basis defines coefficients; a linear map acts on vectors; its nullspace controls uniqueness. Complex conjugation defines a positive inner product. Hermitian matrices have real eigenvalues and orthonormal eigenbases. Orthogonal projection minimizes squared error by (M1.4). Conditioning measures sensitivity through (M1.5).</p>
-<div id="ex-1-4" class="tb-exercise">
-<p><strong>Exercise M1.4 - Connect the chapter results</strong></p>
-<p><em>Synthesis.</em> Why does multiplying a complex Fourier coefficient by <span class="math inline">\(e^{i\alpha}\)</span> preserve its squared modulus? What prevents a unique solution of <span class="math inline">\(\operatorname{diag}(1,0)\mathbf u=(1,1)\)</span>?</p>
-</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

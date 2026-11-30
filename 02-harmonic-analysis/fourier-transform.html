@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -198,7 +217,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-harmonic-analysis/function-spaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Function spaces, limits, and weak derivatives</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Function spaces and orthogonal approximation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -312,8 +331,8 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../06-statistics/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Probability and averages</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Probability and averages">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Random forcing and averages</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Random forcing and averages">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -321,7 +340,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../06-statistics/averages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Probability, averages, and climatological estimates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Random forcing, averages, and correlation</span></span></a>
   </div>
 </li>
       </ul>
@@ -405,9 +424,19 @@ window.Quarto = {
 </header>
 
 
-<p>The Fourier transform, inverse normalization, derivative and shift rules, convolution theorem, Gaussian heat kernel, and DFT sampling limits are developed in <a href="../02-harmonic-analysis/fourier-series.html#the-fourier-transform-and-its-normalization">Fourier analysis</a>. That chapter also explains conversion between angular wavenumber <span class="math inline">\(k\)</span> and cyclic frequency <span class="math inline">\(\xi=k/(2\pi)\)</span>, so factors of <span class="math inline">\(2\pi\)</span> remain paired with the chosen measure.</p>
+<p>The BVE prerequisite sequence uses <a href="../02-harmonic-analysis/fourier-series.html">periodic Fourier analysis</a>. For whole-line operator kernels, the angular-wavenumber transform convention is <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, secs. 15.1–15.5</a>)</span></p>
+<p><span class="math display">\[
+\widehat f(k)=\int_{\mathbb R}f(x)e^{-ikx}dx,
+\qquad f(x)=\frac1{2\pi}\int_{\mathbb R}\widehat f(k)e^{ikx}dk.
+\]</span></p>
+<p>Here <span class="math inline">\(x\)</span> is position, <span class="math inline">\(k\)</span> is angular wavenumber, and <span class="math inline">\(\widehat f\)</span> is the Fourier transform. These formulas hold for smooth rapidly decaying functions; inversion extends in norm to <span class="math inline">\(L^2\)</span>. Such a function and all its derivatives decay faster than any inverse power of <span class="math inline">\(|x|\)</span>. Differentiation multiplies by <span class="math inline">\(ik\)</span>, while convolution <span class="math inline">\((f*g)(x)=\int f(y)g(x-y)dy\)</span> becomes multiplication of transforms. With <span class="math inline">\([x]=\mathrm m\)</span>, the transform has units <span class="math inline">\([f]\,\mathrm m\)</span>. Cyclic frequency <span class="math inline">\(\xi=k/(2\pi)\)</span> uses <span class="math inline">\(e^{-2\pi i\xi x}\)</span> and removes the inverse <span class="math inline">\(1/(2\pi)\)</span> factor.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ArfkenWeber2005" class="csl-entry" role="listitem">
+Arfken, George B., and Hans J. Weber. 2005. <em>Mathematical Methods for Physicists</em>. 6th ed. Elsevier Academic Press.
+</div>
+</div>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -218,7 +218,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../02-harmonic-analysis/function-spaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Function spaces, limits, and weak derivatives</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Function spaces and orthogonal approximation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -332,8 +332,8 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../06-statistics/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Probability and averages</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Probability and averages">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Random forcing and averages</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Random forcing and averages">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
@@ -341,7 +341,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../06-statistics/averages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Probability, averages, and climatological estimates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Random forcing, averages, and correlation</span></span></a>
   </div>
 </li>
       </ul>
@@ -449,7 +449,7 @@ window.Quarto = {
 <p>A differentiable map <span class="math inline">\(\mathbf F:\mathbb R^n\to\mathbb R^m\)</span> has a Jacobian matrix <span class="math inline">\((D\mathbf F)_{ij}=\partial_jF_i\)</span> satisfying <span class="math inline">\(\mathbf F(\mathbf x+\mathbf h)=\mathbf F(\mathbf x)+D\mathbf F(\mathbf x)\mathbf h+o(|\mathbf h|)\)</span>. A scalar’s gradient is the vector <span class="math inline">\(\nabla f=(\partial_1f,\ldots,\partial_nf)\)</span>. Its Hessian <span class="math inline">\(H_f\)</span> is the matrix <span class="math inline">\((\partial_i\partial_jf)\)</span>.</p>
 </div>
 <div id="obj-2-3" class="tb-result">
-<p><strong>Result M2.3 - Second-order Taylor expansion (quoted)</strong></p>
+<p><strong>Result M2.3 - Second-order Taylor expansion</strong></p>
 <p>For a <span class="math inline">\(C^3\)</span> scalar field near <span class="math inline">\(\mathbf x\)</span>, with its derivatives evaluated at <span class="math inline">\(\mathbf x\)</span>,</p>
 <p><span class="math display">\[
 f(\mathbf x+\mathbf h)=f(\mathbf x)+\nabla f\cdot\mathbf h
@@ -457,10 +457,6 @@ f(\mathbf x+\mathbf h)=f(\mathbf x)+\nabla f\cdot\mathbf h
 \tag{M2.1}
 \]</span></p>
 <p>The remainder bound is local <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, sec. 5.6</a>)</span>.</p>
-</div>
-<div id="obj-2-4" class="tb-result">
-<p><strong>Result M2.4 - Hessian test at a critical point (quoted)</strong></p>
-<p>The Hessian is symmetric for <span class="math inline">\(C^2\)</span> functions because mixed partial derivatives commute. A critical point has <span class="math inline">\(\nabla f=0\)</span>; a positive-definite Hessian at a critical point, meaning <span class="math inline">\(\mathbf h^{\mathsf T}H_f\mathbf h&gt;0\)</span> for every nonzero <span class="math inline">\(\mathbf h\)</span>, implies a strict local minimum. This is the second-derivative test, quoted under the stated smoothness conditions <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, sec. 5.6</a>)</span>.</p>
 </div>
 <div id="obj-2-5" class="tb-definition">
 <p><strong>Definition M2.5 - Composition and definite integration</strong></p>
@@ -477,14 +473,6 @@ F'(x)=f(x)\ \Longrightarrow\ \int_a^b f(x)dx=F(b)-F(a),
 \]</span></p>
 <p>The fundamental theorem is quoted as a basic calculus result; the second identity follows from it.</p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M2.6</strong></p>
-<p>For the integration-by-parts identity, integrate the product rule <span class="math inline">\((fg)\prime=f\prime g+fg\prime\)</span> over <span class="math inline">\([a,b]\)</span> and use the fundamental theorem on the left. Rearrange the resulting equality. This proves the second assertion; the first is the quoted fundamental theorem. <span class="math inline">\(\square\)</span></p>
-</div>
-<div id="obj-2-7" class="tb-example">
-<p><strong>Example M2.7 - An integral with a polynomial factor</strong></p>
-<p>Take <span class="math inline">\(f=x\)</span>, <span class="math inline">\(g'=e^x\)</span>, <span class="math inline">\(g=e^x\)</span> to obtain <span class="math inline">\(\int_0^1xe^x dx=[xe^x]_0^1-\int_0^1e^x dx=e-(e-1)=1\)</span>. The multivariable chain rule is the same local-linearization rule applied to a trajectory.</p>
-</div>
 <div id="obj-2-8" class="tb-definition">
 <p><strong>Definition M2.8 - Parcel path and material derivative</strong></p>
 <p>A parcel path <span class="math inline">\(\mathbf X(t)\)</span> satisfies <span class="math inline">\(\mathbf X\prime(t)=\mathbf u(\mathbf X(t),t)\)</span>. The material derivative <span class="math inline">\(Dq/Dt\)</span> is the rate of <span class="math inline">\(q(\mathbf X(t),t)\)</span> along this path. The symbol <span class="math inline">\(:=\)</span> means “is defined as.”</p>
@@ -498,17 +486,9 @@ F'(x)=f(x)\ \Longrightarrow\ \int_a^b f(x)dx=F(b)-F(a),
 \tag{M2.3}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M2.9</strong></p>
-<p>Differentiate <span class="math inline">\(q(\mathbf X(t),t)\)</span> by the multivariable chain rule: the spatial contribution is <span class="math inline">\(\sum_j(\partial_jq)X_j\prime\)</span>. Substitute <span class="math inline">\(X_j\prime=u_j\)</span> and collect the dot product. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-2-10" class="tb-example">
 <p><strong>Example M2.10 - A translating profile</strong></p>
 <p>Local change <span class="math inline">\(\partial_tq\)</span> is measured at a fixed location; advection <span class="math inline">\(\mathbf u\cdot\nabla q\)</span> measures motion across spatial gradients. For constant speed <span class="math inline">\(c\)</span>, <span class="math inline">\(q(x,t)=q_0(x-ct)\)</span> satisfies <span class="math inline">\(\partial_tq+c\partial_xq=0\)</span> even while a fixed sensor sees a changing signal.</p>
-</div>
-<div id="ex-2-1" class="tb-exercise">
-<p><strong>Exercise M2.1 - Evaluate an advective rate</strong></p>
-<p><em>Application.</em> For <span class="math inline">\(q(x,y,t)=x^2+yt\)</span> and velocity <span class="math inline">\(\mathbf u=(U,0)\)</span>, compute <span class="math inline">\(Dq/Dt\)</span> at a fixed <span class="math inline">\((x,y,t)\)</span>. Assume <span class="math inline">\(x,y,t\)</span> are dimensionless in this algebraic example.</p>
 </div>
 </section>
 <section id="gradient-divergence-curl-and-laplacian" class="level2" data-number="2.2">
@@ -540,17 +520,9 @@ F'(x)=f(x)\ \Longrightarrow\ \int_a^b f(x)dx=F(b)-F(a),
 \tag{M2.5}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M2.13</strong></p>
-<p>Expand the product derivative componentwise. In the curl of a gradient, the terms <span class="math inline">\(\partial_j\partial_kq\)</span> cancel in antisymmetric pairs. The divergence of a curl cancels the same way. For the double curl, contraction of the two permutation symbols leaves <span class="math inline">\(\partial_i\sum_j\partial_jF_j-\sum_j\partial_j^2F_i\)</span>. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-2-14" class="tb-remark">
 <p><strong>Remark M2.14 - Components in a moving basis</strong></p>
 <p>The vector Laplacian in the last line acts on Cartesian components. These identities assume enough continuous derivatives. Curvilinear components require basis-variation terms; differentiating each spherical component as a Cartesian scalar is generally incorrect.</p>
-</div>
-<div id="ex-2-2" class="tb-exercise">
-<p><strong>Exercise M2.2 - Divergence does not determine curl</strong></p>
-<p><em>Application.</em> Compute divergence and curl of <span class="math inline">\(\mathbf F=(-y,x,0)\)</span> and of the zero field. What do equal divergences fail to tell us?</p>
 </div>
 </section>
 <section id="integration-jacobians-and-integral-theorems" class="level2" data-number="2.3">
@@ -561,7 +533,7 @@ F'(x)=f(x)\ \Longrightarrow\ \int_a^b f(x)dx=F(b)-F(a),
 <p>An integral sums a density over lengths, areas, or volumes. Write <span class="math inline">\(dV\)</span> for volume, <span class="math inline">\(dA\)</span> for surface area, and <span class="math inline">\(d\mathbf l\)</span> for an oriented tangent line element. Let <span class="math inline">\(V\subset\mathbb R^3\)</span> have a piecewise smooth closed boundary <span class="math inline">\(\partial V\)</span> with outward unit normal <span class="math inline">\(\mathbf n\)</span>.</p>
 </div>
 <div id="obj-2-16" class="tb-result">
-<p><strong>Result M2.16 - Divergence theorem (quoted)</strong></p>
+<p><strong>Result M2.16 - Divergence theorem</strong></p>
 <p>For a <span class="math inline">\(C^1\)</span> field on a region <span class="math inline">\(V\)</span> and its piecewise smooth closed boundary with outward normal <span class="math inline">\(\mathbf n\)</span>,</p>
 <p><span class="math display">\[
 \int_V\nabla\cdot\mathbf F\,dV
@@ -571,7 +543,7 @@ F'(x)=f(x)\ \Longrightarrow\ \int_a^b f(x)dx=F(b)-F(a),
 <p>This is the divergence theorem <span class="citation" data-cites="ArfkenWeber2005">(<a href="#ref-ArfkenWeber2005" role="doc-biblioref">Arfken and Weber 2005, sec. 1.11</a>)</span>.</p>
 </div>
 <div id="obj-2-17" class="tb-result">
-<p><strong>Result M2.17 - Stokes’ theorem (quoted)</strong></p>
+<p><strong>Result M2.17 - Stokes’ theorem</strong></p>
 <p>For an oriented smooth surface <span class="math inline">\(S\)</span> with boundary curve <span class="math inline">\(\partial S\)</span>, oriented by the right-hand rule, Stokes’ theorem is</p>
 <p><span class="math display">\[
 \int_S(\nabla\times\mathbf F)\cdot\mathbf n\,dA
@@ -588,10 +560,6 @@ dV=\left|\det D\mathbf X(\mathbf q)\right|\,dq_1dq_2dq_3.
 \tag{M2.8}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M2.18</strong></p>
-<p>The determinant is the Jacobian factor: a small coordinate box maps to a parallelepiped spanned by <span class="math inline">\(\partial_{q_i}\mathbf X\,dq_i\)</span>. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-2-19" class="tb-definition">
 <p><strong>Definition M2.19 - Area of a parametrized surface</strong></p>
 <p>For a smooth surface <span class="math inline">\(\mathbf X(a,b)\)</span>, the area factor is <span class="math inline">\(|\partial_a\mathbf X\times\partial_b\mathbf X|\)</span>. Coordinate labels become physical measures through these factors.</p>
@@ -606,17 +574,9 @@ dV=\left|\det D\mathbf X(\mathbf q)\right|\,dq_1dq_2dq_3.
 \tag{M2.9}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M2.20</strong></p>
-<p>Apply the divergence theorem to <span class="math inline">\(\mathbf F=f\nabla g\)</span>. The product rule gives <span class="math inline">\(\nabla\cdot(f\nabla g)=\nabla f\cdot\nabla g+f\Delta g\)</span>; rearrange the integrated identity. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-2-21" class="tb-remark">
 <p><strong>Remark M2.21 - Boundary terms and complex fields</strong></p>
 <p>This is multidimensional integration by parts. For complex <span class="math inline">\(f\)</span>, replace <span class="math inline">\(f\)</span> by <span class="math inline">\(\overline f\)</span> when constructing energy or adjoint identities. A boundary condition determines whether the boundary term vanishes.</p>
-</div>
-<div id="ex-2-3" class="tb-exercise">
-<p><strong>Exercise M2.3 - Check an area factor</strong></p>
-<p><em>Application.</em> For <span class="math inline">\(\mathbf X(a,b)=(a,b,0)\)</span>, compute its surface area factor. What area corresponds to <span class="math inline">\(0\le a\le2\)</span>, <span class="math inline">\(0\le b\le3\)</span>?</p>
 </div>
 </section>
 <section id="from-a-balance-law-to-a-pde" class="level2" data-number="2.4">
@@ -640,10 +600,6 @@ dV=\left|\det D\mathbf X(\mathbf q)\right|\,dq_1dq_2dq_3.
 \tag{M2.10}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M2.24</strong></p>
-<p>The implication uses (M2.6) and the fact that the integral of a continuous function over every small volume vanishes only if that function is zero. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-2-25" class="tb-model">
 <p><strong>Model M2.25 - Advective transport with Fickian diffusion</strong></p>
 <p>For an advected concentration with constant diffusivity <span class="math inline">\(\kappa&gt;0\)</span>, choose the constitutive flux <span class="math inline">\(\mathbf J=q\mathbf u-\kappa\nabla q\)</span>. Diffusion is directed down the concentration gradient.</p>
@@ -657,26 +613,14 @@ dV=\left|\det D\mathbf X(\mathbf q)\right|\,dq_1dq_2dq_3.
 \tag{M2.11}
 \]</span></p>
 </div>
-<div class="tb-proof">
-<p><strong>Proof of Result M2.26</strong></p>
-<p>Use <span class="math inline">\(\nabla\cdot(q\mathbf u)=\mathbf u\cdot\nabla q+q\nabla\cdot\mathbf u\)</span> and constant <span class="math inline">\(\kappa\)</span>, so <span class="math inline">\(\nabla\cdot(\kappa\nabla q)=\kappa\Delta q\)</span>. <span class="math inline">\(\square\)</span></p>
-</div>
 <div id="obj-2-27" class="tb-remark">
 <p><strong>Remark M2.27 - Concentration and mixing ratio</strong></p>
 <p>When <span class="math inline">\(\nabla\cdot\mathbf u=0\)</span>, conservative and advective forms agree. Otherwise the compression term matters. A concentration per volume differs from a mixing ratio per unit mass; the latter uses mass continuity in its transport equation.</p>
-</div>
-<div id="ex-2-4" class="tb-exercise">
-<p><strong>Exercise M2.4 - Identify the compression term</strong></p>
-<p><em>Application.</em> Set diffusion and production to zero. If a uniform concentration is carried by a flow with constant divergence <span class="math inline">\(d_0&gt;0\)</span>, what ODE does a parcel concentration satisfy?</p>
 </div>
 </section>
 <section id="chapter-summary" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">2.5</span> Chapter summary</h2>
 <p>The Jacobian is the local derivative map and its determinant changes volume. The gradient, divergence, curl, and Laplacian have the meanings in (M2.4). The material derivative (M2.3) follows parcels. Divergence and Stokes’ theorems convert volume or surface integrals to boundary flux or circulation. Green’s identity (M2.9) controls energy and adjoints. Equation (M2.10) connects integral conservation with a local PDE.</p>
-<div id="ex-2-5" class="tb-exercise">
-<p><strong>Exercise M2.5 - Connect the chapter results</strong></p>
-<p><em>Synthesis.</em> Derive <span class="math inline">\(\partial_t\rho+\nabla\cdot(\rho\mathbf u)=0\)</span> for mass density <span class="math inline">\(\rho\)</span>. Under what condition does it imply <span class="math inline">\(D\rho/Dt=0\)</span>? Why is no source needed for the translating-profile example above?</p>
-</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
